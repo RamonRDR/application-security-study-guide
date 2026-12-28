@@ -27,8 +27,9 @@ def test_a_comment_is_text(log_in: LogIn, text: str) -> None:
 
 
 def test_the_name_of_a_document_is_text(log_in: LogIn) -> None:
-    page = log_in("ana").post("/orders/1/documents", files={"document": ('"><b>name.txt', b"practice")}).text
-    assert "<b>name.txt" not in page and "name.txt" in page
+    # Windows accepts no < or > in the name of a file, and it accepts &.
+    page = log_in("ana").post("/orders/1/documents", files={"document": ("a&lt;b.txt", b"practice")}).text
+    assert "a&amp;lt;b.txt" in page and "a&lt;b.txt" not in page
 
 
 def test_no_page_turns_the_escaping_off() -> None:
