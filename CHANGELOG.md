@@ -2,7 +2,13 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.0.0
+
+[Release notes](docs/releases/v1.0.0.md)
+
+The first version has the complete curriculum in three languages, the seven stages of Stockgate, the practice folders, the projects, the reference, the assessments, the integration contract and the V1 visual identity.
+
+### Development history
 
 - Basic documents, a small sample program with its defenses tested and CI on Ubuntu and Windows.
 - Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockgate 0.1 with 22 planted flaws and one attack for each, which replaces the sample program.
@@ -13,3 +19,4 @@
 - Sprint 6: M09 Practical Projects, with eight projects and commented solutions, and M11 Practice & Technical Interviews, with 36 quizzes, 12 challenges, 24 technical questions and three mock interviews, all with answers. `practice/exercise.py` starts and checks the projects and challenges. CI proves that each answer passes, that each start does not and that 126 planted defects are refused, and runs 16 quizzes.
 - Sprint 7: a final review of the whole guide, the integration contract, the handoff page and a reference consumer that refuses changed or unsafe content. No lesson had to change.
 - Sprint 8: the visual identity, with a shield with a check mark in magenta, the final README in three languages, the full curriculum page, and checks that compare them with their data.
+- Sprint 9: release notes in three languages, with their numbers compared with the curriculum, and the version in the README. The content did not change.

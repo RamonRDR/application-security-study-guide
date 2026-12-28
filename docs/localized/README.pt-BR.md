@@ -66,10 +66,10 @@
 
 <p align="center"><strong>Testes e execução</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959"><img alt="Repository tests 120 PASS" src="https://img.shields.io/badge/Repository%20tests-120%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959"><img alt="Stockgate 1.0 tests 256 PASS" src="https://img.shields.io/badge/Stockgate%201.0%20tests-256%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959"><img alt="Exercise proofs 166 PASS" src="https://img.shields.io/badge/Exercise%20proofs-166%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959"><img alt="Proved quizzes 16 PASS" src="https://img.shields.io/badge/Proved%20quizzes-16%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937"><img alt="Repository tests 131 PASS" src="https://img.shields.io/badge/Repository%20tests-131%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937"><img alt="Stockgate 1.0 tests 256 PASS" src="https://img.shields.io/badge/Stockgate%201.0%20tests-256%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937"><img alt="Exercise proofs 166 PASS" src="https://img.shields.io/badge/Exercise%20proofs-166%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937"><img alt="Proved quizzes 16 PASS" src="https://img.shields.io/badge/Proved%20quizzes-16%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -77,7 +77,7 @@
 <p align="center"><strong>Documentação e integridade do repositório</strong></p>
 <p align="center">
   <a href="../curriculum.pt-BR.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
   <a href="../learning-hub/handoff.pt-BR.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
@@ -90,7 +90,7 @@
   <a href="../specs/project-foundation/specification.pt-BR.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-A21CAF" /></a>
 </p>
 
-<sub>Registro verificado: <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52395621959">GitHub Actions run 52395621959</a>, main d5bda17, árvore aecb788f, 28/12/2026 UTC. Os números são dessa execução no Ubuntu, não ao vivo. No Windows, os defeitos plantados dos exercícios não rodam. Os grupos são diferentes: não some os números.</sub>
+<sub>Registro verificado: <a href="https://github.com/RamonRDR/application-security-study-guide/actions/runs/52400853937">GitHub Actions run 52400853937</a>, main e4d43fd, árvore 484cb469, 28/12/2026 UTC. Os números são dessa execução no Ubuntu, não ao vivo. No Windows, os defeitos plantados dos exercícios não rodam. Os grupos são diferentes: não some os números.</sub>
 <!-- technical-badges:end -->
 
 </div>
@@ -99,7 +99,7 @@ Um guia gratuito e independente de segurança defensiva de aplicações para que
 
 > **Aviso:** a pasta `stockgate` e os exercícios têm falhas de propósito. Execute-os só na sua máquina, nunca os publique e nunca teste um sistema sem a permissão do dono.
 
-**Estado:** em desenvolvimento. Os 12 módulos estão publicados, e a versão 1.0.0 ainda não foi lançada.
+Versão 1.0.0 · [Notas da versão](../releases/v1.0.0.pt-BR.md)
 
 ## Como estudar
 

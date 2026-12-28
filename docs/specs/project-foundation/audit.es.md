@@ -117,3 +117,17 @@ Verificado localmente el 28/12/2026 en Linux:
 - El README no enlaza las guías de Docker, CI/CD y Backend Capstone, porque sus versiones 1.0.0 todavía no se han publicado.
 
 Este registro no verifica: el README en el propio GitHub, cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows y Codex Review, que pertenecen al PR.
+
+## Sprint 9
+
+El Sprint 8 se cerró el 28/12/2026: el mantenedor aprobó el arte y el README, y el PR 9 entró por squash como `e4d43fd`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado el 28/12/2026:
+
+- El README ahora usa los números de esa ejecución en `main`: 131 pruebas del repositorio, 256 pruebas de Stockgate 1.0, 166 comprobaciones de los ejercicios y 16 quizzes comprobados.
+- Los números de las notas de la versión se comparan con el currículo y las evaluaciones, y una prueba demuestra que un número incorrecto se detecta.
+- La descripción, el sitio, la licencia MIT y los 20 temas del repositorio corresponden al contenido y no necesitan cambios.
+- La política de seguridad ya no dice que no hay una release estable.
+- Este sprint cambia solo la presentación, las notas, los registros y sus comprobaciones. Las rutas congeladas son iguales a las de `e4d43fd`.
+
+Este registro forma parte de la versión, así que se escribió antes de la etiqueta. La etiqueta, la release y la imagen de vista previa se verifican después de la publicación, fuera de este archivo.
