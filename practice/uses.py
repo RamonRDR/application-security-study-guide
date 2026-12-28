@@ -1,8 +1,8 @@
 """What people do in the portal every day. A fix that breaks one of these is not a fix.
 
 Each use receives a running copy of the portal and returns True when it worked. All of them share one
-copy, so each one changes only what the others do not read. The addresses that other systems call are
-covered by the tests of each stage.
+copy, so each one changes only what the others do not read. Before a form, they open its page, as a
+person does. The addresses that other systems call are covered by the tests of each stage.
 """
 import re
 
@@ -51,6 +51,7 @@ def _(portal):
 @use("a comment appears in its order")
 def _(portal):
     bruno = visitor(portal, "bruno")
+    bruno.get("/orders/3")
     bruno.post("/orders/3/comments", text="The truck leaves on Monday")
     return "bruno: The truck leaves on Monday" in bruno.get("/orders/3")[2]
 
@@ -58,7 +59,9 @@ def _(portal):
 @use("a supplier changes the price of its open order")
 def _(portal):
     ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
+    ana.get("/orders/2")
     ana.post("/orders/2/price", price=3700)
+    bruno.get("/orders/4")
     bruno.post("/orders/4/price", price=2000)
     return "3700 cents" in ana.get("/orders/2")[2] and "2000 cents" in bruno.get("/orders/4")[2]
 
@@ -66,6 +69,7 @@ def _(portal):
 @use("a document is sent and read again")
 def _(portal):
     ana = visitor(portal, "ana")
+    ana.get("/orders/2")
     ana.upload("/orders/2/documents", "invoice.pdf", "%PDF-1.7 practice")
     status, _headers, text = ana.get("/orders/2/document", name="invoice.pdf")
     return status == 200 and text == "%PDF-1.7 practice"
@@ -80,6 +84,7 @@ def _(portal):
 @use("a person changes the phone of the profile")
 def _(portal):
     bruno = visitor(portal, "bruno")
+    bruno.get("/profile")
     bruno.post("/profile", phone="555-0199", greeting="Good morning")
     page = bruno.get("/profile")[2]
     return "555-0199" in page and "Good morning" in page

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Mail{% endblock %}
+{% block content %}
+<ul>{% for letter in letters %}<li>{{ letter.text }}</li>{% else %}<li>No mail</li>{% endfor %}</ul>
+{% endblock %}
