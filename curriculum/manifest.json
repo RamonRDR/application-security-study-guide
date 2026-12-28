@@ -2731,7 +2731,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/threats-and-risk/README.md",
             "pt-BR": "reference/threats-and-risk/README.pt-BR.md",
@@ -2763,7 +2763,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/injection-defenses/README.md",
             "pt-BR": "reference/injection-defenses/README.pt-BR.md",
@@ -2795,7 +2795,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/passwords-and-login/README.md",
             "pt-BR": "reference/passwords-and-login/README.pt-BR.md",
@@ -2827,7 +2827,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/sessions-and-tokens/README.md",
             "pt-BR": "reference/sessions-and-tokens/README.pt-BR.md",
@@ -2859,7 +2859,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/access-control-patterns/README.md",
             "pt-BR": "reference/access-control-patterns/README.pt-BR.md",
@@ -2891,7 +2891,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/browser-attacks/README.md",
             "pt-BR": "reference/browser-attacks/README.pt-BR.md",
@@ -2923,7 +2923,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/security-headers/README.md",
             "pt-BR": "reference/security-headers/README.pt-BR.md",
@@ -2955,7 +2955,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/cryptography-choices/README.md",
             "pt-BR": "reference/cryptography-choices/README.pt-BR.md",
@@ -2987,7 +2987,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/files-and-outgoing-requests/README.md",
             "pt-BR": "reference/files-and-outgoing-requests/README.pt-BR.md",
@@ -3019,7 +3019,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/dependencies-and-tools/README.md",
             "pt-BR": "reference/dependencies-and-tools/README.pt-BR.md",
@@ -3051,7 +3051,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/logs-and-incidents/README.md",
             "pt-BR": "reference/logs-and-incidents/README.pt-BR.md",
@@ -3083,7 +3083,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/review-checklists/README.md",
             "pt-BR": "reference/review-checklists/README.pt-BR.md",
