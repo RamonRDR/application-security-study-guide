@@ -2,7 +2,7 @@
 
 [English](SECURITY.md) · [Português](docs/localized/SECURITY.pt-BR.md) · [Español](docs/localized/SECURITY.es.md)
 
-Do not post credentials, personal data or exploitable details in public issues. Contact the maintainer privately through the contact page of the public portfolio, with the affected revision, a minimal safe reproduction and the impact. There is no stable release yet.
+Do not post credentials, personal data or exploitable details in public issues. Contact the maintainer privately through the contact page of the public portfolio, with the affected revision, a minimal safe reproduction and the impact.
 
 The flaws of `stockgate` that are marked in its code and listed in `stockgate/flaws.json` are planted for study, with invented passwords and keys. They are not vulnerabilities to report. Anything that lets an attack leave the learner's machine, or a flaw that a stage says it fixed, is one: please report it.
 

@@ -1,4 +1,5 @@
 """Start a copy of Stockgate on 127.0.0.1, with data that disappears when it stops."""
+import http.client
 import os
 import socket
 import subprocess
@@ -35,7 +36,8 @@ def wait_until_up(process, portal, seconds=60):
         try:
             with DIRECT.open(portal.address + "/health", timeout=5):
                 return
-        except OSError:
+        # Before the portal listens, the system can give the client the same port, and it then reads its own request.
+        except (OSError, http.client.HTTPException):
             if time.monotonic() > limit:
                 raise
             time.sleep(0.1)

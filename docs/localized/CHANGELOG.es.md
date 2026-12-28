@@ -2,7 +2,13 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Sin publicar
+## 1.0.0
+
+[Notas de la versión](../releases/v1.0.0.es.md)
+
+La primera versión tiene el currículo completo en tres idiomas, las siete etapas de Stockgate, las carpetas de práctica, los proyectos, la referencia, las evaluaciones, el contrato de integración y la identidad visual V1.
+
+### Historial del desarrollo
 
 - Documentos básicos, un pequeño programa de ejemplo con sus defensas probadas y CI en Ubuntu y Windows.
 - Sprint 1: documentos de fundación, diez ADR, el currículo planificado (12 módulos, 96 entradas) con su esquema y validador, el mapa de superposición y Stockgate 0.1 con 22 fallos plantados y un ataque para cada uno, que reemplaza el programa de ejemplo.
@@ -13,3 +19,4 @@
 - Sprint 6: M09 Proyectos prácticos, con ocho proyectos y soluciones comentadas, y M11 Práctica y entrevistas técnicas, con 36 quizzes, 12 desafíos, 24 preguntas técnicas y tres simulacros de entrevista, todos con respuestas. `practice/exercise.py` inicia y comprueba los proyectos y los desafíos. CI demuestra que cada respuesta pasa, que cada inicio no pasa y que 126 defectos plantados se rechazan, y ejecuta 16 quizzes.
 - Sprint 7: una revisión final de toda la guía, el contrato de integración, la página de handoff y un consumidor de referencia que rechaza contenido cambiado o inseguro. Ninguna lección tuvo que cambiar.
 - Sprint 8: la identidad visual, con un escudo con una marca de verificación en magenta, el README final en los tres idiomas, la página del currículo completo y comprobaciones que los comparan con sus datos.
+- Sprint 9: notas de la versión en los tres idiomas, con sus números comparados con el currículo, y la versión en el README. `stockgate/portal.py` espera al portal de una forma más segura al iniciar. Las lecciones no cambiaron.

@@ -117,3 +117,18 @@ Conferido localmente em 28/12/2026 no Linux:
 - O README não tem link para os guias de Docker, CI/CD e Backend Capstone, porque as versões 1.0.0 deles ainda não foram publicadas.
 
 Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.
+
+## Sprint 9
+
+O Sprint 8 foi encerrado em 28/12/2026: o mantenedor aprovou a arte e o README, e o PR 9 entrou por squash como `e4d43fd`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido em 28/12/2026:
+
+- O README agora usa os números dessa execução na `main`: 131 testes do repositório, 256 testes do Stockgate 1.0, 166 provas dos exercícios e 16 quizzes provados.
+- Os números das notas da versão são comparados com o currículo e as avaliações, e um teste prova que um número errado é encontrado.
+- A descrição, o site, a licença MIT e os 20 tópicos do repositório correspondem ao conteúdo e não precisam mudar.
+- A política de segurança não diz mais que não há release estável.
+- Uma execução no Windows parou enquanto uma cópia do Stockgate iniciava: o programa que espera o portal leu o próprio pedido, porque o sistema deu a ele a porta que o portal ia usar. O `stockgate/portal.py` agora tenta de novo, e um teste repete o caso.
+- Além desse arquivo e do teste dele, este sprint muda só a apresentação, as notas, os registros e as verificações deles. Os outros caminhos congelados são iguais aos de `e4d43fd`.
+
+Este registro faz parte da versão, então foi escrito antes da tag. A tag, a release e a imagem de prévia são conferidas depois da publicação, fora deste arquivo.
