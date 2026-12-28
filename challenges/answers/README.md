@@ -474,8 +474,8 @@ You notice this by asking which other values would give the same signed text. Th
 +        exports[number] = {"project": project, "person": person, "costs": False, "status": "waiting", "file": ""}
          return {"id": number}
  
-@@ -76,4 +76,10 @@
-         for export in exports.values():
+@@ -77,4 +77,10 @@
+         for export in list(exports.values()):
              if export["status"] == "waiting":
 +                # Time has passed since the request, so the role is the one of this moment.
 +                role = members[export["project"]].get(export["person"])
@@ -485,7 +485,7 @@ You notice this by asking which other values would give the same signed text. Th
 +                export["costs"] = role == "manager"
                  file = io.StringIO(newline="")
                  writer = csv.writer(file)
-@@ -85,17 +91,25 @@
+@@ -86,17 +92,25 @@
      app.state.prepare = prepare
  
 +    def export_of(number: str, person: str) -> dict[str, Any]:

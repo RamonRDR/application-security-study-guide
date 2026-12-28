@@ -73,7 +73,8 @@ def create_app(show: Callable[[str], None] = print) -> FastAPI:
 
     def prepare() -> None:
         """Write the files that are waiting. The service calls this from time to time."""
-        for export in exports.values():
+        # A request may add an export while this runs, so the loop has a list of its own.
+        for export in list(exports.values()):
             if export["status"] == "waiting":
                 file = io.StringIO(newline="")
                 writer = csv.writer(file)
