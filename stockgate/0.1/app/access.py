@@ -9,7 +9,7 @@ from app.database import database, hash_password
 from app.pages import go_to, pages
 
 COOKIE = "stockgate_session"
-Database = Annotated[sqlite3.Connection, Depends(database)]
+Database = Annotated[sqlite3.Connection, Depends(database, scope="function")]
 router = APIRouter()
 
 

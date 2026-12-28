@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Second factor{% endblock %}
+{% block content %}
+{% if person.second_factor %}
+<p>It is on. The login asks for a code of your phone.</p>
+<form method="post" action="/second-factor/off">
+  <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label> <button>Turn it off</button>
+</form>
+{% elif secret %}
+<p>Type this secret in the application of your phone. The portal does not show it again:</p>
+<p><code>{{ secret }}</code></p>
+<form method="post" action="/second-factor/on">
+  <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label> <button>Turn it on</button>
+</form>
+{% else %}
+<p>It is off. The login asks only for the password.</p>
+<form method="post" action="/second-factor/start"><button>Start</button></form>
+{% endif %}
+{% endblock %}

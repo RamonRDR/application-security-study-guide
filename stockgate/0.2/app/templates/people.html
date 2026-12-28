@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+{% block content %}
+<table>
+  <tr><th>Name</th><th>Company</th><th>Role</th><th>Phone</th></tr>
+  {% for one in people %}
+  <tr><td>{{ one.name }}</td><td>{{ one.company }}</td><td>{{ one.role }}</td><td>{{ one.phone }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

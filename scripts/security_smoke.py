@@ -64,13 +64,12 @@ def read_fixes(path=ROOT / "practice/fixes.json"):
 def apply_fix(fix, target):
     """Copy the stage and change it. A text that is not there exactly once is an error."""
     shutil.copytree(SOURCE / fix["stage"], target, ignore=shutil.ignore_patterns("__pycache__", "data"))
-    path = target / fix["file"]
-    text = path.read_text(encoding="utf-8")
     for change in fix["changes"]:
+        path = target / change["file"]
+        text = path.read_text(encoding="utf-8")
         if text.count(change["old"]) != 1:
-            raise ValueError("%s: the old text must appear once in %s" % (fix["name"], fix["file"]))
-        text = text.replace(change["old"], change["new"])
-    path.write_text(text, encoding="utf-8", newline="\n")
+            raise ValueError("%s: the old text must appear once in %s" % (fix["name"], change["file"]))
+        path.write_text(text.replace(change["old"], change["new"]), encoding="utf-8", newline="\n")
 
 
 def try_stage(stage):

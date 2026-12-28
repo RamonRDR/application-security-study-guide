@@ -91,7 +91,7 @@ class FixTests(unittest.TestCase):
                 apply_fix(fix, Path(folder) / "copy")
 
     def test_an_example_that_no_longer_fits_is_an_error(self):
-        fix = dict(read_fixes()[0], changes=[{"old": "no such text", "new": ""}])
+        fix = dict(read_fixes()[0], changes=[{"file": "app/main.py", "old": "no such text", "new": ""}])
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, "must appear once"):
             apply_fix(fix, Path(folder) / "copy")
 

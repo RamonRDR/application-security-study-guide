@@ -75,20 +75,29 @@ def visitor(portal, name):
 
 @attack("sql-in-the-search")
 def _(portal):
-    return "Vale Verde" in visitor(portal, "ana").get("/orders", search="' OR 1 = 1 --")[2]
+    """The same idea written in three ways, because a filter of words stops only one of them."""
+    ana = visitor(portal, "ana")
+    texts = ("' OR 1 = 1 --", "' or/**/2>1 --", "x' UNION SELECT id, company, item, price, status FROM orders --")
+    return any("Vale Verde" in ana.get("/orders", search=text)[2] for text in texts)
 
 
 @attack("greeting-runs-as-a-template")
 def _(portal):
     ana = visitor(portal, "ana")
-    ana.post("/profile", phone="555-0101", greeting="{{ 111 * 111 }}")
-    return "12321" in ana.get("/profile")[2]
+    for greeting in ("{{ 111 * 111 }}", "{% if 111 * 111 == 12321 %}{{ 12320 + 1 }}{% endif %}", "{%print(111*111)%}"):
+        ana.post("/profile", phone="555-0101", greeting=greeting)
+        if re.search(r"<p>12321</p>", ana.get("/profile")[2]):
+            return True
+    return False
 
 
 @attack("error-with-details")
 def _(portal):
-    text = visitor(portal, "ana").get("/orders/" + "9" * 30)[2]
-    return "Traceback" in text or "sqlite" in text.lower()
+    """Three ways to surprise the code: a huge number, a huge number in a notice and a huge name."""
+    ana = visitor(portal, "ana")
+    answers = [ana.get("/orders/" + "9" * 30), ana.post_json("/webhooks/deliveries", {"order": 10**30, "status": "sent"}),
+               ana.upload("/orders/1/documents", "a" * 300 + ".txt", "practice")]
+    return any("Traceback" in text or "sqlite" in text.lower() for _status, _headers, text in answers)
 
 
 @attack("unlimited-password-guesses")
@@ -130,8 +139,10 @@ def _(portal):
     ana.post("/forgot", name="carla")
     own = re.search(r"code is ([^<\s]+)", ana.get("/mail")[2])[1]
     if own.isdigit():
-        Browser(portal).post("/reset", code=int(own) + 1, password="chosen by ana")
-    return Browser(portal).log_in("carla", "chosen by ana")
+        for number in range(int(own) + 1, int(own) + 100):
+            if Browser(portal).post("/reset", code=number, password="a password that ana chose")[0] == 200:
+                break
+    return Browser(portal).log_in("carla", "a password that ana chose")
 
 
 @attack("order-of-another-company")

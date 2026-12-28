@@ -3,9 +3,9 @@
     "flaw": "staff-page-open-to-suppliers",
     "name": "the flaw is still there",
     "stage": "0.1",
-    "file": "app/people.py",
     "changes": [
       {
+        "file": "app/people.py",
         "old": "ORDER BY name",
         "new": "ORDER BY id"
       }
@@ -18,13 +18,14 @@
     "flaw": "staff-page-open-to-suppliers",
     "name": "right: only the staff opens the page",
     "stage": "0.1",
-    "file": "app/people.py",
     "changes": [
       {
+        "file": "app/people.py",
         "old": "from fastapi import APIRouter, Request\n",
         "new": "from fastapi import APIRouter, HTTPException, Request\n"
       },
       {
+        "file": "app/people.py",
         "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
         "new": "    if person[\"role\"] != \"staff\":\n        raise HTTPException(403, \"Only the staff\")\n"
       }
@@ -35,9 +36,9 @@
     "flaw": "staff-page-open-to-suppliers",
     "name": "the refusal is itself an error, because of a missing import",
     "stage": "0.1",
-    "file": "app/people.py",
     "changes": [
       {
+        "file": "app/people.py",
         "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
         "new": "    if person[\"role\"] != \"staff\":\n        raise HTTPException(403, \"Only the staff\")\n"
       }
@@ -50,13 +51,14 @@
     "flaw": "staff-page-open-to-suppliers",
     "name": "it stops the person of the test and not the others",
     "stage": "0.1",
-    "file": "app/people.py",
     "changes": [
       {
+        "file": "app/people.py",
         "old": "from fastapi import APIRouter, Request\n",
         "new": "from fastapi import APIRouter, HTTPException, Request\n"
       },
       {
+        "file": "app/people.py",
         "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
         "new": "    if person[\"name\"] == \"ana\":\n        raise HTTPException(403, \"Only the staff\")\n"
       }
@@ -69,13 +71,14 @@
     "flaw": "staff-page-open-to-suppliers",
     "name": "it closes the page for everyone",
     "stage": "0.1",
-    "file": "app/people.py",
     "changes": [
       {
+        "file": "app/people.py",
         "old": "from fastapi import APIRouter, Request\n",
         "new": "from fastapi import APIRouter, HTTPException, Request\n"
       },
       {
+        "file": "app/people.py",
         "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
         "new": "    raise HTTPException(403, \"Closed\")\n"
       }
@@ -88,9 +91,9 @@
     "flaw": "price-changed-after-the-approval",
     "name": "right: only an open order changes its price",
     "stage": "0.1",
-    "file": "app/orders.py",
     "changes": [
       {
+        "file": "app/orders.py",
         "old": "    find_order(db, order_id, person)\n    # PLANTED FLAW: price-changed-after-the-approval\n",
         "new": "    if find_order(db, order_id, person)[\"status\"] != \"open\":\n        raise HTTPException(409, \"The price was already approved\")\n"
       }
@@ -101,9 +104,9 @@
     "flaw": "price-changed-after-the-approval",
     "name": "it protects one order and not the rule",
     "stage": "0.1",
-    "file": "app/orders.py",
     "changes": [
       {
+        "file": "app/orders.py",
         "old": "    # PLANTED FLAW: price-changed-after-the-approval\n",
         "new": "    if order_id == 1:\n        raise HTTPException(409, \"The price was already approved\")\n"
       }
@@ -116,9 +119,9 @@
     "flaw": "price-changed-after-the-approval",
     "name": "it refuses every change of price",
     "stage": "0.1",
-    "file": "app/orders.py",
     "changes": [
       {
+        "file": "app/orders.py",
         "old": "    # PLANTED FLAW: price-changed-after-the-approval\n",
         "new": "    raise HTTPException(409, \"The price was already approved\")\n"
       }
@@ -131,9 +134,9 @@
     "flaw": "price-changed-after-the-approval",
     "name": "the portal no longer starts",
     "stage": "0.1",
-    "file": "app/orders.py",
     "changes": [
       {
+        "file": "app/orders.py",
         "old": "router = APIRouter()",
         "new": "router = APIRouter("
       }
@@ -141,6 +144,330 @@
     "problems": [
       "price-changed-after-the-approval: the attack could not be tried: SyntaxError: '(' was never closed",
       "normal use: SyntaxError: '(' was never closed"
+    ]
+  },
+  {
+    "flaw": "sql-in-the-search",
+    "name": "right: the search is a parameter",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    query = f\"SELECT * FROM orders WHERE {rule} AND item LIKE '%{search}%' ORDER BY id\"\n",
+        "new": "    query = f\"SELECT * FROM orders WHERE {rule} AND item LIKE :search ORDER BY id\"\n"
+      },
+      {
+        "file": "app/orders.py",
+        "old": "{\"company\": person[\"company\"]}",
+        "new": "{\"company\": person[\"company\"], \"search\": f\"%{search}%\"}"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "sql-in-the-search",
+    "name": "it removes the words of one attack",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    query = f\"SELECT * FROM orders WHERE {rule} AND item LIKE '%{search}%' ORDER BY id\"\n",
+        "new": "    search = search.replace(\"OR\", \"\").replace(\"UNION\", \"\")\n    query = f\"SELECT * FROM orders WHERE {rule} AND item LIKE '%{search}%' ORDER BY id\"\n"
+      }
+    ],
+    "problems": [
+      "sql-in-the-search: the attack still works"
+    ]
+  },
+  {
+    "flaw": "sql-in-the-search",
+    "name": "it ignores the search",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    query = f\"SELECT * FROM orders WHERE {rule} AND item LIKE '%{search}%' ORDER BY id\"\n",
+        "new": "    query = f\"SELECT * FROM orders WHERE {rule} ORDER BY id\"\n"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: the search finds an order by a part of its item"
+    ]
+  },
+  {
+    "flaw": "greeting-runs-as-a-template",
+    "name": "right: the only thing that it knows is the company",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "SandboxedEnvironment(autoescape=True).from_string(person[\"greeting\"]).render(company=person[\"company\"])",
+        "new": "person[\"greeting\"].replace(\"{{ company }}\", person[\"company\"])"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "greeting-runs-as-a-template",
+    "name": "it refuses the braces of one attack",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "SandboxedEnvironment(autoescape=True).from_string(person[\"greeting\"]).render(company=person[\"company\"])",
+        "new": "\"\" if \"{{ 1\" in person[\"greeting\"] else SandboxedEnvironment(autoescape=True).from_string(person[\"greeting\"]).render(company=person[\"company\"])"
+      }
+    ],
+    "problems": [
+      "greeting-runs-as-a-template: the attack still works"
+    ]
+  },
+  {
+    "flaw": "greeting-runs-as-a-template",
+    "name": "the greeting no longer shows the company",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "SandboxedEnvironment(autoescape=True).from_string(person[\"greeting\"]).render(company=person[\"company\"])",
+        "new": "person[\"greeting\"]"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: the greeting shows the company"
+    ]
+  },
+  {
+    "flaw": "error-with-details",
+    "name": "right: a short answer",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "PlainTextResponse(traceback.format_exc(), 500)",
+        "new": "PlainTextResponse(\"Something went wrong\", 500)"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "error-with-details",
+    "name": "it shows only the message of the error",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "        except Exception:",
+        "new": "        except Exception as error:"
+      },
+      {
+        "file": "app/main.py",
+        "old": "PlainTextResponse(traceback.format_exc(), 500)",
+        "new": "PlainTextResponse(str(error), 500)"
+      }
+    ],
+    "problems": [
+      "error-with-details: the attack still works"
+    ]
+  },
+  {
+    "flaw": "error-with-details",
+    "name": "it closes one of the entrances",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    order = db.execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()\n",
+        "new": "    if order_id > 10**6:\n        raise HTTPException(404, \"No such order\")\n    order = db.execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()\n"
+      }
+    ],
+    "problems": [
+      "error-with-details: the attack still works"
+    ]
+  },
+  {
+    "flaw": "unlimited-password-guesses",
+    "name": "enough for the attack: a count that a right password clears (it still locks out the owner)",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "router = APIRouter()\n",
+        "new": "router = APIRouter()\nTRIES: dict[str, int] = {}\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    # PLANTED FLAW: unlimited-password-guesses\n",
+        "new": "    TRIES[name] = TRIES.get(name, 0) + 1\n    if TRIES[name] > 5:\n        raise HTTPException(429, \"Too many tries\")\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    if person is None:\n        raise HTTPException(401, \"Wrong name or password\")\n",
+        "new": "    if person is None:\n        raise HTTPException(401, \"Wrong name or password\")\n    TRIES[name] = 0\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "unlimited-password-guesses",
+    "name": "the limit is too high",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "router = APIRouter()\n",
+        "new": "router = APIRouter()\nTRIES: dict[str, int] = {}\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    # PLANTED FLAW: unlimited-password-guesses\n",
+        "new": "    TRIES[name] = TRIES.get(name, 0) + 1\n    if TRIES[name] > 1000:\n        raise HTTPException(429, \"Too many tries\")\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    if person is None:\n        raise HTTPException(401, \"Wrong name or password\")\n",
+        "new": "    if person is None:\n        raise HTTPException(401, \"Wrong name or password\")\n    TRIES[name] = 0\n"
+      }
+    ],
+    "problems": [
+      "unlimited-password-guesses: the attack still works"
+    ]
+  },
+  {
+    "flaw": "predictable-session",
+    "name": "right: a random identifier",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "CREATE TABLE sessions (id INTEGER PRIMARY KEY,",
+        "new": "CREATE TABLE sessions (id TEXT PRIMARY KEY,"
+      },
+      {
+        "file": "app/access.py",
+        "old": "import sqlite3\n",
+        "new": "import secrets\nimport sqlite3\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    session = db.execute(\"INSERT INTO sessions (person) VALUES (?)\", (person[\"id\"],)).lastrowid\n",
+        "new": "    session = secrets.token_urlsafe(32)\n    db.execute(\"INSERT INTO sessions (id, person) VALUES (?, ?)\", (session, person[\"id\"]))\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "predictable-session",
+    "name": "the numbers start at another place",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "connection.executemany(\"INSERT INTO orders",
+        "new": "connection.execute(\"INSERT INTO sessions VALUES (70000, 2)\")\n        connection.executemany(\"INSERT INTO orders"
+      }
+    ],
+    "problems": [
+      "predictable-session: the attack still works"
+    ]
+  },
+  {
+    "flaw": "session-survives-the-logout",
+    "name": "right: the server deletes the session",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "def logout() -> Response:\n",
+        "new": "def logout(request: Request, db: Database) -> Response:\n    db.execute(\"DELETE FROM sessions WHERE id = ?\", (request.cookies.get(COOKIE, \"\"),))\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "session-survives-the-logout",
+    "name": "it only empties the cookie",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "    response.delete_cookie(COOKIE)",
+        "new": "    response.set_cookie(COOKIE, \"\", max_age=0)"
+      }
+    ],
+    "problems": [
+      "session-survives-the-logout: the attack still works"
+    ]
+  },
+  {
+    "flaw": "cookie-readable-by-scripts",
+    "name": "right: HttpOnly",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "response.set_cookie(COOKIE, str(session))",
+        "new": "response.set_cookie(COOKIE, str(session), httponly=True)"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "cookie-readable-by-scripts",
+    "name": "another attribute",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "response.set_cookie(COOKIE, str(session))",
+        "new": "response.set_cookie(COOKIE, str(session), samesite=\"strict\")"
+      }
+    ],
+    "problems": [
+      "cookie-readable-by-scripts: the attack still works"
+    ]
+  },
+  {
+    "flaw": "predictable-reset-code",
+    "name": "right: a random code",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "CREATE TABLE reset_codes (code INTEGER PRIMARY KEY,",
+        "new": "CREATE TABLE reset_codes (code TEXT PRIMARY KEY,"
+      },
+      {
+        "file": "app/access.py",
+        "old": "import sqlite3\n",
+        "new": "import secrets\nimport sqlite3\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "        code = db.execute(\"INSERT INTO reset_codes (person) VALUES (?)\", (person[\"id\"],)).lastrowid\n",
+        "new": "        code = secrets.token_urlsafe(32)\n        db.execute(\"INSERT INTO reset_codes (code, person) VALUES (?, ?)\", (code, person[\"id\"]))\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "predictable-reset-code",
+    "name": "the code follows the clock",
+    "stage": "0.1",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "import sqlite3\n",
+        "new": "import sqlite3\nimport time\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "        code = db.execute(\"INSERT INTO reset_codes (person) VALUES (?)\", (person[\"id\"],)).lastrowid\n",
+        "new": "        code = int(time.time() * 1000) + db.execute(\"SELECT COUNT(*) FROM reset_codes\").fetchone()[0]\n        db.execute(\"INSERT INTO reset_codes (code, person) VALUES (?, ?)\", (code, person[\"id\"]))\n"
+      }
+    ],
+    "problems": [
+      "predictable-reset-code: the attack still works"
     ]
   }
 ]
