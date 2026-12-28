@@ -1,0 +1,15 @@
+{"at": "2026-06-10T08:02:11+00:00", "event": "login_accepted", "who": "carla", "from": "192.0.2.40"}
+{"at": "2026-06-10T08:15:40+00:00", "event": "login_accepted", "who": "ana", "from": "192.0.2.10"}
+{"at": "2026-06-10T08:31:05+00:00", "event": "login_refused", "who": "bruno", "from": "198.51.100.20", "address": "POST /login", "status": 401}
+{"at": "2026-06-10T08:31:22+00:00", "event": "login_accepted", "who": "bruno", "from": "198.51.100.20"}
+{"at": "2026-06-10T09:10:48+00:00", "event": "price_approved", "who": "carla", "from": "192.0.2.40", "order": 17, "price": 12000}
+{"at": "2026-06-10T10:05:33+00:00", "event": "login_accepted", "who": "diego", "from": "192.0.2.61"}
+{"at": "2026-06-10T10:07:02+00:00", "event": "request_refused", "who": "diego", "from": "192.0.2.61", "address": "GET /orders/{order_id}", "status": 404, "order": "71"}
+{"at": "2026-06-10T11:40:19+00:00", "event": "feed_refused", "who": null, "from": "192.0.2.200", "address": "GET /feed/orders", "status": 401}
+{"at": "2026-06-10T13:26:50+00:00", "event": "login_accepted", "who": "elena", "from": "192.0.2.77"}
+{"at": "2026-06-10T14:02:37+00:00", "event": "login_refused", "who": "a name that does not exist", "from": "192.0.2.61", "address": "POST /login", "status": 401}
+{"at": "2026-06-10T14:55:09+00:00", "event": "login_accepted", "who": "farid", "from": "198.51.100.93"}
+{"at": "2026-06-10T15:12:44+00:00", "event": "price_approved", "who": "carla", "from": "192.0.2.40", "order": 21, "price": 8450}
+{"at": "2026-06-10T16:20:01+00:00", "event": "reset_asked", "who": "farid", "from": "198.51.100.93"}
+{"at": "2026-06-10T16:22:58+00:00", "event": "password_changed", "who": "farid", "from": "198.51.100.93"}
+{"at": "2026-06-10T16:23:30+00:00", "event": "login_accepted", "who": "farid", "from": "198.51.100.93"}
