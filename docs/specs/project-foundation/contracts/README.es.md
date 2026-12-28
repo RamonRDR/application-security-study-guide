@@ -23,7 +23,7 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 ## Práctica
 
-[`practice/check.py`](../../../../practice/check.py) recibe el ID de un fallo, o un módulo, y comprueba la copia de Stockgate del estudiante en la carpeta actual. Inicia copias nuevas de ese portal en `127.0.0.1`, con datos temporales. Primero ejecuta el ataque de cada fallo y después los usos de [`practice/uses.py`](../../../../practice/uses.py). Muestra cada problema y termina con 1 cuando hay alguno. Un ataque que no se pudo intentar, o que terminó en un error interno, también es un problema. Ejecuta el código del estudiante, siempre en el equipo del estudiante: CI nunca lo hace.
+[`practice/check.py`](../../../../practice/check.py) recibe el ID de un fallo, o un módulo, y comprueba la copia de Stockgate del estudiante en la carpeta actual. Inicia copias nuevas de ese portal en `127.0.0.1`, con datos temporales y sin confiar en las cabeceras de un proxy. Primero ejecuta el ataque de cada fallo y después los usos de [`practice/uses.py`](../../../../practice/uses.py). Muestra cada problema y termina con 1 cuando hay alguno. Un ataque que no se pudo intentar, o que terminó en un error interno, también es un problema. Ejecuta el código del estudiante, siempre en el equipo del estudiante: CI nunca lo hace.
 
 [`practice/fixes.json`](../../../../practice/fixes.json) tiene ejemplos de corrección, correctos y equivocados, con los problemas exactos que cada uno debe causar. `scripts/security_smoke.py` los demuestra en CI, y también que toda etapa supera los usos normales.
 

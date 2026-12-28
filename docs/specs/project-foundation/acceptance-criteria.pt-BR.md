@@ -24,6 +24,16 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-02.02 · Toda saída mostrada foi observada no Linux, e cada limite da conferência está escrito na aula ou na auditoria
 - [x] AC-02.03 · O verificador aceita a correção certa de duas falhas e recusa as erradas, cada uma com os problemas exatos esperados
 - [x] AC-02.04 · O verificador não acha problema no uso normal do Stockgate 0.1
-- [ ] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-02.06 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-02.07 · Squash autorizado e conferência da main depois do merge
+- [x] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-02.06 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-02.07 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Vinte e quatro aulas do M01, M02 e M03 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-03.02 · No Stockgate 0.2 e 0.3, os ataques de cada falha corrigida falham, os de cada falha aberta ainda funcionam e os usos normais passam
+- [x] AC-03.03 · O caminho de um aluno, do fim do M00 ao fim do M03, foi executado em uma pasta só, e o verificador aceitou o M02 e o M03
+- [x] AC-03.04 · O verificador aceita a correção certa de cada uma das oito falhas e recusa as erradas, cada uma com os problemas exatos esperados
+- [ ] AC-03.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-03.06 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-03.07 · Squash autorizado e conferência da main depois do merge

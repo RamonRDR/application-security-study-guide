@@ -1,10 +1,12 @@
 """What stage 0.3 fixed: guesses, sessions, cookies, password reset and the second factor."""
 import re
+import runpy
 import sqlite3
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+import uvicorn
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -260,6 +262,14 @@ def test_the_reset_does_not_remove_the_second_factor(visitor: TestClient, log_in
     turn_on(ana, moving)
     change(visitor, ask_for_a_code(visitor, ana))
     assert visitor.post("/login", data={"name": "ana", "password": "blue pallets sing"}).status_code == 401
+
+
+def test_a_visitor_does_not_choose_the_address_that_is_counted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    settings: dict[str, object] = {}
+    monkeypatch.setenv("STOCKGATE_DATA", str(tmp_path / "data"))
+    monkeypatch.setattr(uvicorn, "run", lambda _app, **given: settings.update(given))
+    runpy.run_module("app", run_name="__main__")
+    assert settings["host"] == "127.0.0.1" and settings["proxy_headers"] is False
 
 
 # Practice data

@@ -6,7 +6,7 @@
 
 A free, independent guide to defensive application security for backend developers, in English, Portuguese and Spanish. You receive a portal with planted flaws. You prove each flaw with a test, fix its cause and show that the attack stopped, always on your own machine. The project is Stockgate, the supplier portal of a fictional company, with Python, FastAPI and SQLite.
 
-**Status:** in development. The first stage of Stockgate is ready, and the first module, [Getting Started](modules/m00/what-is-application-security/README.md), is published.
+**Status:** in development. Stockgate is ready up to stage 0.3, and four modules are published. Start with [Getting Started](modules/m00/what-is-application-security/README.md).
 
 > **Warning:** the folder `stockgate` has flaws on purpose. Run it only on your machine, never publish it, and never test a system without the permission of its owner.
 

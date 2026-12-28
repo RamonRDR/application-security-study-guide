@@ -7,8 +7,8 @@ Cada sprint es un PR, con su propia revisión y autorización de squash.
 | Sprint | Entrega | Estado |
 |---:|---|---|
 | 1 | Fundación, CI, currículo planificado, Stockgate 0.1 y mapa de superposición | Completado |
-| 2 | M00 y el verificador de la práctica | En curso |
-| 3 | M01, M02 y M03 | Planificado |
+| 2 | M00 y el verificador de la práctica | Completado |
+| 3 | M01, M02 y M03, y Stockgate 0.2 y 0.3 | En curso |
 | 4 | M04, M05 y M06 | Planificado |
 | 5 | M07, M08 y M10 | Planificado |
 | 6 | Proyectos de M09 y evaluaciones de M11 | Planificado |
