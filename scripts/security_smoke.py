@@ -1,12 +1,13 @@
 """Test every Stockgate stage, attack each planted flaw of it and prove the checker of the practice.
 
-Usage: python -m scripts.security_smoke
+Usage: python -m scripts.security_smoke [defects]
 
 A flaw that a later stage fixes must still be open: its attack has to work. A flaw that is already
 fixed must be closed: the same attack has to fail. Every portal listens only on 127.0.0.1, with a new
 data folder for each attack. Then the checker of the practice must accept every stage and give the
-expected answer to each example of practice/fixes.json, right or wrong. This script uses the standard library only; the stages need
-stockgate/requirements/dev.txt.
+expected answer to each example of practice/fixes.json, right or wrong. The answer of each project and challenge must
+pass and its start must not; "defects" also plants every defect of theirs, which is slower. At last, it runs the quizzes
+that have a check. This script uses the standard library only; what it runs needs stockgate/requirements/dev.txt.
 """
 import json
 import re
@@ -18,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from practice.check import check, normal_use
+from scripts import assessments, practice_contract
 from stockgate.attacks import ATTACKS
 from stockgate.portal import running
 
@@ -99,7 +101,26 @@ def try_fix(fix):
     return None if right else "%s, %s: %s" % (fix["flaw"], fix["name"], found)
 
 
-def main():
+def try_exercises(defects):
+    """Return the errors and the number of proofs."""
+    wrong, count = [], 0
+    for label, found, expected, printed in practice_contract.prove(defects=defects, workers=4):
+        count += 1
+        right = found == expected
+        print("%s  %s" % ("ok  " if right else "FAIL", label), flush=True)
+        if not right:
+            print(printed)
+            wrong.append("%s: expected %s, found %s" % (label, expected, found))
+    return wrong, count
+
+
+def try_quiz(quiz):
+    found = assessments.check_errors(quiz)
+    print("%s  %s: the answer is proved" % ("FAIL" if found else "ok  ", quiz["id"]), flush=True)
+    return "; ".join(found) or None
+
+
+def main(arguments=()):
     found, listed = stages(), flaws()
     fixes = read_fixes()
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -107,12 +128,16 @@ def main():
         results += [pool.submit(try_attack, stage, flaw) for stage in found for flaw in listed]
         results += [pool.submit(try_stage, stage) for stage in found]
         results += [pool.submit(try_fix, fix) for fix in fixes]
-    wrong = [result.result() for result in results if result.result()]
+    proofs, count = try_exercises("defects" in arguments)
+    quizzes = [quiz for quiz in assessments.read_all()["quizzes"] if "check" in quiz]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results += [pool.submit(try_quiz, quiz) for quiz in quizzes]
+    wrong = [result.result() for result in results if result.result()] + proofs
     if wrong:
         raise SystemExit("Unexpected result: " + "; ".join(wrong))
-    print("Security smoke: %d stage(s), %d attack(s) and %d example(s) of a fix with the expected result."
-          % (len(found), len(found) * len(listed), len(fixes)))
+    print("Security smoke: %d stage(s), %d attack(s), %d example(s) of a fix, %d proof(s) of the exercises and "
+          "%d quiz(zes) with the expected result." % (len(found), len(found) * len(listed), len(fixes), count, len(quizzes)))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
