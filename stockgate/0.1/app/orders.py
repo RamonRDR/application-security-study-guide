@@ -1,6 +1,6 @@
 """Orders, comments, prices and documents."""
+import re
 import sqlite3
-from pathlib import PurePosixPath
 from typing import Annotated
 
 from fastapi import APIRouter, Form, HTTPException, Request, UploadFile
@@ -18,6 +18,12 @@ def find_order(db: sqlite3.Connection, order_id: int, person: sqlite3.Row) -> sq
         raise HTTPException(404, "No such order")
     # PLANTED FLAW: order-of-another-company (it never compares the order with the person)
     return order
+
+
+def only_name(filename: str) -> str:
+    """Drop folders and Windows drives (`C:`), so that no practice file is written outside its folder."""
+    name = re.split(r"[/\\:]", filename)[-1]
+    return "document" if name in ("", ".", "..") else name
 
 
 @router.get("/orders", response_class=HTMLResponse)
@@ -60,9 +66,7 @@ def add_document(request: Request, db: Database, person: Person, order_id: int, 
     folder = request.app.state.folder / "documents" / str(order_id)
     folder.mkdir(exist_ok=True)
     # PLANTED FLAW: page-sent-as-a-document (it accepts any type, and the browser opens it)
-    # The name loses its folders, so that no practice file is written outside this one.
-    name = PurePosixPath((document.filename or "").replace("\\", "/")).name or "document"
-    (folder / name).write_bytes(document.file.read())
+    (folder / only_name(document.filename or "")).write_bytes(document.file.read())
     return go_to(f"/orders/{order_id}")
 
 

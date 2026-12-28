@@ -2,12 +2,14 @@
 import http.server
 import threading
 from collections.abc import Callable, Iterator
+from pathlib import PureWindowsPath
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app import __version__
+from app.orders import only_name
 
 LogIn = Callable[[str], TestClient]
 
@@ -68,11 +70,19 @@ def test_document(log_in: LogIn) -> None:
     assert ana.get("/orders/1/document", params={"name": "other.pdf"}).status_code == 404
 
 
-@pytest.mark.parametrize("name", ["../../outside.txt", "..\\..\\outside.txt", "/outside.txt"])
+@pytest.mark.parametrize("name", ["../../outside.txt", "..\\..\\outside.txt", "/outside.txt", "C:outside.txt", "C:\\outside.txt"])
 def test_a_document_stays_in_its_folder(portal: FastAPI, log_in: LogIn, name: str) -> None:
     log_in("ana").post("/orders/1/documents", files={"document": (name, b"practice")})
     files = [path.relative_to(portal.state.folder) for path in portal.state.folder.rglob("*.txt")]
     assert [path.as_posix() for path in files] == ["documents/1/outside.txt"]
+
+
+@pytest.mark.parametrize("name", ["C:outside.txt", "C:\\outside.txt", "C:", "..", "a/..", "C:..", "note.txt:hidden"])
+def test_a_name_never_leaves_the_folder_on_windows(name: str) -> None:
+    folder = PureWindowsPath("D:/practice/documents/1")
+    path = folder / only_name(name)
+    assert path.parent == folder
+    assert ":" not in path.name and path.name not in ("", "..")
 
 
 def test_the_greeting_cannot_reach_the_machine(log_in: LogIn) -> None:

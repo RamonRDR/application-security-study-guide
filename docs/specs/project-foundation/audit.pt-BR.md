@@ -7,7 +7,7 @@
 Conferido localmente em 28/12/2026 no Linux:
 
 - O validador da fundação, o validador do currículo e os testes unitários passam, só com a biblioteca padrão.
-- O Stockgate 0.1 passa nos 27 testes dele, e os 22 ataques funcionam contra ele, cada um com uma cópia nova do portal.
+- O Stockgate 0.1 passa nos 36 testes dele, e os 22 ataques funcionam contra ele, cada um com uma cópia nova do portal.
 - Todo link do mapa de sobreposição leva a um arquivo que existe na release publicada, nos três idiomas.
 
 Os ataques falam HTTP diretamente: nenhum navegador foi usado neste sprint. Ainda não existe correção, então nada aqui prova que um ataque é barrado.
