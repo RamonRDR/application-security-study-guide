@@ -34,7 +34,7 @@ Sprint 2 closed on 2026-12-28: PR 3 squashed as `5747c88`, with the four require
 
 Checked locally on 2026-12-28 on Linux:
 
-- The code of M02 and M03 was extracted from the published English lessons and applied to one folder, from the end of M00 to the end of M03. Each new test failed before its fix and passed after it. The checker accepted both modules.
+- The code of M02 and M03 was extracted from the published English lessons and applied to one folder, from the end of M00 to the end of M03. The tests that prove a flaw failed before its fix and passed after it. The checker accepted both modules.
 - The threat model of M01 was written from the behavior and the code of stage 0.1. Its two diagrams were drawn with Mermaid in Chromium, and not on GitHub.
 - The behavior of the session cookie was seen in Chromium 159, on a local address without HTTPS.
 - A defect of Stockgate was found and fixed in the three stages: the answer left before the data was saved, so the next request could still see the old data.

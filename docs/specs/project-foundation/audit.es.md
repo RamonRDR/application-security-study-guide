@@ -34,7 +34,7 @@ El Sprint 2 se cerró el 28/12/2026: el PR 3 entró por squash como `5747c88`, c
 
 Verificado localmente el 28/12/2026 en Linux:
 
-- El código de M02 y M03 se extrajo de las lecciones publicadas en inglés y se aplicó en una sola carpeta, del final de M00 al final de M03. Cada prueba nueva falló antes de su corrección y pasó después de ella. El verificador aceptó los dos módulos.
+- El código de M02 y M03 se extrajo de las lecciones publicadas en inglés y se aplicó en una sola carpeta, del final de M00 al final de M03. Las pruebas que demuestran un fallo fallaron antes de la corrección y pasaron después de ella. El verificador aceptó los dos módulos.
 - El modelo de amenazas de M01 se escribió a partir del comportamiento y del código de la etapa 0.1. Sus dos diagramas se dibujaron con Mermaid en Chromium, y no en GitHub.
 - El comportamiento de la cookie de sesión se vio en Chromium 159, en una dirección local sin HTTPS.
 - Se encontró y corrigió un defecto de Stockgate en las tres etapas: la respuesta salía antes de guardar los datos, así que la petición siguiente todavía podía ver los datos antiguos.
