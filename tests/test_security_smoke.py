@@ -23,6 +23,11 @@ class StageTests(unittest.TestCase):
             (root / "0.2").write_text("a file is not a stage", encoding="utf-8")
             self.assertEqual([path.name for path in stages(root)], ["0.9", "0.10", "1.0"])
 
+    def test_each_stage_reports_its_own_version(self):
+        for stage in stages():
+            with self.subTest(stage=stage.name):
+                self.assertIn('__version__ = "%s.' % stage.name, (stage / "app/__init__.py").read_text(encoding="utf-8"))
+
     def test_no_stage_is_an_error(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
             stages(Path(folder))

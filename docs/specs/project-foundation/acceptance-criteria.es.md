@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. Un elemento marcado tiene evidencia en el repositorio; los demás dependen de GitHub.
+Un elemento marcado tiene evidencia en el repositorio; los demás dependen de GitHub.
+
+## Sprint 1
 
 - [x] AC-01.01 · Documentos de fundación y diez ADR en tres idiomas
 - [x] AC-01.02 · Manifiesto con 12 módulos y 96 entradas planificadas, ID estables, objetivos y prerrequisitos
@@ -11,7 +13,17 @@ Sprint 1. Un elemento marcado tiene evidencia en el repositorio; los demás depe
 - [x] AC-01.05 · Stockgate 0.1 supera sus pruebas, y el ataque de cada fallo plantado funciona contra él
 - [x] AC-01.06 · Toda action está fijada por el SHA completo del commit
 - [x] AC-01.07 · Repositorio público, licencia MIT y configuración aprobada, verificados por lectura
-- [ ] AC-01.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-01.08 · CI aprobado en Ubuntu y Windows, con logs leídos
 - [x] AC-01.09 · Cuatro checks obligatorios en modo estricto, verificados por lectura
-- [ ] AC-01.10 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-01.11 · Squash autorizado y verificación de main después del merge
+- [x] AC-01.10 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-01.11 · Squash autorizado y verificación de main después del merge
+
+## Sprint 2
+
+- [x] AC-02.01 · Siete lecciones de M00 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-02.02 · Toda salida mostrada se observó en Linux, y cada límite de la verificación está escrito en la lección o en la auditoría
+- [x] AC-02.03 · El verificador acepta la corrección correcta de dos fallos y rechaza las equivocadas, cada una con los problemas exactos esperados
+- [x] AC-02.04 · El verificador no encuentra problemas en el uso normal de Stockgate 0.1
+- [ ] AC-02.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-02.06 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-02.07 · Squash autorizado y verificación de main después del merge

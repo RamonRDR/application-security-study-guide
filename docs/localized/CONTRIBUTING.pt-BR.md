@@ -22,3 +22,5 @@ Para testar o Stockgate e executar os ataques na sua máquina, instale os pacote
 python -m pip install --require-hashes -r stockgate/requirements/dev.txt
 python -m scripts.security_smoke
 ```
+
+O mesmo comando prova o verificador da prática, `practice/check.py`, contra os exemplos de `practice/fixes.json`.

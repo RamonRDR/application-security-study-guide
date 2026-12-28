@@ -22,3 +22,5 @@ To test Stockgate and run its attacks on your machine, install the locked packag
 python -m pip install --require-hashes -r stockgate/requirements/dev.txt
 python -m scripts.security_smoke
 ```
+
+The same command proves the checker of the practice, `practice/check.py`, against the examples of `practice/fixes.json`.

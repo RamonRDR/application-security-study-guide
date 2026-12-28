@@ -1,0 +1,146 @@
+[
+  {
+    "flaw": "staff-page-open-to-suppliers",
+    "name": "the flaw is still there",
+    "stage": "0.1",
+    "file": "app/people.py",
+    "changes": [
+      {
+        "old": "ORDER BY name",
+        "new": "ORDER BY id"
+      }
+    ],
+    "problems": [
+      "staff-page-open-to-suppliers: the attack still works"
+    ]
+  },
+  {
+    "flaw": "staff-page-open-to-suppliers",
+    "name": "right: only the staff opens the page",
+    "stage": "0.1",
+    "file": "app/people.py",
+    "changes": [
+      {
+        "old": "from fastapi import APIRouter, Request\n",
+        "new": "from fastapi import APIRouter, HTTPException, Request\n"
+      },
+      {
+        "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
+        "new": "    if person[\"role\"] != \"staff\":\n        raise HTTPException(403, \"Only the staff\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "staff-page-open-to-suppliers",
+    "name": "the refusal is itself an error, because of a missing import",
+    "stage": "0.1",
+    "file": "app/people.py",
+    "changes": [
+      {
+        "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
+        "new": "    if person[\"role\"] != \"staff\":\n        raise HTTPException(403, \"Only the staff\")\n"
+      }
+    ],
+    "problems": [
+      "staff-page-open-to-suppliers: the attack caused an internal error: GET /staff/people"
+    ]
+  },
+  {
+    "flaw": "staff-page-open-to-suppliers",
+    "name": "it stops the person of the test and not the others",
+    "stage": "0.1",
+    "file": "app/people.py",
+    "changes": [
+      {
+        "old": "from fastapi import APIRouter, Request\n",
+        "new": "from fastapi import APIRouter, HTTPException, Request\n"
+      },
+      {
+        "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
+        "new": "    if person[\"name\"] == \"ana\":\n        raise HTTPException(403, \"Only the staff\")\n"
+      }
+    ],
+    "problems": [
+      "staff-page-open-to-suppliers: the attack still works"
+    ]
+  },
+  {
+    "flaw": "staff-page-open-to-suppliers",
+    "name": "it closes the page for everyone",
+    "stage": "0.1",
+    "file": "app/people.py",
+    "changes": [
+      {
+        "old": "from fastapi import APIRouter, Request\n",
+        "new": "from fastapi import APIRouter, HTTPException, Request\n"
+      },
+      {
+        "old": "    # PLANTED FLAW: staff-page-open-to-suppliers (the menu hides the link, and nothing else checks)\n",
+        "new": "    raise HTTPException(403, \"Closed\")\n"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: the staff reads the phone of each person"
+    ]
+  },
+  {
+    "flaw": "price-changed-after-the-approval",
+    "name": "right: only an open order changes its price",
+    "stage": "0.1",
+    "file": "app/orders.py",
+    "changes": [
+      {
+        "old": "    find_order(db, order_id, person)\n    # PLANTED FLAW: price-changed-after-the-approval\n",
+        "new": "    if find_order(db, order_id, person)[\"status\"] != \"open\":\n        raise HTTPException(409, \"The price was already approved\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "price-changed-after-the-approval",
+    "name": "it protects one order and not the rule",
+    "stage": "0.1",
+    "file": "app/orders.py",
+    "changes": [
+      {
+        "old": "    # PLANTED FLAW: price-changed-after-the-approval\n",
+        "new": "    if order_id == 1:\n        raise HTTPException(409, \"The price was already approved\")\n"
+      }
+    ],
+    "problems": [
+      "price-changed-after-the-approval: the attack still works"
+    ]
+  },
+  {
+    "flaw": "price-changed-after-the-approval",
+    "name": "it refuses every change of price",
+    "stage": "0.1",
+    "file": "app/orders.py",
+    "changes": [
+      {
+        "old": "    # PLANTED FLAW: price-changed-after-the-approval\n",
+        "new": "    raise HTTPException(409, \"The price was already approved\")\n"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: a supplier changes the price of its open order"
+    ]
+  },
+  {
+    "flaw": "price-changed-after-the-approval",
+    "name": "the portal no longer starts",
+    "stage": "0.1",
+    "file": "app/orders.py",
+    "changes": [
+      {
+        "old": "router = APIRouter()",
+        "new": "router = APIRouter("
+      }
+    ],
+    "problems": [
+      "price-changed-after-the-approval: the attack could not be tried: SyntaxError: '(' was never closed",
+      "normal use: SyntaxError: '(' was never closed"
+    ]
+  }
+]

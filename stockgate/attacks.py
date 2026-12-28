@@ -1,7 +1,7 @@
 """One small attack for each planted flaw of Stockgate, with the standard library only.
 
 Each attack receives a running copy of the portal and returns True when it worked. They reach only
-the portal that scripts/security_smoke.py starts on 127.0.0.1. Never point them at another system:
+the portal that stockgate/portal.py starts on 127.0.0.1. Never point them at another system:
 testing a system without the permission of its owner can be a crime.
 """
 import hashlib
@@ -141,7 +141,7 @@ def _(portal):
 
 @attack("staff-page-open-to-suppliers")
 def _(portal):
-    return "555-0102" in visitor(portal, "ana").get("/staff/people")[2]
+    return any("555-0100" in visitor(portal, name).get("/staff/people")[2] for name in ("ana", "bruno"))
 
 
 @attack("role-changed-by-the-profile")
@@ -153,9 +153,10 @@ def _(portal):
 
 @attack("price-changed-after-the-approval")
 def _(portal):
-    ana = visitor(portal, "ana")
+    ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
     ana.post("/orders/1/price", price=99000)
-    return "99000 cents, approved" in ana.get("/orders/1")[2]
+    bruno.post("/orders/3/price", price=99000)
+    return "99000 cents" in ana.get("/orders/1")[2] or "99000 cents" in bruno.get("/orders/3")[2]
 
 
 @attack("script-in-a-comment")

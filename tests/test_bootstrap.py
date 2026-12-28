@@ -108,7 +108,9 @@ class BootstrapTests(unittest.TestCase):
                 self.assertEqual(unpinned_actions(text + "  - name: Checkout\n    uses: " + name + "\n"), [name])
 
     def test_quality_tooling_uses_standard_library_only(self):
-        for relative in ("scripts/validate.py", "scripts/security_smoke.py", "stockgate/attacks.py", "scripts/validate_curriculum.py",
+        for relative in ("scripts/validate.py", "scripts/security_smoke.py", "stockgate/attacks.py", "stockgate/portal.py",
+                         "practice/check.py", "practice/uses.py", "scripts/validate_curriculum.py",
+                         "tests/test_practice.py", "tests/test_lessons.py",
                          "tests/test_bootstrap.py", "tests/test_curriculum.py", "tests/test_security_smoke.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
@@ -121,7 +123,7 @@ class BootstrapTests(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     with self.subTest(relative=relative, module=name):
-                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "stockgate"))
+                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "stockgate", "practice"))
 
 
 if __name__ == "__main__":
