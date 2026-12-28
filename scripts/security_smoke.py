@@ -47,6 +47,14 @@ def is_open(flaw, stage):
     return version(stage.name) < version(flaw["fixedIn"])
 
 
+def try_tests(stage):
+    """Run the tests of a stage. Return an error text, or None when all of them pass."""
+    done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=stage,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+    print("%s tests:\n%s" % (stage.name, done.stdout), flush=True)
+    return "%s tests" % stage.name if done.returncode else None
+
+
 def try_attack(stage, flaw):
     """Return an error text, or None when the result is the expected one."""
     with running(stage) as portal:
@@ -93,11 +101,10 @@ def try_fix(fix):
 
 def main():
     found, listed = stages(), flaws()
-    for stage in found:
-        subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=stage, check=True)
     fixes = read_fixes()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = [pool.submit(try_attack, stage, flaw) for stage in found for flaw in listed]
+        results = [pool.submit(try_tests, stage) for stage in found]
+        results += [pool.submit(try_attack, stage, flaw) for stage in found for flaw in listed]
         results += [pool.submit(try_stage, stage) for stage in found]
         results += [pool.submit(try_fix, fix) for fix in fixes]
     wrong = [result.result() for result in results if result.result()]

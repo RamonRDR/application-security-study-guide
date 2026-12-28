@@ -6,6 +6,7 @@ testing a system without the permission of its owner can be a crime.
 """
 import ast
 import hashlib
+import http.client
 import http.cookiejar
 import http.server
 import json
@@ -30,6 +31,23 @@ def attack(name):
     return register
 
 
+class OpenConnection(http.client.HTTPConnection):
+    """Like a browser, it does not ask the server to close the connection after the answer.
+
+    The portal may answer before it reads the whole form. If it also closed at that moment, Windows could
+    throw the answer away, and the visitor would see a network error in its place.
+    """
+
+    def putheader(self, name, *values):
+        if name.lower() != "connection":
+            super().putheader(name, *values)
+
+
+class OpenHandler(urllib.request.HTTPHandler):
+    def http_open(self, request):
+        return self.do_open(OpenConnection, request)
+
+
 class Browser:
     """A visitor with its own cookies. It never uses a proxy and returns errors like any other answer.
 
@@ -40,7 +58,7 @@ class Browser:
         self.hidden = {}
         self.portal, self.cookies = portal, http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.cookies))
+            OpenHandler(), urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.cookies))
 
     def send(self, path, data=None, headers=None):
         """Return the status, the headers and the text."""
