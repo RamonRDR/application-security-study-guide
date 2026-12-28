@@ -15,3 +15,15 @@ Los ataques hablan HTTP directamente: no se usó ningún navegador en este sprin
 Repositorio verificado por lectura el 28/12/2026: público, MIT, `main` en `458f0fd`. El ruleset `main protection` (30489966) está activo y exige los cuatro checks en modo estricto.
 
 Este registro no verifica: los runners de GitHub ni Codex Review. Su evidencia queda en el PR.
+
+## Sprint 2
+
+El Sprint 1 se cerró el 28/12/2026: el PR 2 entró por squash como `3f0d284`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- Los comandos de M00 se ejecutaron en una carpeta separada, como hace un estudiante, y las salidas mostradas vienen de ellos. El código de las dos últimas lecciones se extrajo de los archivos publicados y se ejecutó.
+- El verificador da la respuesta exacta esperada en los nueve ejemplos de corrección. Acepta una corrección equivocada que la última lección muestra a propósito, para enseñar el límite de un verificador.
+- El comentario con `<b>` se abrió en Chromium, y la palabra aparece en negrita.
+
+No verificado: la instalación de Python, que se leyó en la documentación oficial, y los comandos PowerShell, que no se ejecutaron.

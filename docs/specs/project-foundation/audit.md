@@ -15,3 +15,15 @@ The attacks speak HTTP directly: no browser was used in this sprint. No fix exis
 Repository read back on 2026-12-28: public, MIT, `main` at `458f0fd`. The ruleset `main protection` (30489966) is active and requires the four checks in strict mode.
 
 Not verified by this record: the GitHub runners and Codex Review. Their evidence belongs to the PR.
+
+## Sprint 2
+
+Sprint 1 closed on 2026-12-28: PR 2 squashed as `3f0d284`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The commands of M00 were run in a separate folder, as a learner does, and the outputs shown come from them. The code of the last two lessons was extracted from the published files and run.
+- The checker gives the exact answer expected for the nine examples of a fix. It accepts one wrong fix that the last lesson shows on purpose, to teach the limit of a checker.
+- The comment with `<b>` was opened in Chromium, and the word appears in bold.
+
+Not verified: the installation of Python, which was read in the official documentation, and the PowerShell commands, which were not run.

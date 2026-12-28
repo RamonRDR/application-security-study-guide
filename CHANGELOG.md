@@ -6,3 +6,4 @@
 
 - Basic documents, a small sample program with its defenses tested and CI on Ubuntu and Windows.
 - Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockgate 0.1 with 22 planted flaws and one attack for each, which replaces the sample program.
+- Sprint 2: M00 with seven lessons and answers, and the checker that the learner uses on their own copy of Stockgate: it attacks the copy and then uses it in 13 normal ways. CI proves it with nine examples of a fix, right and wrong.

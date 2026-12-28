@@ -57,7 +57,7 @@ O M01 entrega o modelo de ameaças do portal e não muda o código.
 | M10 | Referência de segurança | 12 |
 | M11 | Prática e entrevistas técnicas | 8 |
 
-Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). Nenhuma foi publicada ainda.
+Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). O [manifesto](../../../curriculum/manifest.json) diz quais estão publicadas.
 
 ## Projetos
 
