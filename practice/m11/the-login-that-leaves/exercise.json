@@ -1,0 +1,50 @@
+{
+  "startProblems": [
+    "test_an_address_of_another_site_becomes_the_page_of_the_loans",
+    "test_the_login_does_not_leave_the_site",
+    "test_the_page_of_the_login_does_not_send_a_known_reader_outside"
+  ],
+  "defects": [
+    {
+      "name": "the check only asks if the address begins with a slash",
+      "file": "app/main.py",
+      "old": "address if OUR_PATH.fullmatch(address) else HOME",
+      "new": "address if address.startswith(\"/\") else HOME",
+      "fails": [
+        "test_an_address_of_another_site_becomes_the_page_of_the_loans",
+        "test_the_login_does_not_leave_the_site",
+        "test_the_page_of_the_login_does_not_send_a_known_reader_outside"
+      ]
+    },
+    {
+      "name": "the check is a list of forbidden texts",
+      "file": "app/main.py",
+      "old": "address if OUR_PATH.fullmatch(address) else HOME",
+      "new": "HOME if \"://\" in address or address.startswith(\"//\") else address",
+      "fails": [
+        "test_the_login_does_not_leave_the_site",
+        "test_the_page_of_the_login_does_not_send_a_known_reader_outside",
+        "test_the_reader_goes_back_to_the_page_that_they_wanted"
+      ]
+    },
+    {
+      "name": "the form checks the address and the page of the login does not",
+      "file": "app/main.py",
+      "old": "        if session in sessions:\n            return RedirectResponse(inside(next), 303)",
+      "new": "        if session in sessions:\n            return RedirectResponse(next, 303)",
+      "fails": [
+        "test_the_page_of_the_login_does_not_send_a_known_reader_outside"
+      ]
+    },
+    {
+      "name": "every login ends in the loans",
+      "file": "app/main.py",
+      "old": "address if OUR_PATH.fullmatch(address) else HOME",
+      "new": "HOME",
+      "fails": [
+        "test_the_reader_goes_back_to_the_page_that_they_wanted",
+        "test_the_whole_way_from_a_book_to_the_login_and_back"
+      ]
+    }
+  ]
+}

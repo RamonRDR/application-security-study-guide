@@ -1,0 +1,74 @@
+{
+  "startProblems": [
+    "test_a_new_reader_does_not_receive_the_costs_that_a_manager_asked_for",
+    "test_nothing_is_prepared_for_who_left_and_came_back_later",
+    "test_the_number_of_an_export_does_not_open_it_for_another_person",
+    "test_the_role_at_the_moment_of_the_preparation_chooses_the_columns",
+    "test_who_left_before_the_preparation_does_not_receive_a_file",
+    "test_who_left_the_project_does_not_receive_a_file_that_was_ready"
+  ],
+  "defects": [
+    {
+      "name": "the file is delivered without looking at the project again",
+      "file": "app/main.py",
+      "old": "if role is None or export[\"costs\"] and role != \"manager\":",
+      "new": "if False:",
+      "fails": [
+        "test_a_new_reader_does_not_receive_the_costs_that_a_manager_asked_for",
+        "test_who_left_before_the_preparation_does_not_receive_a_file",
+        "test_who_left_the_project_does_not_receive_a_file_that_was_ready"
+      ]
+    },
+    {
+      "name": "only who left is refused, and not who lost the role",
+      "file": "app/main.py",
+      "old": "if role is None or export[\"costs\"] and role != \"manager\":",
+      "new": "if role is None:",
+      "fails": [
+        "test_a_new_reader_does_not_receive_the_costs_that_a_manager_asked_for"
+      ]
+    },
+    {
+      "name": "any member of the project receives the file",
+      "file": "app/main.py",
+      "old": "if export is None or export[\"person\"] != person:",
+      "new": "if export is None:",
+      "fails": [
+        "test_the_number_of_an_export_does_not_open_it_for_another_person"
+      ]
+    },
+    {
+      "name": "the preparation does not look at the role again",
+      "file": "app/main.py",
+      "old": "export[\"costs\"] = role == \"manager\"",
+      "new": "export[\"costs\"] = True",
+      "fails": [
+        "test_a_reader_receives_the_tasks_without_the_costs",
+        "test_a_reader_who_became_a_manager_still_receives_the_file",
+        "test_one_refused_export_does_not_stop_the_others",
+        "test_the_role_at_the_moment_of_the_preparation_chooses_the_columns"
+      ]
+    },
+    {
+      "name": "a refused export stops all the others",
+      "file": "app/main.py",
+      "old": "                    continue\n",
+      "new": "                    return\n",
+      "fails": [
+        "test_one_refused_export_does_not_stop_the_others"
+      ]
+    },
+    {
+      "name": "only managers receive files",
+      "file": "app/main.py",
+      "old": "if role is None or export[\"costs\"] and role != \"manager\":",
+      "new": "if role != \"manager\":",
+      "fails": [
+        "test_a_reader_receives_the_tasks_without_the_costs",
+        "test_nothing_is_prepared_for_who_left_and_came_back_later",
+        "test_one_refused_export_does_not_stop_the_others",
+        "test_the_role_at_the_moment_of_the_preparation_chooses_the_columns"
+      ]
+    }
+  ]
+}

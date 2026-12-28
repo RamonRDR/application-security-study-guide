@@ -1,0 +1,55 @@
+{
+  "startProblems": [
+    "test_an_order_that_was_refused_is_not_saved",
+    "test_two_orders_at_the_same_moment_do_not_share_a_coupon"
+  ],
+  "defects": [
+    {
+      "name": "the coupon is marked, and nobody looks at the result",
+      "file": "app/main.py",
+      "old": "if taken.rowcount != 1:",
+      "new": "if taken.rowcount < 0:",
+      "fails": [
+        "test_an_order_that_was_refused_is_not_saved",
+        "test_two_orders_at_the_same_moment_do_not_share_a_coupon"
+      ]
+    },
+    {
+      "name": "the coupon is used before the price of the delivery is known",
+      "file": "app/main.py",
+      "old": "\"SELECT used FROM coupons WHERE code = ?\", (new.coupon,)).fetchone()",
+      "new": "\"UPDATE coupons SET used = 1 WHERE code = ? AND used = 0 RETURNING 0 AS used\", (new.coupon,)).fetchone()",
+      "fails": [
+        "test_a_used_coupon_is_refused_later",
+        "test_an_order_that_was_refused_is_not_saved",
+        "test_the_coupon_is_still_valid_when_the_delivery_has_no_price",
+        "test_the_total_with_and_without_a_coupon",
+        "test_two_orders_at_the_same_moment_do_not_share_a_coupon",
+        "test_two_orders_at_the_same_moment_with_different_coupons"
+      ]
+    },
+    {
+      "name": "each order waits for the one before it",
+      "file": "app/main.py",
+      "old": "            delivery = shipping(new.city)\n",
+      "new": "            with database(folder) as db:\n                db.execute(\"UPDATE coupons SET used = used\")\n                delivery = shipping(new.city)\n",
+      "fails": [
+        "test_an_order_does_not_wait_for_the_delivery_price_of_another"
+      ]
+    },
+    {
+      "name": "one coupon marks all of them as used",
+      "file": "app/main.py",
+      "old": "SET used = 1 WHERE code = ? AND used = 0\", (new.coupon,))",
+      "new": "SET used = 1 WHERE used = 0 AND ? IS NOT NULL\", (new.coupon,))",
+      "fails": [
+        "test_a_used_coupon_is_refused_later",
+        "test_an_order_that_was_refused_is_not_saved",
+        "test_the_coupon_is_still_valid_when_the_delivery_has_no_price",
+        "test_the_total_with_and_without_a_coupon",
+        "test_two_orders_at_the_same_moment_do_not_share_a_coupon",
+        "test_two_orders_at_the_same_moment_with_different_coupons"
+      ]
+    }
+  ]
+}
