@@ -1,0 +1,90 @@
+{
+  "startProblems": [
+    "your tests do not notice: a client opens the animal of another",
+    "your tests do not notice: a request without a login is treated as the reception",
+    "your tests do not notice: nobody writes treatments, not even the vet",
+    "your tests do not notice: the list shows the animals of every client",
+    "your tests do not notice: the rule names the roles that may not write, and forgets one",
+    "your tests do not notice: the treatment is saved before the refusal"
+  ],
+  "suite": [
+    "tests"
+  ],
+  "notice": [
+    {
+      "name": "the treatment is saved before the refusal",
+      "file": "app/main.py",
+      "old": "        if ROLES[person] != \"vet\":\n            raise HTTPException(403, \"Only a vet writes treatments\")\n        treatments[number].append(new.text)",
+      "new": "        treatments[number].append(new.text)\n        if ROLES[person] != \"vet\":\n            raise HTTPException(403, \"Only a vet writes treatments\")"
+    },
+    {
+      "name": "the rule names the roles that may not write, and forgets one",
+      "file": "app/main.py",
+      "old": "if ROLES[person] != \"vet\":",
+      "new": "if ROLES[person] in (\"reception\", \"client\"):"
+    },
+    {
+      "name": "the list shows the animals of every client",
+      "file": "app/main.py",
+      "old": "[animal for animal in animals.values() if may_see(person, animal)]",
+      "new": "list(animals.values())"
+    },
+    {
+      "name": "a client opens the animal of another",
+      "file": "app/main.py",
+      "old": "if animal is None or not may_see(person, animal):",
+      "new": "if animal is None:"
+    },
+    {
+      "name": "a request without a login is treated as the reception",
+      "file": "app/main.py",
+      "old": "            raise HTTPException(401, \"Log in first\")",
+      "new": "            return \"remo\""
+    },
+    {
+      "name": "nobody writes treatments, not even the vet",
+      "file": "app/main.py",
+      "old": "if ROLES[person] != \"vet\":",
+      "new": "if ROLES[person]:"
+    }
+  ],
+  "defects": [
+    {
+      "name": "the list shows the animals of every client",
+      "file": "app/main.py",
+      "old": "[animal for animal in animals.values() if may_see(person, animal)]",
+      "new": "list(animals.values())",
+      "fails": [
+        "test_the_service_still_separates_the_clients"
+      ]
+    },
+    {
+      "name": "the rule names the roles that may not write, and forgets one",
+      "file": "app/main.py",
+      "old": "if ROLES[person] != \"vet\":",
+      "new": "if ROLES[person] in (\"reception\", \"client\"):",
+      "fails": [
+        "test_the_service_still_lets_only_a_vet_write"
+      ]
+    },
+    {
+      "name": "nobody writes treatments, not even the vet",
+      "file": "app/main.py",
+      "old": "if ROLES[person] != \"vet\":",
+      "new": "if ROLES[person]:",
+      "fails": [
+        "test_the_service_still_accepts_a_treatment_of_the_vet"
+      ]
+    },
+    {
+      "name": "the intern sees nothing",
+      "file": "app/main.py",
+      "old": "(\"vet\", \"reception\", \"intern\")",
+      "new": "(\"vet\", \"reception\")",
+      "fails": [
+        "test_the_service_still_lets_only_a_vet_write",
+        "test_the_service_still_shows_every_animal_to_the_clinic"
+      ]
+    }
+  ]
+}

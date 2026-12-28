@@ -1,0 +1,96 @@
+{
+  "startProblems": [
+    "test_a_category_with_an_apostrophe_works",
+    "test_common_words_and_apostrophes_are_found",
+    "test_the_category_of_the_count_is_only_text",
+    "test_the_category_of_the_list_is_only_text",
+    "test_the_column_is_one_of_the_three",
+    "test_the_direction_is_one_of_the_two",
+    "test_the_term_of_the_list_is_only_text",
+    "test_the_wildcards_are_text_in_both_routes"
+  ],
+  "suite": [
+    "tests"
+  ],
+  "notice": [
+    {
+      "name": "the list as it was at the start",
+      "file": "app/plants.py"
+    },
+    {
+      "name": "the count as it was at the start",
+      "file": "app/count.py"
+    }
+  ],
+  "defects": [
+    {
+      "name": "only the list was corrected",
+      "file": "app/count.py",
+      "old": "{CONDITIONS}\"\n    return {\"count\": db.execute(query, values(term, category)).fetchone()[0]}",
+      "new": "published = 1 AND name LIKE '%{term}%' AND ('{category}' = '' OR category = '{category}')\"\n    return {\"count\": db.execute(query).fetchone()[0]}",
+      "fails": [
+        "test_a_category_with_an_apostrophe_works",
+        "test_common_words_and_apostrophes_are_found",
+        "test_the_category_of_the_count_is_only_text",
+        "test_the_term_of_the_count_is_only_text",
+        "test_the_wildcards_are_text_in_both_routes"
+      ]
+    },
+    {
+      "name": "a list of forbidden words cleans the text",
+      "file": "app/search.py",
+      "old": "    return {\"pattern\": \"%\" + re.sub(r\"([\\\\%_])\", r\"\\\\\\1\", term)",
+      "new": "    term = re.sub(\"select|union|or\", \"\", term, flags=re.IGNORECASE)\n    return {\"pattern\": \"%\" + re.sub(r\"([\\\\%_])\", r\"\\\\\\1\", term)",
+      "fails": [
+        "test_common_words_and_apostrophes_are_found"
+      ]
+    },
+    {
+      "name": "the parameter keeps the wildcards",
+      "file": "app/search.py",
+      "old": "re.sub(r\"([\\\\%_])\", r\"\\\\\\1\", term)",
+      "new": "term",
+      "fails": [
+        "test_the_wildcards_are_text_in_both_routes"
+      ]
+    },
+    {
+      "name": "the backslash itself is forgotten",
+      "file": "app/search.py",
+      "old": "([\\\\%_])",
+      "new": "([%_])",
+      "fails": [
+        "test_the_wildcards_are_text_in_both_routes"
+      ]
+    },
+    {
+      "name": "the column is any name with letters",
+      "file": "app/plants.py",
+      "old": "sort: Literal[\"name\", \"price\", \"newest\"] = \"name\",\n           direction: Literal[\"asc\", \"desc\"] = \"asc\") -> list[dict[str, str | int]]:\n",
+      "new": "sort: str = \"name\",\n           direction: Literal[\"asc\", \"desc\"] = \"asc\") -> list[dict[str, str | int]]:\n    COLUMNS = {sort: sort if sort.isidentifier() and sort != \"newest\" else \"id\"}\n",
+      "fails": [
+        "test_the_column_is_one_of_the_three"
+      ]
+    },
+    {
+      "name": "the column goes as a parameter and sorts nothing",
+      "file": "app/plants.py",
+      "old": "ORDER BY {COLUMNS[sort]} {DIRECTIONS[direction]}, id\"\n    return [dict(row) for row in db.execute(query, values(term, category))]",
+      "new": "ORDER BY :sort {DIRECTIONS[direction]}, id\"\n    return [dict(row) for row in db.execute(query, {**values(term, category), \"sort\": COLUMNS[sort]})]",
+      "fails": [
+        "test_a_category_with_an_apostrophe_works",
+        "test_the_list_is_sorted_as_the_visitor_chose"
+      ]
+    },
+    {
+      "name": "the condition of the published plants was lost",
+      "file": "app/search.py",
+      "old": "published = 1 AND ",
+      "new": "",
+      "fails": [
+        "test_the_list_is_sorted_as_the_visitor_chose",
+        "test_the_list_shows_only_published_plants"
+      ]
+    }
+  ]
+}

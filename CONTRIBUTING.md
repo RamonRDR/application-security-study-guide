@@ -24,3 +24,11 @@ python -m scripts.security_smoke
 ```
 
 The same command proves the checker of the practice, `practice/check.py`, against the examples of `practice/fixes.json`.
+
+The projects of M09 and the challenges of M11 live in `practice/m09` and `practice/m11`, each with a start, an answer, fixed tests and planted defects. The pages of the quizzes, challenges and interviews come from the files of `assessments`: edit those files and create the pages again. In the same environment, prove one exercise and the quizzes that have a check:
+
+```bash
+python -m scripts.practice_contract m09/search-without-injection
+python -m scripts.assessments --write
+python -m scripts.assessments --run
+```

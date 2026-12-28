@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lake trail</title>
+</head>
+<body>
+  <h1>Lake trail</h1>
+  <p><label>Show only the comments with <input id="word"></label> <button id="filter">Filter</button> <span id="total"></span></p>
+  {% for comment in comments %}
+  <article class="comment" data-author="{{ comment.author }}">
+    <h2>{{ comment.author }}</h2>
+    <p class="text">{{ comment.text }}</p>
+    {% if comment.link is web_address %}<a class="link" rel="nofollow ugc" href="{{ comment.link }}">Link of the visitor</a>{% endif %}
+  </article>
+  {% endfor %}
+  <form method="post" action="/comments">
+    <p><label>Name <input name="author" maxlength="40" required></label></p>
+    <p><label>Comment <textarea name="text" maxlength="500" required></textarea></label></p>
+    <p><label>Link <input name="link" maxlength="200"></label></p>
+    <button>Send</button>
+  </form>
+  <script type="application/json" id="comments-data">{{ comments|tojson }}</script>
+  <script src="/static/trail.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "documents": [
+    "report.md"
+  ],
+  "startProblems": [
+    "report.md: still has TODO",
+    "test_a_refused_switch_leaves_a_trace",
+    "test_a_session_ends_for_the_profile_that_it_uses",
+    "test_a_session_ends_for_who_opened_it",
+    "test_an_unknown_name_changes_nothing",
+    "test_nobody_enters_the_profile_of_another_household",
+    "test_the_containment_can_run_twice",
+    "test_the_containment_deletes_nothing",
+    "test_the_containment_ends_what_the_attacker_holds",
+    "test_the_containment_is_in_the_log",
+    "test_the_containment_leaves_the_others_inside",
+    "test_two_members_without_a_household_do_not_share_one",
+    "test_what_was_taken_and_left_behind",
+    "test_when_it_began_and_ended",
+    "test_who_did_it_and_from_where",
+    "test_who_was_reached"
+  ],
+  "defects": [
+    {
+      "name": "two members without a household count as one house",
+      "file": "app/main.py",
+      "old": "(account[\"household\"] is not None and other[\"household\"] == account[\"household\"])",
+      "new": "other[\"household\"] == account[\"household\"]",
+      "fails": [
+        "test_two_members_without_a_household_do_not_share_one"
+      ]
+    },
+    {
+      "name": "the refusal says that the profile exists",
+      "file": "app/main.py",
+      "old": "        if other is None or not same_household(who.account, other):\n",
+      "new": "        if other is not None and not same_household(who.account, other):\n            raise HTTPException(403, \"This is not your household\")\n        if other is None:\n",
+      "fails": [
+        "test_a_refused_switch_leaves_a_trace",
+        "test_nobody_enters_the_profile_of_another_household",
+        "test_two_members_without_a_household_do_not_share_one"
+      ]
+    },
+    {
+      "name": "nobody changes the profile any more",
+      "file": "app/main.py",
+      "old": "    return other[\"id\"] == account[\"id\"] or (account[\"household\"] is not None and other[\"household\"] == account[\"household\"])",
+      "new": "    return other[\"id\"] == account[\"id\"]",
+      "fails": [
+        "test_a_household_changes_between_its_profiles"
+      ]
+    },
+    {
+      "name": "only the sessions that the person opened end",
+      "file": "app/contain.py",
+      "old": ":member IN (account, member)",
+      "new": ":member = account",
+      "fails": [
+        "test_a_session_ends_for_the_profile_that_it_uses",
+        "test_the_containment_leaves_the_others_inside"
+      ]
+    },
+    {
+      "name": "the keys stay open",
+      "file": "app/contain.py",
+      "old": "ended[\"keys\"] += db.execute(\"UPDATE keys SET ended = :now WHERE ended IS NULL AND member = :member\", values).rowcount",
+      "new": "pass",
+      "fails": [
+        "test_the_containment_can_run_twice",
+        "test_the_containment_ends_what_the_attacker_holds"
+      ]
+    },
+    {
+      "name": "the sessions of everyone end",
+      "file": "app/contain.py",
+      "old": "ended IS NULL AND :member IN (account, member)",
+      "new": "ended IS NULL AND :member > 0",
+      "fails": [
+        "test_the_containment_can_run_twice",
+        "test_the_containment_ends_what_the_attacker_holds",
+        "test_the_containment_leaves_the_others_inside"
+      ]
+    },
+    {
+      "name": "the containment deletes the evidence",
+      "file": "app/contain.py",
+      "old": "UPDATE sessions SET ended = :now WHERE",
+      "new": "DELETE FROM sessions WHERE :now IS NOT NULL AND",
+      "fails": [
+        "test_the_containment_deletes_nothing"
+      ]
+    },
+    {
+      "name": "an unknown name is jumped over",
+      "file": "app/contain.py",
+      "old": "                raise LookupError(\"There is no member called \" + name)",
+      "new": "                continue",
+      "fails": [
+        "test_an_unknown_name_changes_nothing"
+      ]
+    },
+    {
+      "name": "the timeline follows the alert and not the log",
+      "file": "timeline.json",
+      "old": "[\"celia\", \"dora\", \"otto\", \"raul\"]",
+      "new": "[\"celia\", \"ines\", \"otto\", \"raul\"]",
+      "fails": [
+        "test_who_was_reached"
+      ]
+    },
+    {
+      "name": "the timeline follows only the first address",
+      "file": "timeline.json",
+      "old": "[\"198.51.100.23\", \"203.0.113.77\"]",
+      "new": "[\"198.51.100.23\"]",
+      "fails": [
+        "test_who_did_it_and_from_where"
+      ]
+    }
+  ]
+}

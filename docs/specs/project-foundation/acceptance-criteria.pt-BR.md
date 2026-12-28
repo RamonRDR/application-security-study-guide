@@ -55,6 +55,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-05.03 · No Stockgate 1.0 os ataques das 22 falhas falham, no 0.6 só o que não deixa rastro funciona, e os usos normais passam nos dois
 - [x] AC-05.04 · O caminho de um aluno, do fim do M06 ao fim do M08, foi executado em uma pasta só com documentos antigos, e o verificador aceitou todos os módulos
 - [x] AC-05.05 · O verificador aceita as correções certas das falhas do M07 e M08 e recusa as erradas, cada uma com os problemas exatos esperados
-- [ ] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-05.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-05.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-05.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-05.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Oito projetos com soluções nos três idiomas: três Junior, três Mid-level e dois Senior
+- [x] AC-06.02 · 36 quizzes, 12 desafios, 24 perguntas e três simulados de entrevista de 30, 45 e 60 minutos, cada um com a sua resposta
+- [x] AC-06.03 · Os testes fixos aceitam a resposta de cada projeto e desafio, e recusam o início e todo defeito plantado, também os que fecham a falha quebrando a função
+- [x] AC-06.04 · As páginas das avaliações são iguais aos dados, e 16 quizzes são provados pela execução
+- [x] AC-06.05 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
+- [ ] AC-06.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-06.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-06.08 · Squash autorizado e conferência da main depois do merge

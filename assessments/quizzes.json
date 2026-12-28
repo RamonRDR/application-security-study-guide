@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "quiz-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.what-is-application-security"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A clinic sends each patient a link to the result of an exam. Which sentence describes a flaw, something that the team can remove from the system?",
+      "pt-BR": "Uma clínica envia a cada paciente um link para o resultado de um exame. Qual frase descreve uma falha, algo que a equipe pode remover do sistema?",
+      "es": "Una clínica envía a cada paciente un enlace al resultado de un examen. ¿Qué frase describe un fallo, algo que el equipo puede quitar del sistema?"
+    },
+    "options": [
+      {
+        "en": "A neighbor of a patient wants to know the result of the exam",
+        "pt-BR": "Um vizinho de um paciente quer saber o resultado do exame",
+        "es": "Un vecino de un paciente quiere saber el resultado del examen"
+      },
+      {
+        "en": "A result that leaks can cost a patient a job or a friendship",
+        "pt-BR": "Um resultado que vaza pode custar a um paciente um emprego ou uma amizade",
+        "es": "Un resultado que se filtra puede costarle a un paciente un empleo o una amistad"
+      },
+      {
+        "en": "The page of the link shows the result without asking who opened it",
+        "pt-BR": "A página do link mostra o resultado sem perguntar quem a abriu",
+        "es": "La página del enlace muestra el resultado sin preguntar quién la abrió"
+      },
+      {
+        "en": "Someone will probably try the links of other patients this year",
+        "pt-BR": "Alguém provavelmente vai tentar os links de outros pacientes este ano",
+        "es": "Probablemente alguien probará los enlaces de otros pacientes este año"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "Only this sentence names something of the system that can change: the page can start to ask who is there. The curious neighbor is a threat, and exists even when the page is perfect. The other two speak of how bad and of how likely it is. They help to decide what to fix first, and neither of them says what to fix.",
+      "pt-BR": "Só esta frase nomeia algo do sistema que pode mudar: a página pode passar a perguntar quem está ali. O vizinho curioso é uma ameaça e existe mesmo quando a página é perfeita. As outras duas falam do tamanho do dano e da chance. Elas ajudam a decidir o que corrigir primeiro, e nenhuma diz o que corrigir.",
+      "es": "Solo esta frase nombra algo del sistema que puede cambiar: la página puede empezar a preguntar quién está ahí. El vecino curioso es una amenaza y existe aunque la página sea perfecta. Las otras dos hablan del tamaño del daño y de la probabilidad. Ayudan a decidir qué corregir primero, y ninguna dice qué corregir."
+    }
+  },
+  {
+    "id": "quiz-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.your-first-security-test"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The rule says that a stranger may not read a report. Nobody wrote the protection yet, and this test already passes. What does it prove?",
+      "pt-BR": "A regra diz que uma pessoa desconhecida não pode ler um relatório. Ninguém escreveu a proteção ainda, e este teste já passa. O que ele prova?",
+      "es": "La regla dice que una persona desconocida no puede leer un informe. Nadie escribió la protección todavía, y esta prueba ya pasa. ¿Qué demuestra?"
+    },
+    "language": "python",
+    "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n\n@app.get(\"/reports/{number}\")\ndef read_report(number: int):\n    return {\"number\": number, \"total\": 900}\n\n\ndef test_a_stranger_does_not_read_a_report():\n    answer = TestClient(app).get(\"/report/7\")\n    assert answer.status_code != 200",
+    "options": [
+      {
+        "en": "Nothing about the rule, because no function answers at the address that it asks for",
+        "pt-BR": "Nada sobre a regra, porque nenhuma função responde no endereço que ele pede",
+        "es": "Nada sobre la regla, porque ninguna función responde en la dirección que pide"
+      },
+      {
+        "en": "That the framework refuses visitors without a login until someone allows them",
+        "pt-BR": "Que o framework recusa visitantes sem login até alguém permitir a entrada",
+        "es": "Que el framework rechaza a los visitantes sin login hasta que alguien los permite"
+      },
+      {
+        "en": "That the rule already holds, because every answer except 200 is a refusal",
+        "pt-BR": "Que a regra já vale, porque toda resposta diferente de 200 é uma recusa",
+        "es": "Que la regla ya se cumple, porque toda respuesta distinta de 200 es un rechazo"
+      },
+      {
+        "en": "That report 7 does not exist, so the test needs the number of a real report",
+        "pt-BR": "Que o relatório 7 não existe, então o teste precisa do número de um relatório real",
+        "es": "Que el informe 7 no existe, así que la prueba necesita el número de un informe real"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The function answers at `/reports/7`, and the test asks for `/report/7`. No function has this address, so the answer is 404 and the test is green for the wrong reason. With the right address, the stranger receives 200 and the whole report. A test that expects one exact answer, such as 401, would have failed and shown the mistake. FastAPI adds no login by itself, and report 7 exists: this function answers for any number.",
+      "pt-BR": "A função responde em `/reports/7`, e o teste pede `/report/7`. Nenhuma função tem esse endereço, então a resposta é 404 e o teste fica verde pelo motivo errado. Com o endereço certo, a pessoa desconhecida recebe 200 e o relatório inteiro. Um teste que espera uma resposta exata, como 401, teria falhado e mostrado o engano. O FastAPI não coloca login sozinho, e o relatório 7 existe: essa função responde para qualquer número.",
+      "es": "La función responde en `/reports/7`, y la prueba pide `/report/7`. Ninguna función tiene esa dirección, así que la respuesta es 404 y la prueba queda en verde por el motivo equivocado. Con la dirección correcta, la persona desconocida recibe 200 y el informe completo. Una prueba que espera una respuesta exacta, como 401, habría fallado y mostrado el error. FastAPI no agrega un login por su cuenta, y el informe 7 existe: esa función responde para cualquier número."
+    },
+    "check": {
+      "output": [
+        "404",
+        "200"
+      ],
+      "exitCode": 0,
+      "code": "import warnings\nwarnings.simplefilter('ignore')\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n\n@app.get(\"/reports/{number}\")\ndef read_report(number: int):\n    return {\"number\": number, \"total\": 900}\n\n\ndef test_a_stranger_does_not_read_a_report():\n    answer = TestClient(app).get(\"/report/7\")\n    assert answer.status_code != 200\n\n\ntest_a_stranger_does_not_read_a_report()\nfor address in ('/report/7', '/reports/7'):\n    print(TestClient(app).get(address).status_code)"
+    }
+  },
+  {
+    "id": "quiz-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.security-requirements"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A gym has an application for booking classes. Which sentence is a security requirement that a test can prove false?",
+      "pt-BR": "Uma academia tem um aplicativo para reservar aulas. Qual frase é um requisito de segurança que um teste pode provar que é falso?",
+      "es": "Un gimnasio tiene una aplicación para reservar clases. ¿Qué frase es un requisito de seguridad que una prueba puede demostrar que es falso?"
+    },
+    "options": [
+      {
+        "en": "The function that cancels a booking calls `check_owner` before it changes the data",
+        "pt-BR": "A função que cancela uma reserva chama `check_owner` antes de mudar os dados",
+        "es": "La función que cancela una reserva llama a `check_owner` antes de cambiar los datos"
+      },
+      {
+        "en": "The bookings of the members are protected against any access that is not authorized",
+        "pt-BR": "As reservas dos alunos são protegidas contra qualquer acesso não autorizado",
+        "es": "Las reservas de los socios están protegidas contra cualquier acceso no autorizado"
+      },
+      {
+        "en": "The page of the bookings follows the best practices of access control of the market",
+        "pt-BR": "A página das reservas segue as melhores práticas de controle de acesso do mercado",
+        "es": "La página de las reservas sigue las mejores prácticas de control de acceso del mercado"
+      },
+      {
+        "en": "A member who cancels the booking of someone else receives 404, and the booking stays",
+        "pt-BR": "Um aluno que cancela a reserva de outra pessoa recebe 404, e a reserva continua lá",
+        "es": "Un socio que cancela la reserva de otra persona recibe 404, y la reserva sigue ahí"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "It says who acts, what they do, what they receive and what must stay true afterwards, so a test can send the request and look at both effects. The sentence with `check_owner` describes a solution: the function may be called and ignored, or disappear next year, and the rule would still be needed. The other two are wishes. Two people would read them and imagine two different systems.",
+      "pt-BR": "Ela diz quem age, o que faz, o que recebe e o que precisa continuar verdadeiro depois, então um teste pode enviar a requisição e olhar os dois efeitos. A frase com `check_owner` descreve uma solução: a função pode ser chamada e ignorada, ou sumir no ano que vem, e a regra continuaria necessária. As outras duas são desejos. Duas pessoas leriam e imaginariam dois sistemas diferentes.",
+      "es": "Dice quién actúa, qué hace, qué recibe y qué debe seguir siendo cierto después, así que una prueba puede enviar la petición y mirar los dos efectos. La frase con `check_owner` describe una solución: la función puede llamarse e ignorarse, o desaparecer el año que viene, y la regla seguiría siendo necesaria. Las otras dos son deseos. Dos personas las leerían e imaginarían dos sistemas distintos."
+    }
+  },
+  {
+    "id": "quiz-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.sql-injection-in-the-portal",
+      "m02.data-that-becomes-code"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A city shows its public events. The visitor writes the name of the city, and here someone wrote a strange one. Write exactly the line that this program prints.",
+      "pt-BR": "Uma prefeitura mostra os eventos públicos. O visitante escreve o nome da cidade, e aqui alguém escreveu um nome estranho. Escreva exatamente a linha que este programa imprime.",
+      "es": "Un municipio muestra sus eventos públicos. El visitante escribe el nombre de la ciudad, y aquí alguien escribió uno extraño. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE events (name TEXT, city TEXT, public INTEGER)\")\ndb.executemany(\"INSERT INTO events VALUES (?, ?, ?)\", [\n    (\"Book fair\", \"Lima\", 1), (\"Concert\", \"Lima\", 1),\n    (\"Budget meeting\", \"Lima\", 0), (\"Audit\", \"Quito\", 0)])\n\ncity = \"Nowhere' OR 'a' = 'a\"\ncount = \"SELECT COUNT(*) FROM events WHERE public = 1 AND city = \"\njoined = db.execute(count + f\"'{city}'\").fetchone()[0]\napart = db.execute(count + \"?\", (city,)).fetchone()[0]\nprint(joined, apart)",
+    "answer": "4 0",
+    "explanation": {
+      "en": "In the first query, the quote of the visitor closes the text, and `OR 'a' = 'a'` becomes part of the command. This condition is true for every row, so the count has the four events, also the two that are not public. In the second one, the whole text travels as a value. No city has that name, and the count is zero. Nothing was removed from the text: the difference is only that the database knows where the value begins and ends.",
+      "pt-BR": "Na primeira consulta, a aspa do visitante fecha o texto, e `OR 'a' = 'a'` vira parte do comando. Essa condição é verdadeira para todas as linhas, então a contagem tem os quatro eventos, também os dois que não são públicos. Na segunda, o texto inteiro viaja como um valor. Nenhuma cidade tem esse nome, e a contagem é zero. Nada foi retirado do texto: a única diferença é que o banco sabe onde o valor começa e termina.",
+      "es": "En la primera consulta, la comilla del visitante cierra el texto, y `OR 'a' = 'a'` pasa a ser parte del comando. Esa condición es verdadera para todas las filas, así que la cuenta tiene los cuatro eventos, también los dos que no son públicos. En la segunda, todo el texto viaja como un valor. Ninguna ciudad tiene ese nombre, y la cuenta es cero. No se quitó nada del texto: la única diferencia es que la base de datos sabe dónde empieza y termina el valor."
+    },
+    "check": {
+      "output": [
+        "4 0"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-junior-05",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.running-system-commands"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A photo service runs another program with `subprocess.run([\"resize\", name])`, without a shell. The visitor chooses `name`, and `resize` reads its arguments with the code below. What happens when `name` is `--delete-originals`?",
+      "pt-BR": "Um serviço de fotos executa outro programa com `subprocess.run([\"resize\", name])`, sem shell. O visitante escolhe `name`, e `resize` lê os argumentos com o código abaixo. O que acontece quando `name` é `--delete-originals`?",
+      "es": "Un servicio de fotos ejecuta otro programa con `subprocess.run([\"resize\", name])`, sin shell. El visitante elige `name`, y `resize` lee sus argumentos con el código de abajo. ¿Qué pasa cuando `name` es `--delete-originals`?"
+    },
+    "language": "python",
+    "code": "parser = argparse.ArgumentParser(prog=\"resize\")\nparser.add_argument(\"photos\", nargs=\"*\")\nparser.add_argument(\"--delete-originals\", action=\"store_true\")\noptions = parser.parse_args()",
+    "options": [
+      {
+        "en": "The program looks for a photo with this name, because a list keeps it as data",
+        "pt-BR": "O programa procura uma foto com esse nome, porque uma lista o mantém como dado",
+        "es": "El programa busca una foto con ese nombre, porque una lista lo mantiene como dato"
+      },
+      {
+        "en": "The program turns the option on, because it decides what each argument means",
+        "pt-BR": "O programa liga a opção, porque é ele que decide o que cada argumento significa",
+        "es": "El programa activa la opción, porque es él quien decide qué significa cada argumento"
+      },
+      {
+        "en": "Python refuses the call, because a text that starts with a hyphen needs quotes",
+        "pt-BR": "O Python recusa a chamada, porque um texto que começa com hífen precisa de aspas",
+        "es": "Python rechaza la llamada, porque un texto que empieza con guion necesita comillas"
+      },
+      {
+        "en": "The system starts a second command, because the hyphens end the name of the first",
+        "pt-BR": "O sistema inicia um segundo comando, porque os hífens terminam o nome do primeiro",
+        "es": "El sistema inicia un segundo comando, porque los guiones terminan el nombre del primero"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The list keeps the shell away, and it does not say to `resize` which argument is a name. By convention, what starts with a hyphen is an option, and `argparse` follows it: the list of photos stays empty and the option is on. A `--` before the name, or refusing names that start with a hyphen, closes this second door. Quotes change nothing here, because no shell reads them, and Python passes the text as it is.",
+      "pt-BR": "A lista afasta o shell, mas não diz ao `resize` qual argumento é um nome. Por convenção, o que começa com hífen é uma opção, e o `argparse` segue isso: a lista de fotos fica vazia e a opção é ligada. Um `--` antes do nome, ou recusar nomes que começam com hífen, fecha essa segunda porta. Aspas não mudam nada aqui, porque nenhum shell as lê, e o Python passa o texto como ele é.",
+      "es": "La lista aleja el shell, pero no le dice a `resize` qué argumento es un nombre. Por convención, lo que empieza con guion es una opción, y `argparse` la sigue: la lista de fotos queda vacía y la opción se activa. Un `--` antes del nombre, o rechazar los nombres que empiezan con guion, cierra esa segunda puerta. Las comillas no cambian nada aquí, porque ningún shell las lee, y Python pasa el texto como es."
+    },
+    "check": {
+      "output": [
+        "[] True",
+        "['--delete-originals'] False"
+      ],
+      "exitCode": 0,
+      "code": "import argparse\nimport subprocess\nimport sys\n\nparser = argparse.ArgumentParser(prog=\"resize\")\nparser.add_argument(\"photos\", nargs=\"*\")\nparser.add_argument(\"--delete-originals\", action=\"store_true\")\nif len(sys.argv) > 1:\n    options = parser.parse_args()\n    print(options.photos, options.delete_originals)\n    raise SystemExit\nprogram = [sys.executable, \"-c\", \"\"\"\nimport argparse\nparser = argparse.ArgumentParser(prog=\"resize\")\nparser.add_argument(\"photos\", nargs=\"*\")\nparser.add_argument(\"--delete-originals\", action=\"store_true\")\noptions = parser.parse_args()\nprint(options.photos, options.delete_originals)\n\"\"\"]\nfor arguments in ([\"--delete-originals\"], [\"--\", \"--delete-originals\"]):\n    print(subprocess.run(program + arguments, capture_output=True, text=True).stdout.strip())"
+    }
+  },
+  {
+    "id": "quiz-junior-06",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m06.choosing-the-right-tool",
+      "m00.following-a-request"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A site writes the role of the person in a cookie, in base64, \"so that nobody can read or change it\". Write exactly the line that this program prints.",
+      "pt-BR": "Um site escreve o papel da pessoa em um cookie, em base64, \"para ninguém conseguir ler nem mudar\". Escreva exatamente a linha que este programa imprime.",
+      "es": "Un sitio escribe el rol de la persona en una cookie, en base64, \"para que nadie pueda leerla ni cambiarla\". Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "import base64\n\ncookie = base64.b64encode(b\"user=mia&role=guest\")\n\n# Mia changes the cookie in the browser and sends it back.\nchanged = base64.b64encode(base64.b64decode(cookie).replace(b\"guest\", b\"admin\"))\n\n# The server reads the cookie that arrived.\nprint(base64.b64decode(changed).decode().split(\"role=\")[1])",
+    "answer": "admin",
+    "explanation": {
+      "en": "Base64 only writes bytes with common letters. Mia reads it back without any key, changes one word and writes it again in the same way, and the server has nothing to compare. An HMAC would show the change, although the role would still be readable. The simplest repair is to keep the role in the database and give the browser only a random session identifier.",
+      "pt-BR": "Base64 só escreve bytes com letras comuns. Mia lê de volta sem nenhuma chave, muda uma palavra e escreve de novo do mesmo jeito, e o servidor não tem nada para comparar. Um HMAC mostraria a mudança, embora o papel continuasse legível. O conserto mais simples é guardar o papel no banco e dar ao navegador só um identificador aleatório de sessão.",
+      "es": "Base64 solo escribe bytes con letras comunes. Mia lo lee de vuelta sin ninguna clave, cambia una palabra y lo escribe otra vez de la misma forma, y el servidor no tiene nada con qué comparar. Un HMAC mostraría el cambio, aunque el rol seguiría siendo legible. La reparación más simple es guardar el rol en la base de datos y darle al navegador solo un identificador aleatorio de sesión."
+    },
+    "check": {
+      "output": [
+        "admin"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-junior-07",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.protecting-the-session-cookie"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The shop at `https://shop.example` answers a login with this header. The company also has `https://blog.shop.example`, an old system that another team keeps. Who receives the cookie?",
+      "pt-BR": "A loja em `https://shop.example` responde a um login com este cabeçalho. A empresa também tem `https://blog.shop.example`, um sistema antigo mantido por outra equipe. Quem recebe o cookie?",
+      "es": "La tienda en `https://shop.example` responde a un login con esta cabecera. La empresa también tiene `https://blog.shop.example`, un sistema antiguo que mantiene otro equipo. ¿Quién recibe la cookie?"
+    },
+    "language": "http",
+    "code": "Set-Cookie: session=EXAMPLE; Domain=shop.example; Path=/; Secure; HttpOnly",
+    "options": [
+      {
+        "en": "Only the shop, because `Domain` limits the cookie to exactly this host",
+        "pt-BR": "Só a loja, porque `Domain` limita o cookie a exatamente este host",
+        "es": "Solo la tienda, porque `Domain` limita la cookie exactamente a este host"
+      },
+      {
+        "en": "Only the shop, because `HttpOnly` keeps the cookie away from other systems",
+        "pt-BR": "Só a loja, porque `HttpOnly` mantém o cookie longe de outros sistemas",
+        "es": "Solo la tienda, porque `HttpOnly` mantiene la cookie lejos de otros sistemas"
+      },
+      {
+        "en": "The shop, and the blog only when a link of the shop leads to it",
+        "pt-BR": "A loja, e o blog só quando um link da loja leva até ele",
+        "es": "La tienda, y el blog solo cuando un enlace de la tienda lleva hasta él"
+      },
+      {
+        "en": "The shop and the blog, because `Domain` also covers the subdomains",
+        "pt-BR": "A loja e o blog, porque `Domain` também vale para os subdomínios",
+        "es": "La tienda y el blog, porque `Domain` también cubre los subdominios"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "`Domain` opens the cookie to the host and to all its subdomains. Whoever controls the old blog finds the sessions of the shop in its requests. Without `Domain`, only the host that created the cookie receives it. `HttpOnly` hides it from scripts, and says nothing about which servers receive it. `Secure` asks for HTTPS, which the blog also has.",
+      "pt-BR": "`Domain` abre o cookie para o host e para todos os seus subdomínios. Quem controla o blog antigo encontra as sessões da loja nas requisições que recebe. Sem `Domain`, só o host que criou o cookie o recebe. `HttpOnly` esconde o cookie dos scripts e não diz nada sobre quais servidores o recebem. `Secure` pede HTTPS, que o blog também tem.",
+      "es": "`Domain` abre la cookie al host y a todos sus subdominios. Quien controla el blog antiguo encuentra las sesiones de la tienda en las peticiones que recibe. Sin `Domain`, solo la recibe el host que creó la cookie. `HttpOnly` la esconde de los scripts y no dice nada sobre qué servidores la reciben. `Secure` pide HTTPS, que el blog también tiene."
+    }
+  },
+  {
+    "id": "quiz-junior-08",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.the-order-of-someone-else"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "In a library, each member ends only their own loans. The function below ends a loan, and `person` comes from the session. Which request shows the check that is missing?",
+      "pt-BR": "Em uma biblioteca, cada leitor encerra só os próprios empréstimos. A função abaixo encerra um empréstimo, e `person` vem da sessão. Qual requisição mostra a verificação que falta?",
+      "es": "En una biblioteca, cada lector termina solo sus propios préstamos. La función de abajo termina un préstamo, y `person` viene de la sesión. ¿Qué petición muestra la comprobación que falta?"
+    },
+    "language": "python",
+    "code": "@app.post(\"/loans/{number}/end\")\ndef end_loan(number: int, person: LoggedIn):\n    if person.role != \"member\":\n        raise HTTPException(403)\n    loan = find_loan(number)\n    if loan is None:\n        raise HTTPException(404)\n    loan.ended = True",
+    "options": [
+      {
+        "en": "A member sends the number of a loan of another member",
+        "pt-BR": "Um leitor envia o número de um empréstimo de outro leitor",
+        "es": "Un lector envía el número de un préstamo de otro lector"
+      },
+      {
+        "en": "A visitor without a session sends the number of any loan",
+        "pt-BR": "Um visitante sem sessão envia o número de qualquer empréstimo",
+        "es": "Un visitante sin sesión envía el número de cualquier préstamo"
+      },
+      {
+        "en": "A librarian sends the number of a loan of a member",
+        "pt-BR": "Um bibliotecário envia o número de um empréstimo de um leitor",
+        "es": "Un bibliotecario envía el número de un préstamo de un lector"
+      },
+      {
+        "en": "A member sends the number of a loan that does not exist",
+        "pt-BR": "Um leitor envia o número de um empréstimo que não existe",
+        "es": "Un lector envía el número de un préstamo que no existe"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The function asks for the role and for the existence of the loan, and never compares the person of the loan with the person of the session. A member with the loan of someone else passes both questions. The visitor stops at the session. The librarian receives 403, because the role is another one, and the number that does not exist receives 404. These three requests end in a refusal and would make you believe that the function is protected.",
+      "pt-BR": "A função pergunta pelo papel e se o empréstimo existe, e nunca compara a pessoa do empréstimo com a pessoa da sessão. Um leitor com o empréstimo de outra pessoa passa pelas duas perguntas. O visitante para na sessão. O bibliotecário recebe 403, porque o papel é outro, e o número que não existe recebe 404. Essas três requisições terminam em recusa e fariam você acreditar que a função está protegida.",
+      "es": "La función pregunta por el rol y si el préstamo existe, y nunca compara la persona del préstamo con la persona de la sesión. Un lector con el préstamo de otra persona pasa las dos preguntas. El visitante se detiene en la sesión. El bibliotecario recibe 403, porque el rol es otro, y el número que no existe recibe 404. Esas tres peticiones terminan en un rechazo y te harían creer que la función está protegida."
+    }
+  },
+  {
+    "id": "quiz-junior-09",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.fields-nobody-should-send"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "The API of a transport application answers with the whole record of the driver, and the application on the phone shows only the name and the car. True or false: a passenger cannot read the home address of the driver, because no screen shows it.",
+      "pt-BR": "A API de um aplicativo de transporte responde com o registro inteiro do motorista, e o aplicativo no celular mostra só o nome e o carro. Verdadeiro ou falso: um passageiro não consegue ler o endereço da casa do motorista, porque nenhuma tela o mostra.",
+      "es": "La API de una aplicación de transporte responde con el registro completo del conductor, y la aplicación en el teléfono muestra solo el nombre y el auto. Verdadero o falso: un pasajero no puede leer la dirección de la casa del conductor, porque ninguna pantalla la muestra."
+    },
+    "answer": false,
+    "explanation": {
+      "en": "The address already left the server and arrived at a phone that the passenger controls. Any program can send the same request and read the whole answer. The screen decides what is comfortable to see, and the server decides what is given. The repair is a list of the fields that this answer may have, so a new column of the table does not leave by itself.",
+      "pt-BR": "O endereço já saiu do servidor e chegou a um celular que o passageiro controla. Qualquer programa pode enviar a mesma requisição e ler a resposta inteira. A tela decide o que é confortável ver, e o servidor decide o que é entregue. O conserto é uma lista dos campos que essa resposta pode ter, para uma coluna nova da tabela não sair sozinha.",
+      "es": "La dirección ya salió del servidor y llegó a un teléfono que el pasajero controla. Cualquier programa puede enviar la misma petición y leer la respuesta completa. La pantalla decide qué es cómodo ver, y el servidor decide qué se entrega. La reparación es una lista de los campos que esa respuesta puede tener, para que una columna nueva de la tabla no salga sola."
+    }
+  },
+  {
+    "id": "quiz-junior-10",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.scripts-in-a-comment"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A restaurant escapes the name of a dish when the form arrives, and the page escapes it again. Write exactly the line that this program prints.",
+      "pt-BR": "Um restaurante escapa o nome de um prato quando o formulário chega, e a página escapa de novo. Escreva exatamente a linha que este programa imprime.",
+      "es": "Un restaurante escapa el nombre de un plato cuando llega el formulario, y la página lo escapa otra vez. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "from html import escape\n\nsaved = escape(\"Fish & chips\")       # when the form arrives\nprint(f\"<h1>{escape(saved)}</h1>\")   # when the page is written",
+    "answer": "<h1>Fish &amp;amp; chips</h1>",
+    "explanation": {
+      "en": "The first escape changes `&` into `&amp;`, and the second changes the `&` of this result again. The browser undoes only one of the two, so the customer reads `Fish &amp; chips` in the menu. Nothing dangerous runs, and the honest name is spoiled. Save what the person typed and escape once, where the text enters the page. A colleague who removes the escape of the page to repair the menu opens the door to scripts.",
+      "pt-BR": "O primeiro escape troca `&` por `&amp;`, e o segundo troca de novo o `&` desse resultado. O navegador desfaz só um dos dois, então o cliente lê `Fish &amp; chips` no cardápio. Nada perigoso roda, e o nome honesto fica estragado. Guarde o que a pessoa digitou e escape uma vez, onde o texto entra na página. Um colega que tira o escape da página para consertar o cardápio abre a porta para scripts.",
+      "es": "El primer escape cambia `&` por `&amp;`, y el segundo cambia otra vez el `&` de ese resultado. El navegador deshace solo uno de los dos, así que el cliente lee `Fish &amp; chips` en el menú. No se ejecuta nada peligroso, y el nombre honesto queda dañado. Guarda lo que la persona escribió y escapa una vez, donde el texto entra en la página. Un colega que quita el escape de la página para arreglar el menú abre la puerta a los scripts."
+    },
+    "check": {
+      "output": [
+        "<h1>Fish &amp;amp; chips</h1>"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-junior-11",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.paths-that-escape"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A service gives files of a public folder. To keep visitors inside it, a colleague removes `../` from the name. What does this program print?",
+      "pt-BR": "Um serviço entrega arquivos de uma pasta pública. Para manter os visitantes dentro dela, um colega remove `../` do nome. O que este programa imprime?",
+      "es": "Un servicio entrega archivos de una carpeta pública. Para mantener a los visitantes dentro de ella, un colega quita `../` del nombre. ¿Qué imprime este programa?"
+    },
+    "language": "python",
+    "code": "name = \"....//....//config.yaml\"\nprint(name.replace(\"../\", \"\"))",
+    "options": [
+      {
+        "en": "`config.yaml`",
+        "pt-BR": "`config.yaml`",
+        "es": "`config.yaml`"
+      },
+      {
+        "en": "`../../config.yaml`",
+        "pt-BR": "`../../config.yaml`",
+        "es": "`../../config.yaml`"
+      },
+      {
+        "en": "`....//....//config.yaml`",
+        "pt-BR": "`....//....//config.yaml`",
+        "es": "`....//....//config.yaml`"
+      },
+      {
+        "en": "`..//..//config.yaml`",
+        "pt-BR": "`..//..//config.yaml`",
+        "es": "`..//..//config.yaml`"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "`replace` reads the text once. It takes `../` out of the middle of `....//`, and what stays on the two sides joins and forms another `../`. The cleaning itself built the way out of the folder. Repeating the replacement solves this text and not a complete path, which has no dots. Ask where the final path ends, or look the name up in a table and never use it as a path.",
+      "pt-BR": "`replace` lê o texto uma vez. Ele tira `../` do meio de `....//`, e o que fica dos dois lados se junta e forma outro `../`. A própria limpeza construiu a saída da pasta. Repetir a troca resolve este texto e não resolve um caminho completo, que não tem pontos. Pergunte onde o caminho final termina, ou procure o nome em uma tabela e nunca o use como caminho.",
+      "es": "`replace` lee el texto una vez. Quita `../` del medio de `....//`, y lo que queda a los dos lados se junta y forma otro `../`. La propia limpieza construyó la salida de la carpeta. Repetir el reemplazo resuelve este texto y no una ruta completa, que no tiene puntos. Pregunta dónde termina la ruta final, o busca el nombre en una tabla y nunca lo uses como ruta."
+    },
+    "check": {
+      "output": [
+        "../../config.yaml"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-junior-12",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.packages-you-depend-on"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A colleague wants to add a small package that an unknown person published last week. The audit tool answers \"no known vulnerabilities found\". What does this answer say?",
+      "pt-BR": "Um colega quer incluir um pacote pequeno que uma pessoa desconhecida publicou na semana passada. A ferramenta de auditoria responde \"no known vulnerabilities found\". O que essa resposta diz?",
+      "es": "Un colega quiere agregar un paquete pequeño que una persona desconocida publicó la semana pasada. La herramienta de auditoría responde \"no known vulnerabilities found\". ¿Qué dice esa respuesta?"
+    },
+    "options": [
+      {
+        "en": "That the tool read the code of the package and found no dangerous line",
+        "pt-BR": "Que a ferramenta leu o código do pacote e não achou nenhuma linha perigosa",
+        "es": "Que la herramienta leyó el código del paquete y no encontró ninguna línea peligrosa"
+      },
+      {
+        "en": "That the file is the same one that the author published, without any change",
+        "pt-BR": "Que o arquivo é o mesmo que o autor publicou, sem nenhuma mudança",
+        "es": "Que el archivo es el mismo que publicó el autor, sin ningún cambio"
+      },
+      {
+        "en": "That nobody registered a flaw of this version in the list that the tool reads",
+        "pt-BR": "Que ninguém registrou uma falha desta versão na lista que a ferramenta lê",
+        "es": "Que nadie registró un fallo de esta versión en la lista que lee la herramienta"
+      },
+      {
+        "en": "That the public index checked the author before it accepted the package",
+        "pt-BR": "Que o índice público conferiu o autor antes de aceitar o pacote",
+        "es": "Que el índice público comprobó al autor antes de aceptar el paquete"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The tool compares a name and a version with a public list. A package of last week is probably not in it, whether it is good, careless or harmful from the first day. The tool does not read the code, and it does not check who the author is. The hash answers another question: whether the file is the same one that you chose. Before you add the package, ask if you need it, who keeps it and what it does when it is installed.",
+      "pt-BR": "A ferramenta compara um nome e uma versão com uma lista pública. Um pacote da semana passada provavelmente não está nela, seja ele bom, descuidado ou nocivo desde o primeiro dia. A ferramenta não lê o código e não confere quem é o autor. O hash responde outra pergunta: se o arquivo é o mesmo que você escolheu. Antes de incluir o pacote, pergunte se você precisa dele, quem o mantém e o que ele faz ao ser instalado.",
+      "es": "La herramienta compara un nombre y una versión con una lista pública. Un paquete de la semana pasada probablemente no está en ella, sea bueno, descuidado o dañino desde el primer día. La herramienta no lee el código y no comprueba quién es el autor. El hash responde otra pregunta: si el archivo es el mismo que elegiste. Antes de agregar el paquete, pregunta si lo necesitas, quién lo mantiene y qué hace al instalarse."
+    }
+  },
+  {
+    "id": "quiz-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.prove-fix-and-check"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Any customer of a store could open the invoice of another. After the repair, the attack test passes: the invoice of someone else answers 404. The next day, nobody can open any invoice. Which test was missing?",
+      "pt-BR": "Qualquer cliente de uma loja conseguia abrir a fatura de outro. Depois do conserto, o teste do ataque passa: a fatura de outra pessoa responde 404. No dia seguinte, ninguém consegue abrir nenhuma fatura. Qual teste faltava?",
+      "es": "Cualquier cliente de una tienda podía abrir la factura de otro. Después de la reparación, la prueba del ataque pasa: la factura de otra persona responde 404. Al día siguiente, nadie puede abrir ninguna factura. ¿Qué prueba faltaba?"
+    },
+    "options": [
+      {
+        "en": "The same attack from many other customers, against many other invoices",
+        "pt-BR": "O mesmo ataque de muitos outros clientes, contra muitas outras faturas",
+        "es": "El mismo ataque de muchos otros clientes, contra muchas otras facturas"
+      },
+      {
+        "en": "The owner opens an invoice, receives 200 and finds the right total in it",
+        "pt-BR": "O dono abre uma fatura, recebe 200 e encontra nela o total certo",
+        "es": "El dueño abre una factura, recibe 200 y encuentra en ella el total correcto"
+      },
+      {
+        "en": "A customer asks for an invoice that does not exist and receives the same 404",
+        "pt-BR": "Um cliente pede uma fatura que não existe e recebe o mesmo 404",
+        "es": "Un cliente pide una factura que no existe y recibe el mismo 404"
+      },
+      {
+        "en": "A visitor without a session asks for an invoice and is sent to the login",
+        "pt-BR": "Um visitante sem sessão pede uma fatura e é enviado para o login",
+        "es": "Un visitante sin sesión pide una factura y es enviado al login"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "A function that refuses everyone passes every attack test, so more attacks would also be green: other customers, other numbers and visitors without a session all expect a refusal. Only a test of the normal use fails when the repair closes too much. That is why a repair needs both sides, and why the honest test should also look at the content and not only at the 200.",
+      "pt-BR": "Uma função que recusa todo mundo passa em qualquer teste de ataque, então mais ataques também ficariam verdes: outros clientes, outros números e visitantes sem sessão esperam todos uma recusa. Só um teste do uso normal falha quando o conserto fecha demais. Por isso um conserto precisa dos dois lados, e o teste honesto também deve olhar o conteúdo, e não só o 200.",
+      "es": "Una función que rechaza a todos pasa cualquier prueba de ataque, así que más ataques también quedarían en verde: otros clientes, otros números y visitantes sin sesión esperan todos un rechazo. Solo una prueba del uso normal falla cuando la reparación cierra demasiado. Por eso una reparación necesita los dos lados, y la prueba honesta también debe mirar el contenido, y no solo el 200."
+    }
+  },
+  {
+    "id": "quiz-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m01.finding-threats-with-stride"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A courier marks a parcel as delivered in an application. The customer says that nothing arrived, and the courier says that they never pressed the button. The table keeps only `delivered = 1`. Which change answers this threat?",
+      "pt-BR": "Um entregador marca um pacote como entregue em um aplicativo. O cliente diz que nada chegou, e o entregador diz que nunca apertou o botão. A tabela guarda só `delivered = 1`. Qual mudança responde a essa ameaça?",
+      "es": "Un repartidor marca un paquete como entregado en una aplicación. El cliente dice que no llegó nada, y el repartidor dice que nunca pulsó el botón. La tabla guarda solo `delivered = 1`. ¿Qué cambio responde a esta amenaza?"
+    },
+    "options": [
+      {
+        "en": "Encrypt the column, so that nobody outside the company can read it",
+        "pt-BR": "Criptografar a coluna, para ninguém de fora da empresa conseguir ler",
+        "es": "Cifrar la columna, para que nadie de fuera de la empresa pueda leerla"
+      },
+      {
+        "en": "Ask the couriers for a second factor at the start of each working day",
+        "pt-BR": "Pedir aos entregadores um segundo fator no começo de cada dia de trabalho",
+        "es": "Pedir a los repartidores un segundo factor al inicio de cada día de trabajo"
+      },
+      {
+        "en": "Hide the button when the parcel is not in the route of the courier",
+        "pt-BR": "Esconder o botão quando o pacote não está na rota do entregador",
+        "es": "Esconder el botón cuando el paquete no está en la ruta del repartidor"
+      },
+      {
+        "en": "Keep who marked it, when and from where, in a record that they cannot edit",
+        "pt-BR": "Guardar quem marcou, quando e de onde, em um registro que eles não podem editar",
+        "es": "Guardar quién lo marcó, cuándo y desde dónde, en un registro que no puedan editar"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The problem is the R of STRIDE: someone does something, or does not do it, and later nobody can show what happened. Only a record of the action answers it, and it is worth little if the person can edit it. Encryption is about who reads the table. A second factor makes it harder to enter as the courier, and still leaves no trace of the button. Hiding the button changes the page, and any program can send the request.",
+      "pt-BR": "O problema é o R de STRIDE: alguém faz algo, ou não faz, e depois ninguém consegue mostrar o que aconteceu. Só um registro da ação responde a isso, e ele vale pouco se a pessoa puder editá-lo. Criptografia trata de quem lê a tabela. Um segundo fator dificulta entrar como o entregador, e ainda não deixa rastro do botão. Esconder o botão muda a página, e qualquer programa pode enviar a requisição.",
+      "es": "El problema es la R de STRIDE: alguien hace algo, o no lo hace, y después nadie puede mostrar qué pasó. Solo un registro de la acción responde a eso, y vale poco si la persona puede editarlo. El cifrado trata de quién lee la tabla. Un segundo factor dificulta entrar como el repartidor, y sigue sin dejar rastro del botón. Esconder el botón cambia la página, y cualquier programa puede enviar la petición."
+    }
+  },
+  {
+    "id": "quiz-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "advanced",
+    "lessons": [
+      "m02.validating-at-the-border"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A form accepts the name of a report, and this expression checks it before the name enters a header and a log. Which of the three names does it accept?",
+      "pt-BR": "Um formulário aceita o nome de um relatório, e esta expressão confere o nome antes de ele entrar em um cabeçalho e em um log. Quais dos três nomes ela aceita?",
+      "es": "Un formulario acepta el nombre de un informe, y esta expresión lo comprueba antes de que el nombre entre en una cabecera y en un log. ¿Cuáles de los tres nombres acepta?"
+    },
+    "language": "python",
+    "code": "import re\n\nRULE = re.compile(r\"^[a-z]{3,20}$\")\nfor name in (\"sales\", \"sales\\n\", \"sales today\"):\n    print(RULE.match(name) is not None)",
+    "options": [
+      {
+        "en": "The first and the second, because `$` allows a line break at the end",
+        "pt-BR": "O primeiro e o segundo, porque `$` permite uma quebra de linha no fim",
+        "es": "El primero y el segundo, porque `$` permite un salto de línea al final"
+      },
+      {
+        "en": "Only the first, because a line break is not one of the letters of the list",
+        "pt-BR": "Só o primeiro, porque uma quebra de linha não é uma das letras da lista",
+        "es": "Solo el primero, porque un salto de línea no es una de las letras de la lista"
+      },
+      {
+        "en": "The first and the third, because `match` looks only at the start of the text",
+        "pt-BR": "O primeiro e o terceiro, porque `match` olha só o começo do texto",
+        "es": "El primero y el tercero, porque `match` mira solo el comienzo del texto"
+      },
+      {
+        "en": "The three, because each one has at least three letters in sequence",
+        "pt-BR": "Os três, porque cada um tem pelo menos três letras em sequência",
+        "es": "Los tres, porque cada uno tiene al menos tres letras seguidas"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "In Python, `$` matches at the end of the text and also just before a line break that ends it. So the second name passes with its line break, and may start a new line in the log. `fullmatch` asks for the whole text and refuses it. The third name stops at the space: `match` begins at the start of the text, and here the expression also asks for its end.",
+      "pt-BR": "Em Python, `$` vale no fim do texto e também logo antes de uma quebra de linha que o termina. Então o segundo nome passa com a quebra de linha e pode começar uma linha nova no log. `fullmatch` pede o texto inteiro e o recusa. O terceiro nome para no espaço: `match` começa no início do texto, e aqui a expressão também pede o fim.",
+      "es": "En Python, `$` vale al final del texto y también justo antes de un salto de línea que lo termina. Entonces el segundo nombre pasa con su salto de línea y puede empezar una línea nueva en el log. `fullmatch` pide el texto completo y lo rechaza. El tercer nombre se detiene en el espacio: `match` empieza al inicio del texto, y aquí la expresión también pide el final."
+    },
+    "check": {
+      "output": [
+        "True",
+        "True",
+        "False"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.sql-injection-in-the-portal",
+      "m00.following-a-request"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A football league saves the names of the teams from a form, and a program prints a report every night. Both parts are below. Where is the problem?",
+      "pt-BR": "Uma liga de futebol salva os nomes dos times a partir de um formulário, e um programa imprime um relatório toda noite. As duas partes estão abaixo. Onde está o problema?",
+      "es": "Una liga de fútbol guarda los nombres de los equipos desde un formulario, y un programa imprime un informe cada noche. Las dos partes están abajo. ¿Dónde está el problema?"
+    },
+    "language": "python",
+    "code": "# The form, during the day\ndb.execute(\"INSERT INTO teams (name) VALUES (?)\", (name,))\n\n# The report, at night\nfor (name,) in db.execute(\"SELECT name FROM teams\").fetchall():\n    goals = db.execute(f\"SELECT SUM(goals) FROM matches WHERE team = '{name}'\").fetchone()[0]\n    print(name, goals)",
+    "options": [
+      {
+        "en": "Nowhere: the parameter of the form already made the name safe",
+        "pt-BR": "Em nenhum lugar: o parâmetro do formulário já deixou o nome seguro",
+        "es": "En ningún lugar: el parámetro del formulario ya hizo seguro el nombre"
+      },
+      {
+        "en": "In the form: it saves a name without refusing the quotes first",
+        "pt-BR": "No formulário: ele salva um nome sem recusar as aspas antes",
+        "es": "En el formulario: guarda un nombre sin rechazar antes las comillas"
+      },
+      {
+        "en": "In the report: the saved name is still a text that a visitor chose",
+        "pt-BR": "No relatório: o nome salvo ainda é um texto que um visitante escolheu",
+        "es": "En el informe: el nombre guardado sigue siendo un texto que eligió un visitante"
+      },
+      {
+        "en": "Nowhere: the report runs at night, and no visitor can reach it",
+        "pt-BR": "Em nenhum lugar: o relatório roda à noite, e nenhum visitante o alcança",
+        "es": "En ningún lugar: el informe corre de noche, y ningún visitante lo alcanza"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "A parameter does not clean a text. It carries the text to the table exactly as it was typed, and that is correct. At night, the same text is joined to a command, and a quote inside the name becomes SQL. The database is only a place where the text of the visitor waited. A name with a quote is honest, so the form should not refuse it. The report needs a parameter too, and it does not matter that nobody is connected at that hour.",
+      "pt-BR": "Um parâmetro não limpa um texto. Ele leva o texto até a tabela exatamente como foi digitado, e isso está certo. À noite, o mesmo texto é juntado a um comando, e uma aspa dentro do nome vira SQL. O banco é só um lugar onde o texto do visitante esperou. Um nome com aspa é honesto, então o formulário não deve recusá-lo. O relatório também precisa de um parâmetro, e não importa que ninguém esteja conectado nessa hora.",
+      "es": "Un parámetro no limpia un texto. Lo lleva a la tabla exactamente como fue escrito, y eso es correcto. Por la noche, el mismo texto se une a un comando, y una comilla dentro del nombre se vuelve SQL. La base de datos es solo un lugar donde esperó el texto del visitante. Un nombre con comilla es honesto, así que el formulario no debe rechazarlo. El informe también necesita un parámetro, y no importa que nadie esté conectado a esa hora."
+    },
+    "check": {
+      "output": [
+        "North 3",
+        "x' OR 'a' = 'a 10"
+      ],
+      "exitCode": 0,
+      "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE teams (name TEXT)\")\ndb.execute(\"CREATE TABLE matches (team TEXT, goals INTEGER)\")\ndb.executemany(\"INSERT INTO matches VALUES (?, ?)\", [(\"North\", 3), (\"South\", 7)])\nfor name in (\"North\", \"x' OR 'a' = 'a\"):\n    db.execute(\"INSERT INTO teams (name) VALUES (?)\", (name,))\nfor (name,) in db.execute(\"SELECT name FROM teams\").fetchall():\n    goals = db.execute(f\"SELECT SUM(goals) FROM matches WHERE team = '{name}'\").fetchone()[0]\n    print(name, goals)"
+    }
+  },
+  {
+    "id": "quiz-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.safe-password-reset",
+      "m03.ending-a-session"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "In a site, a person with an open session changes the email of the account in one step. The codes for a forgotten password go to this email. Someone finds a session open on a shared computer. Which change limits the damage the most?",
+      "pt-BR": "Em um site, uma pessoa com a sessão aberta muda o email da conta em um só passo. Os códigos de senha esquecida vão para esse email. Alguém encontra uma sessão aberta em um computador compartilhado. Qual mudança mais limita o dano?",
+      "es": "En un sitio, una persona con la sesión abierta cambia el correo de la cuenta en un solo paso. Los códigos de contraseña olvidada van a ese correo. Alguien encuentra una sesión abierta en una computadora compartida. ¿Qué cambio limita más el daño?"
+    },
+    "options": [
+      {
+        "en": "Show the new email in the profile, so that the owner notices the change",
+        "pt-BR": "Mostrar o email novo no perfil, para o dono perceber a mudança",
+        "es": "Mostrar el correo nuevo en el perfil, para que el dueño note el cambio"
+      },
+      {
+        "en": "Send a code to the new email, and save it only after the code is typed",
+        "pt-BR": "Enviar um código ao email novo, e só salvar depois que o código for digitado",
+        "es": "Enviar un código al correo nuevo, y guardarlo solo después de escribir el código"
+      },
+      {
+        "en": "Ask for the password again, and send a warning to the old email",
+        "pt-BR": "Pedir a senha de novo, e enviar um aviso para o email antigo",
+        "es": "Pedir la contraseña otra vez, y enviar un aviso al correo anterior"
+      },
+      {
+        "en": "Accept only an email with a valid domain that no other account uses",
+        "pt-BR": "Aceitar só um email com domínio válido que nenhuma outra conta usa",
+        "es": "Aceptar solo un correo con un dominio válido que ninguna otra cuenta usa"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "With the new email, the visitor of one session asks for a reset code and becomes the owner of the account. The password again proves more than an open session does, and the message to the old address reaches the real owner in time to react. A code sent to the new address only proves that the new mailbox exists, and it belongs to the attacker. The profile page informs someone who may not open it for months, and a valid domain says nothing about the owner.",
+      "pt-BR": "Com o email novo, quem visitou uma sessão pede um código e vira dono da conta. A senha pedida de novo prova mais do que uma sessão aberta, e a mensagem ao endereço antigo chega ao dono verdadeiro a tempo de reagir. Um código enviado ao endereço novo só prova que a caixa nova existe, e ela é do atacante. A página do perfil avisa alguém que talvez não a abra por meses, e um domínio válido não diz nada sobre o dono.",
+      "es": "Con el correo nuevo, quien visitó una sesión pide un código y se vuelve dueño de la cuenta. La contraseña pedida otra vez demuestra más que una sesión abierta, y el mensaje a la dirección anterior llega al dueño verdadero a tiempo para reaccionar. Un código enviado a la dirección nueva solo demuestra que el buzón nuevo existe, y es del atacante. La página del perfil avisa a alguien que tal vez no la abra en meses, y un dominio válido no dice nada sobre el dueño."
+    }
+  },
+  {
+    "id": "quiz-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.separating-companies"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "Several teams share one table of notes, and a search should show only the notes of the team. Someone added a condition for the archived notes. Write exactly the line that this program prints.",
+      "pt-BR": "Várias equipes compartilham uma tabela de notas, e uma busca deve mostrar só as notas da equipe. Alguém incluiu uma condição para as notas arquivadas. Escreva exatamente a linha que este programa imprime.",
+      "es": "Varios equipos comparten una tabla de notas, y una búsqueda debe mostrar solo las notas del equipo. Alguien agregó una condición para las notas archivadas. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE notes (team TEXT, title TEXT, archived INTEGER)\")\ndb.executemany(\"INSERT INTO notes VALUES (?, ?, ?)\", [\n    (\"red\", \"plan A\", 0), (\"red\", \"party\", 0), (\"blue\", \"plan B\", 0), (\"blue\", \"salaries\", 1)])\n\nquery = \"SELECT title FROM notes WHERE team = ? AND title LIKE ? OR archived = 1 ORDER BY title\"\nprint(\", \".join(row[0] for row in db.execute(query, (\"red\", \"%plan%\"))))",
+    "answer": "plan A, salaries",
+    "explanation": {
+      "en": "In SQL, `AND` joins before `OR`. The database reads \"notes of the red team with this text\" or \"any archived note\", so the salaries of the blue team leave too. The parameters are right, and there is no injection: the rule of the team is there and does not cover the whole condition. Parentheses around the `OR` repair this query. Writing the rule of the team in one place, outside the text that each person edits, repairs the next one.",
+      "pt-BR": "Em SQL, `AND` junta antes de `OR`. O banco lê \"notas da equipe vermelha com este texto\" ou \"qualquer nota arquivada\", então os salários da equipe azul também saem. Os parâmetros estão certos, e não há injeção: a regra da equipe está ali e não cobre a condição inteira. Parênteses em volta do `OR` consertam esta consulta. Escrever a regra da equipe em um só lugar, fora do texto que cada pessoa edita, conserta a próxima.",
+      "es": "En SQL, `AND` une antes que `OR`. La base de datos lee \"notas del equipo rojo con este texto\" o \"cualquier nota archivada\", así que los salarios del equipo azul también salen. Los parámetros están bien, y no hay inyección: la regla del equipo está ahí y no cubre toda la condición. Unos paréntesis alrededor del `OR` reparan esta consulta. Escribir la regla del equipo en un solo lugar, fuera del texto que edita cada persona, repara la siguiente."
+    },
+    "check": {
+      "output": [
+        "plan A, salaries"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.what-the-browser-trusts"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A page is open at `https://shop.example/cart`. How many of these five addresses have the same origin as the page? Write only the number.",
+      "pt-BR": "Uma página está aberta em `https://shop.example/cart`. Quantos destes cinco endereços têm a mesma origem da página? Escreva só o número.",
+      "es": "Una página está abierta en `https://shop.example/cart`. ¿Cuántas de estas cinco direcciones tienen el mismo origen que la página? Escribe solo el número."
+    },
+    "language": "text",
+    "code": "https://shop.example/help?page=2\nhttps://shop.example:443/cart\nhttps://SHOP.example/cart\nhttp://shop.example/cart\nhttps://pay.shop.example/cart",
+    "answer": "3",
+    "explanation": {
+      "en": "The origin is the scheme, the host and the port. The first address changes only the path. The second writes the port that `https` already uses, so nothing changes. The third writes the host in capital letters, and names of hosts do not separate them. The fourth has another scheme, and with it another port. The fifth is another host, although it belongs to the same site. A comparison of texts would find only the first, so compare the three parts after reading the address.",
+      "pt-BR": "A origem é o esquema, o host e a porta. O primeiro endereço muda só o caminho. O segundo escreve a porta que o `https` já usa, então nada muda. O terceiro escreve o host em maiúsculas, e nomes de host não fazem essa diferença. O quarto tem outro esquema e, com ele, outra porta. O quinto é outro host, embora seja do mesmo site. Uma comparação de textos acharia só o primeiro, então compare as três partes depois de ler o endereço.",
+      "es": "El origen es el esquema, el host y el puerto. La primera dirección cambia solo la ruta. La segunda escribe el puerto que `https` ya usa, así que nada cambia. La tercera escribe el host en mayúsculas, y los nombres de host no hacen esa diferencia. La cuarta tiene otro esquema y, con él, otro puerto. La quinta es otro host, aunque es del mismo sitio. Una comparación de textos encontraría solo la primera, así que compara las tres partes después de leer la dirección."
+    },
+    "check": {
+      "output": [
+        "3"
+      ],
+      "exitCode": 0,
+      "code": "from app.settings import as_origin\n\naddresses = \"\"\"https://shop.example/help?page=2\nhttps://shop.example:443/cart\nhttps://SHOP.example/cart\nhttp://shop.example/cart\nhttps://pay.shop.example/cart\"\"\".splitlines()\nprint(sum(as_origin(address) == as_origin(\"https://shop.example/cart\") for address in addresses))"
+    }
+  },
+  {
+    "id": "quiz-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.changing-a-key-in-use"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A service sends download links with an HMAC, and each link works for 7 days. The team wants to change the key, as it does every year, without breaking the links already sent. Nobody outside knows the old key. Which plan is right?",
+      "pt-BR": "Um serviço envia links de download com um HMAC, e cada link funciona por 7 dias. A equipe quer trocar a chave, como faz todo ano, sem quebrar os links já enviados. Ninguém de fora conhece a chave antiga. Qual plano está certo?",
+      "es": "Un servicio envía enlaces de descarga con un HMAC, y cada enlace funciona por 7 días. El equipo quiere cambiar la clave, como hace cada año, sin romper los enlaces ya enviados. Nadie de fuera conoce la clave anterior. ¿Qué plan es correcto?"
+    },
+    "options": [
+      {
+        "en": "The old key signs for 7 more days, and on the last day the new one replaces it",
+        "pt-BR": "A chave antiga assina por mais 7 dias, e no último dia a nova toma o lugar dela",
+        "es": "La clave anterior firma 7 días más, y el último día la nueva toma su lugar"
+      },
+      {
+        "en": "The new key signs from today, and the old one only checks links for 7 more days",
+        "pt-BR": "A chave nova assina a partir de hoje, e a antiga só confere links por mais 7 dias",
+        "es": "La clave nueva firma desde hoy, y la anterior solo comprueba enlaces 7 días más"
+      },
+      {
+        "en": "The two keys sign in turns for 7 days, and then the service forgets the old one",
+        "pt-BR": "As duas chaves assinam em turnos por 7 dias, e depois o serviço esquece a antiga",
+        "es": "Las dos claves firman por turnos 7 días, y después el servicio olvida la anterior"
+      },
+      {
+        "en": "The new key signs and checks from today, and people ask for their links again",
+        "pt-BR": "A chave nova assina e confere a partir de hoje, e as pessoas pedem os links de novo",
+        "es": "La clave nueva firma y comprueba desde hoy, y las personas piden sus enlaces otra vez"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "Here the service signs and checks, so the two jobs can change on different days. From the first day, no new link depends on the old key, and after 7 days the last link that needs it has expired. If the old key goes on signing, there is always a link that needs it, so the plans that keep signing with it move the same break to a later day. Asking everyone for a new link is right when the key leaked, and here nobody has it.",
+      "pt-BR": "Aqui o serviço assina e confere, então as duas tarefas podem mudar em dias diferentes. Desde o primeiro dia, nenhum link novo depende da chave antiga, e depois de 7 dias o último link que precisa dela já expirou. Se a chave antiga continua assinando, sempre existe um link que precisa dela, então os planos que seguem assinando com ela levam a mesma quebra para um dia mais tarde. Pedir um link novo a todos é certo quando a chave vazou, e aqui ninguém a tem.",
+      "es": "Aquí el servicio firma y comprueba, así que las dos tareas pueden cambiar en días diferentes. Desde el primer día, ningún enlace nuevo depende de la clave anterior, y después de 7 días el último enlace que la necesita ya venció. Si la clave anterior sigue firmando, siempre hay un enlace que la necesita, así que los planes que siguen firmando con ella llevan la misma ruptura a un día posterior. Pedir a todos un enlace nuevo es correcto cuando la clave se filtró, y aquí nadie la tiene."
+    }
+  },
+  {
+    "id": "quiz-mid-09",
+    "seniority": "mid-level",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.choosing-the-right-tool",
+      "m06.keeping-less-personal-data"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "A shop stores the SHA-256 of each card number of 16 digits. In other columns, it keeps the first six and the last four digits, to show them to the staff. True or false: whoever copies this table cannot find the complete numbers, because nobody can undo a hash.",
+      "pt-BR": "Uma loja guarda o SHA-256 de cada número de cartão de 16 dígitos. Em outras colunas, guarda os seis primeiros e os quatro últimos dígitos, para mostrar aos funcionários. Verdadeiro ou falso: quem copia essa tabela não consegue encontrar os números completos, porque ninguém consegue desfazer um hash.",
+      "es": "Una tienda guarda el SHA-256 de cada número de tarjeta de 16 dígitos. En otras columnas guarda los seis primeros y los cuatro últimos dígitos, para mostrarlos a los empleados. Verdadero o falso: quien copia esa tabla no puede encontrar los números completos, porque nadie puede deshacer un hash."
+    },
+    "answer": false,
+    "explanation": {
+      "en": "Nobody undoes the hash, and nobody needs to. Ten of the sixteen digits are in the table, so only six are missing: one million possibilities. A program calculates the SHA-256 of each one and compares, in seconds on a common computer. A hash hides a value only when there are too many values to try. The best answer is not to keep the number: a payment company keeps it and gives the shop a random reference.",
+      "pt-BR": "Ninguém desfaz o hash, e ninguém precisa. Dez dos dezesseis dígitos estão na tabela, então faltam só seis: um milhão de possibilidades. Um programa calcula o SHA-256 de cada uma e compara, em segundos, em um computador comum. Um hash só esconde um valor quando há valores demais para tentar. A melhor resposta é não guardar o número: uma empresa de pagamento o guarda e dá à loja uma referência aleatória.",
+      "es": "Nadie deshace el hash, y nadie lo necesita. Diez de los dieciséis dígitos están en la tabla, así que faltan solo seis: un millón de posibilidades. Un programa calcula el SHA-256 de cada una y compara, en segundos, en una computadora común. Un hash solo esconde un valor cuando hay demasiados valores para probar. La mejor respuesta es no guardar el número: una empresa de pagos lo guarda y le da a la tienda una referencia aleatoria."
+    },
+    "check": {
+      "output": [
+        "found after 1000000 tries at most"
+      ],
+      "exitCode": 0,
+      "code": "import hashlib\n\n# An invented number, made of its first six digits, a secret middle and its last four.\nfirst, secret, last = \"123456\", \"654321\", \"7890\"\nstored = hashlib.sha256((first + secret + last).encode()).hexdigest()\nfor middle in range(10**6):\n    if hashlib.sha256(f\"{first}{middle:06}{last}\".encode()).hexdigest() == stored:\n        assert f\"{middle:06}\" == secret\n        print(\"found after\", 10**6, \"tries at most\")\n        break"
+    }
+  },
+  {
+    "id": "quiz-mid-10",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.addresses-from-visitors",
+      "m07.a-safe-outgoing-client"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A service opens only pictures of `photos.example`. Before it opens the address, it makes the check below. Write exactly the line that the program prints.",
+      "pt-BR": "Um serviço abre só imagens de `photos.example`. Antes de abrir o endereço, ele faz a verificação abaixo. Escreva exatamente a linha que o programa imprime.",
+      "es": "Un servicio abre solo imágenes de `photos.example`. Antes de abrir la dirección, hace la comprobación de abajo. Escribe exactamente la línea que imprime el programa."
+    },
+    "language": "python",
+    "code": "from urllib.parse import urlsplit\n\naddress = \"https://photos.example@127.0.0.1/private.png\"\nif address.startswith(\"https://photos.example\"):\n    print(urlsplit(address).hostname)",
+    "answer": "127.0.0.1",
+    "explanation": {
+      "en": "In an address, what comes before `@` is a name of a person, and the host comes after it. So the text begins like the good address, and the request goes to the machine of the service itself. The check looked at the letters, and the client looks at the parts. Read the address first, compare the scheme, the host and the port with a short list, and refuse an address that has a name of a person.",
+      "pt-BR": "Em um endereço, o que vem antes de `@` é o nome de uma pessoa, e o host vem depois. Então o texto começa como o endereço bom, e a requisição vai para a própria máquina do serviço. A verificação olhou as letras, e o cliente olha as partes. Leia o endereço primeiro, compare o esquema, o host e a porta com uma lista curta e recuse um endereço que tenha nome de pessoa.",
+      "es": "En una dirección, lo que viene antes de `@` es el nombre de una persona, y el host viene después. Entonces el texto empieza como la dirección buena, y la petición va a la propia máquina del servicio. La comprobación miró las letras, y el cliente mira las partes. Lee primero la dirección, compara el esquema, el host y el puerto con una lista corta y rechaza una dirección que tenga nombre de persona."
+    },
+    "check": {
+      "output": [
+        "127.0.0.1"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-mid-11",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.limits-on-expensive-work"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A school system creates the yearly report of a class in 90 seconds, inside the request. It has 10 workers, and each person may make 60 requests per minute. One morning, one teacher presses the button many times and the whole site stops. Which change goes to the cause?",
+      "pt-BR": "Um sistema escolar cria o relatório anual de uma turma em 90 segundos, dentro da requisição. Ele tem 10 processos de trabalho, e cada pessoa pode fazer 60 requisições por minuto. Uma manhã, uma pessoa que dá aula aperta o botão muitas vezes e o site inteiro para. Qual mudança vai à causa?",
+      "es": "Un sistema escolar crea el informe anual de un curso en 90 segundos, dentro de la petición. Tiene 10 procesos de trabajo, y cada persona puede hacer 60 peticiones por minuto. Una mañana, un docente pulsa el botón muchas veces y todo el sitio se detiene. ¿Qué cambio va a la causa?"
+    },
+    "options": [
+      {
+        "en": "Double the number of workers, so that a report never takes the last one",
+        "pt-BR": "Dobrar o número de processos, para um relatório nunca ocupar o último",
+        "es": "Duplicar el número de procesos, para que un informe nunca ocupe el último"
+      },
+      {
+        "en": "Lower the limit to 20 requests per minute for each person of the school",
+        "pt-BR": "Baixar o limite para 20 requisições por minuto para cada pessoa da escola",
+        "es": "Bajar el límite a 20 peticiones por minuto para cada persona de la escuela"
+      },
+      {
+        "en": "Raise the time that the browser waits, so that nobody presses it again",
+        "pt-BR": "Aumentar o tempo que o navegador espera, para ninguém apertar de novo",
+        "es": "Aumentar el tiempo que espera el navegador, para que nadie lo pulse otra vez"
+      },
+      {
+        "en": "Run at most two reports at once, outside the request, and one for each person",
+        "pt-BR": "Rodar no máximo dois relatórios juntos, fora da requisição, e um por pessoa",
+        "es": "Correr como máximo dos informes a la vez, fuera de la petición, y uno por persona"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "Ten presses are far below the limit of 60, and they occupy the ten workers for a minute and a half. What matters here is how much work runs at the same time, and not how many requests arrive. With few places for this work, the rest of the site keeps its workers, and the second press can receive \"it is already being made\". More workers move the number from ten to twenty. A smaller limit of requests hurts who only reads pages, and a longer wait in the browser leaves the workers as busy as before.",
+      "pt-BR": "Dez cliques ficam bem abaixo do limite de 60 e ocupam os dez processos por um minuto e meio. O que importa aqui é quanto trabalho roda ao mesmo tempo, e não quantas requisições chegam. Com poucos lugares para esse trabalho, o resto do site mantém seus processos, e o segundo clique pode receber \"já está sendo criado\". Mais processos levam o número de dez para vinte. Um limite menor de requisições prejudica quem só lê páginas, e uma espera maior no navegador deixa os processos tão ocupados quanto antes.",
+      "es": "Diez pulsaciones están muy por debajo del límite de 60, y ocupan los diez procesos por un minuto y medio. Lo que importa aquí es cuánto trabajo corre al mismo tiempo, y no cuántas peticiones llegan. Con pocos lugares para ese trabajo, el resto del sitio conserva sus procesos, y la segunda pulsación puede recibir \"ya se está creando\". Más procesos llevan el número de diez a veinte. Un límite menor de peticiones perjudica a quien solo lee páginas, y una espera mayor en el navegador deja los procesos tan ocupados como antes."
+    }
+  },
+  {
+    "id": "quiz-mid-12",
+    "seniority": "mid-level",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.packages-you-depend-on"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "An audit finds a flaw in the library that turns uploaded pictures into thumbnails: a prepared picture runs code. Any person with an account uploads pictures. The fix exists only in a new major version, and the change needs two weeks. What do you do?",
+      "pt-BR": "Uma auditoria encontra uma falha na biblioteca que transforma imagens enviadas em miniaturas: uma imagem preparada executa código. Qualquer pessoa com conta envia imagens. A correção existe só em uma nova versão principal, e a mudança precisa de duas semanas. O que você faz?",
+      "es": "Una auditoría encuentra un fallo en la biblioteca que convierte imágenes subidas en miniaturas: una imagen preparada ejecuta código. Cualquier persona con cuenta sube imágenes. La corrección existe solo en una nueva versión mayor, y el cambio necesita dos semanas. ¿Qué haces?"
+    },
+    "options": [
+      {
+        "en": "Turn the thumbnails off today, and prepare the update with a date and an owner",
+        "pt-BR": "Desligar as miniaturas hoje, e preparar a atualização com data e responsável",
+        "es": "Apagar las miniaturas hoy, y preparar la actualización con fecha y responsable"
+      },
+      {
+        "en": "Leave it as it is for two weeks, because an attacker would need an account",
+        "pt-BR": "Deixar como está por duas semanas, porque um atacante precisaria de uma conta",
+        "es": "Dejarlo como está dos semanas, porque un atacante necesitaría una cuenta"
+      },
+      {
+        "en": "Install the new version today, and repair what breaks when people complain",
+        "pt-BR": "Instalar a nova versão hoje, e consertar o que quebrar quando reclamarem",
+        "es": "Instalar la nueva versión hoy, y reparar lo que se rompa cuando se quejen"
+      },
+      {
+        "en": "Mark the finding as accepted, because no fix exists for the version in use",
+        "pt-BR": "Marcar o achado como aceito, porque não há correção para a versão em uso",
+        "es": "Marcar el hallazgo como aceptado, porque no hay corrección para la versión en uso"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The flaw has reach, because the library reads what a visitor sends, and the result is the worst one. So the way to it must close today, even if a function rests for two weeks, and the update keeps a date. Waiting with the door open trusts luck. An account is easy to create, so it is not a protection. Installing a major version without reading or testing may break the uploads, and then someone puts the old one back in a hurry.",
+      "pt-BR": "A falha tem alcance, porque a biblioteca lê o que um visitante envia, e o resultado é o pior possível. Então o caminho até ela precisa fechar hoje, mesmo que uma função descanse por duas semanas, e a atualização fica com data. Esperar com a porta aberta é contar com a sorte. Uma conta é fácil de criar, então não é uma proteção. Instalar uma versão principal sem ler nem testar pode quebrar os envios, e aí alguém volta para a antiga na pressa.",
+      "es": "El fallo tiene alcance, porque la biblioteca lee lo que envía un visitante, y el resultado es el peor posible. Entonces el camino hasta ella debe cerrarse hoy, aunque una función descanse dos semanas, y la actualización queda con fecha. Esperar con la puerta abierta es confiar en la suerte. Una cuenta es fácil de crear, así que no es una protección. Instalar una versión mayor sin leer ni probar puede romper las subidas, y entonces alguien vuelve a la anterior con prisa."
+    }
+  },
+  {
+    "id": "quiz-senior-01",
+    "seniority": "senior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m00.permission-and-limits"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "You have a written permission to test the store of a customer. In a script of the store, you find a key for the control panel of a shipping company, which the permission does not name. What do you do?",
+      "pt-BR": "Você tem uma permissão por escrito para testar a loja de um cliente. Em um script da loja, você encontra uma chave do painel de controle de uma transportadora, que a permissão não cita. O que você faz?",
+      "es": "Tienes un permiso por escrito para probar la tienda de un cliente. En un script de la tienda encuentras una clave del panel de control de una empresa de envíos, que el permiso no nombra. ¿Qué haces?"
+    },
+    "options": [
+      {
+        "en": "Log in once to confirm that the key works, and leave without touching anything",
+        "pt-BR": "Entrar uma vez para confirmar que a chave funciona, e sair sem mexer em nada",
+        "es": "Entrar una vez para confirmar que la clave funciona, y salir sin tocar nada"
+      },
+      {
+        "en": "Write it in the final report, in two weeks, together with the other findings",
+        "pt-BR": "Escrever no relatório final, em duas semanas, junto com os outros achados",
+        "es": "Escribirlo en el informe final, en dos semanas, junto con los demás hallazgos"
+      },
+      {
+        "en": "Send the key to the shipping company yourself, because the panel is theirs",
+        "pt-BR": "Enviar você mesmo a chave à transportadora, porque o painel é dela",
+        "es": "Enviar tú la clave a la empresa de envíos, porque el panel es de ellos"
+      },
+      {
+        "en": "Leave the key unused, note where it is and call the contact of the permission",
+        "pt-BR": "Não usar a chave, anotar onde ela está e chamar o contato da permissão",
+        "es": "No usar la clave, anotar dónde está y llamar al contacto del permiso"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The key is already a finding of the store, which published it. The panel belongs to someone else, so even one login is a test without permission, and the owner would see a stranger entering. The contact of the customer can change the key today and speak with its supplier. Two weeks in a drawer leave the key working for the next person who reads the script. Writing to the shipping company without the customer goes around whoever has the contract.",
+      "pt-BR": "A chave já é um achado da loja, que a publicou. O painel é de outra empresa, então até um único login é um teste sem permissão, e o dono veria uma pessoa desconhecida entrando. O contato do cliente pode trocar a chave hoje e falar com o fornecedor dele. Duas semanas na gaveta deixam a chave funcionando para a próxima pessoa que ler o script. Escrever à transportadora sem o cliente passa por cima de quem tem o contrato.",
+      "es": "La clave ya es un hallazgo de la tienda, que la publicó. El panel es de otra empresa, así que incluso un solo login es una prueba sin permiso, y el dueño vería entrar a una persona desconocida. El contacto del cliente puede cambiar la clave hoy y hablar con su proveedor. Dos semanas en un cajón dejan la clave funcionando para la siguiente persona que lea el script. Escribir a la empresa de envíos sin el cliente pasa por encima de quien tiene el contrato."
+    }
+  },
+  {
+    "id": "quiz-senior-02",
+    "seniority": "senior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m01.keeping-the-model-alive",
+      "m01.finding-threats-with-stride"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A bank wants a function for its support team: \"see the application as the customer sees it\", with one click and without the password of the customer. Which threat is new, and exists only because of this function?",
+      "pt-BR": "Um banco quer uma função para a equipe de suporte: \"ver o aplicativo como o cliente vê\", com um clique e sem a senha do cliente. Qual ameaça é nova e existe só por causa dessa função?",
+      "es": "Un banco quiere una función para su equipo de soporte: \"ver la aplicación como la ve el cliente\", con un clic y sin la contraseña del cliente. ¿Qué amenaza es nueva y existe solo por esta función?"
+    },
+    "options": [
+      {
+        "en": "A stranger guesses the password of a customer and reads the balance",
+        "pt-BR": "Uma pessoa desconhecida adivinha a senha de um cliente e lê o saldo",
+        "es": "Una persona desconocida adivina la contraseña de un cliente y lee el saldo"
+      },
+      {
+        "en": "An employee orders a transfer, and the record says that it was the customer",
+        "pt-BR": "Um funcionário pede uma transferência, e o registro diz que foi o cliente",
+        "es": "Un empleado ordena una transferencia, y el registro dice que fue el cliente"
+      },
+      {
+        "en": "A false message in the name of the bank asks a customer for a password",
+        "pt-BR": "Uma mensagem falsa em nome do banco pede a senha a um cliente",
+        "es": "Un mensaje falso en nombre del banco le pide la contraseña a un cliente"
+      },
+      {
+        "en": "An old copy of the database is left in a place that more people can read",
+        "pt-BR": "Uma cópia antiga do banco de dados fica em um lugar que mais gente pode ler",
+        "es": "Una copia vieja de la base de datos queda en un lugar que más gente puede leer"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "Until today, an action in an account came from its owner or from a thief with the password. Now there is a third person who acts with the session of the customer, and the record does not separate them. So the model needs new requirements: the function only shows and never changes, each use has a reason, and the record keeps both names. The other three threats are real, and they were in the model before this function.",
+      "pt-BR": "Até hoje, uma ação em uma conta vinha do dono ou de um ladrão com a senha. Agora há uma terceira pessoa que age com a sessão do cliente, e o registro não separa as duas. Então o modelo precisa de requisitos novos: a função só mostra e nunca muda, cada uso tem um motivo, e o registro guarda os dois nomes. As outras três ameaças são reais e já estavam no modelo antes dessa função.",
+      "es": "Hasta hoy, una acción en una cuenta venía del dueño o de un ladrón con la contraseña. Ahora hay una tercera persona que actúa con la sesión del cliente, y el registro no las separa. Entonces el modelo necesita requisitos nuevos: la función solo muestra y nunca cambia, cada uso tiene un motivo, y el registro guarda los dos nombres. Las otras tres amenazas son reales y ya estaban en el modelo antes de esta función."
+    }
+  },
+  {
+    "id": "quiz-senior-03",
+    "seniority": "senior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m01.ordering-by-risk"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "A director signed the acceptance of a risk until December: an internal search tool is slow and easy to stop, and only ten employees reach it. In March, the same tool is opened to all the customers. True or false: the acceptance is still good until December.",
+      "pt-BR": "Uma diretora assinou a aceitação de um risco até dezembro: uma ferramenta interna de busca é lenta e fácil de derrubar, e só dez funcionários chegam até ela. Em março, a mesma ferramenta é aberta para todos os clientes. Verdadeiro ou falso: a aceitação continua valendo até dezembro.",
+      "es": "Una directora firmó la aceptación de un riesgo hasta diciembre: una herramienta interna de búsqueda es lenta y fácil de detener, y solo diez empleados llegan a ella. En marzo, la misma herramienta se abre a todos los clientes. Verdadero o falso: la aceptación sigue valiendo hasta diciembre."
+    },
+    "answer": false,
+    "explanation": {
+      "en": "Someone accepts a risk for the facts that were written next to it. Here the reason was \"only ten employees reach it\", and in March this stopped being true. The flaw is the same, the ease changed, and nobody signed the new risk. The date is the latest day to look again, and not the only one. That is why the reason is worth more than the level: it says which change opens the question again.",
+      "pt-BR": "Alguém aceita um risco pelos fatos que foram escritos ao lado dele. Aqui o motivo era \"só dez funcionários chegam até ela\", e em março isso deixou de ser verdade. A falha é a mesma, a facilidade mudou, e ninguém assinou o risco novo. A data é o último dia para olhar de novo, e não o único. Por isso o motivo vale mais do que o nível: ele diz qual mudança reabre a pergunta.",
+      "es": "Alguien acepta un riesgo por los hechos que se escribieron a su lado. Aquí el motivo era \"solo diez empleados llegan a ella\", y en marzo eso dejó de ser cierto. El fallo es el mismo, la facilidad cambió, y nadie firmó el riesgo nuevo. La fecha es el último día para volver a mirar, y no el único. Por eso el motivo vale más que el nivel: dice qué cambio vuelve a abrir la pregunta."
+    }
+  },
+  {
+    "id": "quiz-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m02.validating-at-the-border"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A forum reserves the name `admin`. In the second call, the first letter is a wide \"a\", another character of Unicode that looks almost the same. Write exactly the line that this program prints.",
+      "pt-BR": "Um fórum reserva o nome `admin`. Na segunda chamada, a primeira letra é um \"a\" largo, outro caractere do Unicode que parece quase igual. Escreva exatamente a linha que este programa imprime.",
+      "es": "Un foro reserva el nombre `admin`. En la segunda llamada, la primera letra es una \"a\" ancha, otro carácter de Unicode que se ve casi igual. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "import unicodedata\n\nRESERVED = {\"admin\"}\n\n\ndef register(name):\n    if name.casefold() in RESERVED:\n        return \"refused\"\n    return unicodedata.normalize(\"NFKC\", name).casefold()   # the name that is saved\n\n\nprint(register(\"Admin\"), register(\"\\uff41dmin\"))",
+    "answer": "refused admin",
+    "explanation": {
+      "en": "The check looks at one text, and the forum saves another. The wide letter is not the common one, so the name is not in the list and passes. After that, `normalize` with `NFKC` changes it into the common letter, and the reserved name is created. The order was wrong: bring the text to its final form first, check exactly that form, and do not change it again. A column with `UNIQUE` on the final form is a second defense.",
+      "pt-BR": "A verificação olha um texto, e o fórum salva outro. A letra larga não é a comum, então o nome não está na lista e passa. Depois disso, `normalize` com `NFKC` a transforma na letra comum, e o nome reservado é criado. A ordem estava errada: leve o texto à forma final primeiro, confira exatamente essa forma e não mude mais nada. Uma coluna com `UNIQUE` na forma final é uma segunda defesa.",
+      "es": "La comprobación mira un texto, y el foro guarda otro. La letra ancha no es la común, así que el nombre no está en la lista y pasa. Después, `normalize` con `NFKC` la convierte en la letra común, y se crea el nombre reservado. El orden estaba mal: lleva primero el texto a su forma final, comprueba exactamente esa forma y no lo cambies más. Una columna con `UNIQUE` en la forma final es una segunda defensa."
+    },
+    "check": {
+      "output": [
+        "refused admin"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m03.mistakes-with-jwt"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Twelve services check a signed token by themselves, and it is valid for 8 hours. A person was dismissed at 9:00 and still opened documents at 15:00. The services should not ask the login server in each request. Which change helps the most?",
+      "pt-BR": "Doze serviços conferem sozinhos um token assinado, válido por 8 horas. Uma pessoa foi desligada às 9:00 e ainda abriu documentos às 15:00. Os serviços não devem perguntar ao servidor de login em cada requisição. Qual mudança ajuda mais?",
+      "es": "Doce servicios comprueban por sí mismos un token firmado, válido por 8 horas. Una persona fue despedida a las 9:00 y todavía abrió documentos a las 15:00. Los servicios no deben preguntar al servidor de login en cada petición. ¿Qué cambio ayuda más?"
+    },
+    "options": [
+      {
+        "en": "A longer signing key, so that a dismissed person cannot make another token",
+        "pt-BR": "Uma chave de assinatura maior, para a pessoa desligada não criar outro token",
+        "es": "Una clave de firma más larga, para que la persona despedida no cree otro token"
+      },
+      {
+        "en": "A field with the last working day, so that each service can compare the date",
+        "pt-BR": "Um campo com o último dia de trabalho, para cada serviço comparar a data",
+        "es": "Un campo con el último día de trabajo, para que cada servicio compare la fecha"
+      },
+      {
+        "en": "Tokens of a few minutes, and a look at the account before each new one",
+        "pt-BR": "Tokens de poucos minutos, e uma consulta à conta antes de cada novo",
+        "es": "Tokens de pocos minutos, y una consulta a la cuenta antes de cada nuevo"
+      },
+      {
+        "en": "An order to the browser, on the dismissal, to delete the token that it keeps",
+        "pt-BR": "Uma ordem ao navegador, no desligamento, para apagar o token que ele guarda",
+        "es": "Una orden al navegador, en el despido, para borrar el token que guarda"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "A signed token repeats what was true when it was made, and nobody can call it back. With a short life, the old truth lasts minutes, and the login server looks at the account each time that it gives another token. The cost is that some minutes remain and that the login server is needed all day. A longer key protects the signature, which was never false here. A date written in advance cannot know the future, and a copy of the token does not obey an order to the browser.",
+      "pt-BR": "Um token assinado repete o que era verdade quando foi feito, e ninguém consegue chamá-lo de volta. Com vida curta, a verdade antiga dura minutos, e o servidor de login olha a conta cada vez que entrega outro token. O custo é que alguns minutos permanecem e que o servidor de login é necessário o dia todo. Uma chave maior protege a assinatura, que aqui nunca foi falsa. Uma data escrita antes não conhece o futuro, e uma cópia do token não obedece a uma ordem ao navegador.",
+      "es": "Un token firmado repite lo que era cierto cuando se hizo, y nadie puede hacerlo volver. Con una vida corta, la verdad vieja dura minutos, y el servidor de login mira la cuenta cada vez que entrega otro token. El costo es que quedan algunos minutos y que el servidor de login se necesita todo el día. Una clave más larga protege la firma, que aquí nunca fue falsa. Una fecha escrita antes no conoce el futuro, y una copia del token no obedece una orden al navegador."
+    }
+  },
+  {
+    "id": "quiz-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.reviewing-access-control",
+      "m04.the-order-of-someone-else"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "In a system of projects, only the editors of a project change its tasks. The function below moves a task to another project. Which check is missing?",
+      "pt-BR": "Em um sistema de projetos, só os editores de um projeto mudam as tarefas dele. A função abaixo move uma tarefa para outro projeto. Qual verificação falta?",
+      "es": "En un sistema de proyectos, solo los editores de un proyecto cambian sus tareas. La función de abajo mueve una tarea a otro proyecto. ¿Qué comprobación falta?"
+    },
+    "language": "python",
+    "code": "def move_task(person, task, body):\n    if person not in task.project.editors:\n        raise Refused(\"You may not change this task\")\n    task.project = find_project(body[\"project\"])\n    task.title = body.get(\"title\", task.title)",
+    "options": [
+      {
+        "en": "That the person is also an editor of the project that receives the task",
+        "pt-BR": "Que a pessoa também é editora do projeto que recebe a tarefa",
+        "es": "Que la persona también es editora del proyecto que recibe la tarea"
+      },
+      {
+        "en": "That the person is the author of the task, and not only an editor",
+        "pt-BR": "Que a pessoa é autora da tarefa, e não só editora",
+        "es": "Que la persona es autora de la tarea, y no solo editora"
+      },
+      {
+        "en": "That the project of the body has a number that nobody can guess",
+        "pt-BR": "Que o projeto do corpo tem um número que ninguém consegue adivinhar",
+        "es": "Que el proyecto del cuerpo tiene un número que nadie puede adivinar"
+      },
+      {
+        "en": "That the title of the task arrives without any character of HTML",
+        "pt-BR": "Que o título da tarefa chega sem nenhum caractere de HTML",
+        "es": "Que el título de la tarea llega sin ningún carácter de HTML"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The action touches two projects, and the function asks about one. The number of the destination comes from the body, so an editor of any small project can put tasks in the project of another team. Whenever a request names two records, each one needs its own question. Asking for the author would refuse honest editors. A random number is harder to guess and still gives no permission. And the title is escaped when a page shows it, not here.",
+      "pt-BR": "A ação toca dois projetos, e a função pergunta por um. O número do destino vem do corpo, então um editor de qualquer projeto pequeno pode colocar tarefas no projeto de outra equipe. Sempre que uma requisição cita dois registros, cada um precisa da sua pergunta. Exigir o autor recusaria editores honestos. Um número aleatório é mais difícil de adivinhar e ainda não dá permissão. E o título é escapado quando uma página o mostra, não aqui.",
+      "es": "La acción toca dos proyectos, y la función pregunta por uno. El número del destino viene del cuerpo, así que un editor de cualquier proyecto pequeño puede poner tareas en el proyecto de otro equipo. Siempre que una petición nombra dos registros, cada uno necesita su propia pregunta. Exigir el autor rechazaría a editores honestos. Un número aleatorio es más difícil de adivinar y sigue sin dar permiso. Y el título se escapa cuando una página lo muestra, no aquí."
+    },
+    "check": {
+      "output": [
+        "Payroll: Fake task"
+      ],
+      "exitCode": 0,
+      "code": "class Refused(Exception):\n    pass\n\n\nclass Project:\n    def __init__(self, name, editors):\n        self.name, self.editors = name, editors\n\n\nclass Task:\n    def __init__(self, project, title):\n        self.project, self.title = project, title\n\n\nPROJECTS = {1: Project(\"Picnic\", {\"vera\"}), 2: Project(\"Payroll\", {\"igor\"})}\nfind_project = PROJECTS.get\n\n\ndef move_task(person, task, body):\n    if person not in task.project.editors:\n        raise Refused(\"You may not change this task\")\n    task.project = find_project(body[\"project\"])\n    task.title = body.get(\"title\", task.title)\n\n\ntask = Task(PROJECTS[1], \"Buy bread\")\nmove_task(\"vera\", task, {\"project\": 2, \"title\": \"Fake task\"})\nprint(f\"{task.project.name}: {task.title}\")"
+    }
+  },
+  {
+    "id": "quiz-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.one-place-to-decide",
+      "m07.failing-safely"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A service has one table with its rules. The framework accepts an address with or without the final bar. A visitor with the role `guest` tries three addresses. Write exactly the line that this program prints.",
+      "pt-BR": "Um serviço tem uma tabela com as suas regras. O framework aceita um endereço com ou sem a barra final. Um visitante com o papel `guest` tenta três endereços. Escreva exatamente a linha que este programa imprime.",
+      "es": "Un servicio tiene una tabla con sus reglas. El framework acepta una dirección con o sin la barra final. Un visitante con el rol `guest` prueba tres direcciones. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "RULES = {\"/reports\": {\"manager\"}, \"/help\": {\"guest\", \"manager\"}}\n\n\ndef allowed(role, path):\n    rule = RULES.get(path)\n    return not rule or role in rule\n\n\nprint(*[path for path in (\"/reports\", \"/reports/\", \"/salaries\") if allowed(\"guest\", path)])",
+    "answer": "/reports/ /salaries",
+    "explanation": {
+      "en": "There is one place to decide, and its default is yes: `not rule` is true for every address that nobody wrote in the table. So the page that someone forgot is open, and so is `/reports/`, the protected page with another spelling. An empty rule should refuse. The table should also use the route that the framework chose, and not the text that the visitor sent. Then a forgotten line is noticed by the first honest person, and not by an attacker.",
+      "pt-BR": "Existe um só lugar para decidir, e o padrão dele é sim: `not rule` é verdadeiro para todo endereço que ninguém escreveu na tabela. Então a página que alguém esqueceu está aberta, e `/reports/`, a página protegida com outra grafia, também. Uma regra vazia deveria recusar. A tabela também deveria usar a rota que o framework escolheu, e não o texto que o visitante enviou. Assim, uma linha esquecida é notada pela primeira pessoa honesta, e não por um atacante.",
+      "es": "Hay un solo lugar para decidir, y su valor por defecto es sí: `not rule` es verdadero para toda dirección que nadie escribió en la tabla. Entonces la página que alguien olvidó está abierta, y también `/reports/`, la página protegida con otra escritura. Una regla vacía debería rechazar. La tabla también debería usar la ruta que eligió el framework, y no el texto que envió el visitante. Así, una línea olvidada la nota la primera persona honesta, y no un atacante."
+    },
+    "check": {
+      "output": [
+        "/reports/ /salaries"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.content-security-policy"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A news site allows its own script with a nonce in the policy. To answer faster, the team now keeps the header and the top of the page in a cache for one hour. The comments below are still written at each visit, and one day an escape is forgotten there. What changed with the cache?",
+      "pt-BR": "Um site de notícias permite o próprio script com um nonce na política. Para responder mais rápido, a equipe agora guarda o cabeçalho e o topo da página em um cache por uma hora. Os comentários abaixo continuam sendo escritos a cada visita, e um dia um escape é esquecido ali. O que mudou com o cache?",
+      "es": "Un sitio de noticias permite su propio script con un nonce en la política. Para responder más rápido, el equipo ahora guarda la cabecera y la parte superior de la página en una caché por una hora. Los comentarios de abajo se siguen escribiendo en cada visita, y un día se olvida un escape ahí. ¿Qué cambió con la caché?"
+    },
+    "options": [
+      {
+        "en": "Nothing, because the nonce is still random and as long as it was before",
+        "pt-BR": "Nada, porque o nonce continua aleatório e tão longo quanto antes",
+        "es": "Nada, porque el nonce sigue siendo aleatorio y tan largo como antes"
+      },
+      {
+        "en": "A comment can now bring the right nonce, and its script runs for the others",
+        "pt-BR": "Um comentário agora pode trazer o nonce certo, e o script dele roda para os outros",
+        "es": "Un comentario ahora puede traer el nonce correcto, y su script corre para los demás"
+      },
+      {
+        "en": "The script of the site stops, because a browser accepts each nonce only once",
+        "pt-BR": "O script do site para, porque um navegador aceita cada nonce só uma vez",
+        "es": "El script del sitio se detiene, porque un navegador acepta cada nonce solo una vez"
+      },
+      {
+        "en": "Nothing, because a script inside a comment is refused with or without a nonce",
+        "pt-BR": "Nada, porque um script dentro de um comentário é recusado com ou sem nonce",
+        "es": "Nada, porque un script dentro de un comentario se rechaza con o sin nonce"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "A nonce works because nobody knows it before the page is written. In the cache, it is random once and then public for an hour: anyone opens the page, copies the value and writes it in a comment, and the browser accepts that script. Its length does not matter when it can be read. Browsers do not remember the nonces of the past, so nothing stops working and nobody receives a warning. Create it in each answer, or allow the script as a file with `script-src 'self'`.",
+      "pt-BR": "Um nonce funciona porque ninguém o conhece antes de a página ser escrita. No cache, ele é aleatório uma vez e depois público por uma hora: qualquer pessoa abre a página, copia o valor e o escreve em um comentário, e o navegador aceita aquele script. O tamanho não importa quando dá para ler. Navegadores não lembram os nonces do passado, então nada para de funcionar e ninguém recebe um aviso. Crie o valor em cada resposta, ou permita o script como arquivo com `script-src 'self'`.",
+      "es": "Un nonce funciona porque nadie lo conoce antes de que se escriba la página. En la caché, es aleatorio una vez y después público por una hora: cualquiera abre la página, copia el valor y lo escribe en un comentario, y el navegador acepta ese script. Su longitud no importa cuando se puede leer. Los navegadores no recuerdan los nonces del pasado, así que nada deja de funcionar y nadie recibe un aviso. Créalo en cada respuesta, o permite el script como archivo con `script-src 'self'`."
+    }
+  },
+  {
+    "id": "quiz-senior-09",
+    "seniority": "senior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.choosing-the-right-tool"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A company turned on the encryption of the disk of its database server. The machine opens the disk by itself when it starts. Which of these cases does this protection stop?",
+      "pt-BR": "Uma empresa ligou a criptografia do disco do servidor de banco de dados. A máquina abre o disco sozinha quando inicia. Qual destes casos essa proteção impede?",
+      "es": "Una empresa activó el cifrado del disco de su servidor de base de datos. La máquina abre el disco sola cuando inicia. ¿Cuál de estos casos detiene esa protección?"
+    },
+    "options": [
+      {
+        "en": "A visitor changes a query of the site and reads the table of customers",
+        "pt-BR": "Um visitante muda uma consulta do site e lê a tabela de clientes",
+        "es": "Un visitante cambia una consulta del sitio y lee la tabla de clientes"
+      },
+      {
+        "en": "An employee with a login in the database copies the table of customers",
+        "pt-BR": "Um funcionário com login no banco copia a tabela de clientes",
+        "es": "Un empleado con login en la base de datos copia la tabla de clientes"
+      },
+      {
+        "en": "Someone finds the daily copy that the application sends to an open folder",
+        "pt-BR": "Alguém encontra a cópia diária que a aplicação envia para uma pasta aberta",
+        "es": "Alguien encuentra la copia diaria que la aplicación envía a una carpeta abierta"
+      },
+      {
+        "en": "Someone takes home an old disk of the server that went to the trash",
+        "pt-BR": "Alguém leva para casa um disco antigo do servidor que foi para o lixo",
+        "es": "Alguien se lleva a casa un disco viejo del servidor que fue a la basura"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The encryption answers \"who may read the disk when it is away from the machine?\". While the server runs, the database reads clear data and gives it to whoever asks through it: a query that a visitor changed, or an employee with a login. A copy that the application makes is written after the data was opened, so it needs an encryption of its own. The protection is worth having, and it does not replace any of the others.",
+      "pt-BR": "A criptografia responde \"quem pode ler o disco quando ele está longe da máquina?\". Enquanto o servidor roda, o banco lê dados abertos e os entrega a quem pede por ele: uma consulta que um visitante mudou, ou um funcionário com login. Uma cópia feita pela aplicação é escrita depois que os dados foram abertos, então precisa da própria criptografia. A proteção vale a pena e não substitui nenhuma das outras.",
+      "es": "El cifrado responde \"¿quién puede leer el disco cuando está lejos de la máquina?\". Mientras el servidor corre, la base de datos lee datos abiertos y los entrega a quien pide a través de ella: una consulta que un visitante cambió, o un empleado con login. Una copia que hace la aplicación se escribe después de abrir los datos, así que necesita su propio cifrado. La protección vale la pena y no reemplaza a ninguna de las otras."
+    }
+  },
+  {
+    "id": "quiz-senior-10",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.failing-safely",
+      "m02.validating-at-the-border"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A service pays small amounts by itself, and a person approves the large ones. Python also reads `NaN`, \"not a number\", in a JSON text. Write exactly the line that this program prints.",
+      "pt-BR": "Um serviço paga valores pequenos sozinho, e uma pessoa aprova os grandes. O Python também lê `NaN`, \"não é um número\", em um texto JSON. Escreva exatamente a linha que este programa imprime.",
+      "es": "Un servicio paga solo los montos pequeños, y una persona aprueba los grandes. Python también lee `NaN`, \"no es un número\", en un texto JSON. Escribe exactamente la línea que imprime este programa."
+    },
+    "language": "python",
+    "code": "import json\n\n\ndef decide(body):\n    amount = json.loads(body)[\"amount\"]\n    if amount > 500:\n        return \"wait\"\n    return \"pay\"\n\n\nprint(decide('{\"amount\": 900}'), decide('{\"amount\": NaN}'))",
+    "answer": "wait pay",
+    "explanation": {
+      "en": "Every comparison of size with `NaN` is false. The function asks \"is it too large?\", receives a no, and treats this as permission. The rule was written backwards: it lists what stops the payment, so a value that nobody imagined goes through. Ask the positive question, `0 < amount <= 500`, and `NaN` waits together with the negative values. Better still, refuse at the border whatever is not a whole number of cents.",
+      "pt-BR": "Toda comparação de tamanho com `NaN` é falsa. A função pergunta \"é grande demais?\", recebe um não e trata isso como permissão. A regra foi escrita ao contrário: ela lista o que impede o pagamento, então um valor que ninguém imaginou passa. Faça a pergunta positiva, `0 < amount <= 500`, e `NaN` espera junto com os valores negativos. Melhor ainda, recuse na borda tudo que não for um número inteiro de centavos.",
+      "es": "Toda comparación de tamaño con `NaN` es falsa. La función pregunta \"¿es demasiado grande?\", recibe un no y lo trata como permiso. La regla se escribió al revés: enumera lo que detiene el pago, así que un valor que nadie imaginó pasa. Haz la pregunta positiva, `0 < amount <= 500`, y `NaN` espera junto con los valores negativos. Mejor todavía, rechaza en el borde todo lo que no sea un número entero de centavos."
+    },
+    "check": {
+      "output": [
+        "wait pay"
+      ],
+      "exitCode": 0
+    }
+  },
+  {
+    "id": "quiz-senior-11",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.archives-and-their-contents",
+      "m07.limits-on-expensive-work"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A service accepts pictures of up to 5 MB and creates a smaller version. A PNG of 200 KB arrives, with 30000 by 30000 pixels of one color. The process uses all the memory and falls. Which repair goes to the cause?",
+      "pt-BR": "Um serviço aceita imagens de até 5 MB e cria uma versão menor. Chega um PNG de 200 KB, com 30000 por 30000 pixels de uma só cor. O processo usa toda a memória e cai. Qual conserto vai à causa?",
+      "es": "Un servicio acepta imágenes de hasta 5 MB y crea una versión más pequeña. Llega un PNG de 200 KB, con 30000 por 30000 píxeles de un solo color. El proceso usa toda la memoria y cae. ¿Qué reparación va a la causa?"
+    },
+    "options": [
+      {
+        "en": "Lower the limit of the file from 5 MB to 1 MB, and refuse with 413",
+        "pt-BR": "Baixar o limite do arquivo de 5 MB para 1 MB, e recusar com 413",
+        "es": "Bajar el límite del archivo de 5 MB a 1 MB, y rechazar con 413"
+      },
+      {
+        "en": "Check the first bytes of the file, and accept only a picture that is real",
+        "pt-BR": "Conferir os primeiros bytes do arquivo, e aceitar só uma imagem de verdade",
+        "es": "Comprobar los primeros bytes del archivo, y aceptar solo una imagen de verdad"
+      },
+      {
+        "en": "Read the width and the height, and refuse before the pixels are opened",
+        "pt-BR": "Ler a largura e a altura, e recusar antes de abrir os pixels",
+        "es": "Leer el ancho y el alto, y rechazar antes de abrir los píxeles"
+      },
+      {
+        "en": "Restart the process as soon as it falls, so that the others wait little",
+        "pt-BR": "Reiniciar o processo assim que ele cair, para os outros esperarem pouco",
+        "es": "Reiniciar el proceso apenas caiga, para que los demás esperen poco"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The size of the file is what arrives, and the memory depends on what comes out: 900 million pixels, with 4 bytes each, are 3.6 GB. The width and the height are in the first bytes of a PNG, so the service can multiply them and refuse before the expensive part. A limit of 1 MB lets the same picture pass. The file is a real PNG, so its first bytes are right. And restarting quickly gives the attacker a button that stops the service again and again.",
+      "pt-BR": "O tamanho do arquivo é o que chega, e a memória depende do que sai: 900 milhões de pixels, com 4 bytes cada, são 3,6 GB. A largura e a altura estão nos primeiros bytes de um PNG, então o serviço pode multiplicá-las e recusar antes da parte cara. Um limite de 1 MB deixa a mesma imagem passar. O arquivo é um PNG de verdade, então os primeiros bytes estão certos. E reiniciar rápido dá ao atacante um botão que para o serviço de novo e de novo.",
+      "es": "El tamaño del archivo es lo que llega, y la memoria depende de lo que sale: 900 millones de píxeles, con 4 bytes cada uno, son 3,6 GB. El ancho y el alto están en los primeros bytes de un PNG, así que el servicio puede multiplicarlos y rechazar antes de la parte cara. Un límite de 1 MB deja pasar la misma imagen. El archivo es un PNG de verdad, así que sus primeros bytes son correctos. Y reiniciar rápido le da al atacante un botón que detiene el servicio una y otra vez."
+    }
+  },
+  {
+    "id": "quiz-senior-12",
+    "seniority": "senior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.responding-to-an-incident",
+      "m08.events-worth-an-alert"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Today you closed a door that was open for 75 days. The service keeps its logs for 30 days, and they show no strange access. A customer asks: \"was my data read?\" Which answer is honest and useful?",
+      "pt-BR": "Hoje você fechou uma porta que ficou aberta por 75 dias. O serviço guarda os logs por 30 dias, e eles não mostram nenhum acesso estranho. Um cliente pergunta: \"meus dados foram lidos?\" Qual resposta é honesta e útil?",
+      "es": "Hoy cerraste una puerta que estuvo abierta 75 días. El servicio guarda sus logs por 30 días, y no muestran ningún acceso extraño. Un cliente pregunta: \"¿alguien leyó mis datos?\" ¿Qué respuesta es honesta y útil?"
+    },
+    "options": [
+      {
+        "en": "In the last 30 days we saw no access. For the 45 days before, we have no log and cannot say",
+        "pt-BR": "Nos últimos 30 dias não vimos nenhum acesso. Dos 45 dias anteriores não temos log e não podemos dizer",
+        "es": "En los últimos 30 días no vimos ningún acceso. De los 45 días anteriores no tenemos log y no podemos decirlo"
+      },
+      {
+        "en": "No. We read every line of our logs, and they show that nobody opened the data of any customer",
+        "pt-BR": "Não. Lemos cada linha dos nossos logs, e eles mostram que ninguém abriu os dados de nenhum cliente",
+        "es": "No. Leímos cada línea de nuestros logs, y muestran que nadie abrió los datos de ningún cliente"
+      },
+      {
+        "en": "Yes. The door was open for 75 days, so we consider that all the data of everyone was read",
+        "pt-BR": "Sim. A porta ficou aberta por 75 dias, então consideramos que todos os dados de todos foram lidos",
+        "es": "Sí. La puerta estuvo abierta 75 días, así que consideramos que se leyeron todos los datos de todos"
+      },
+      {
+        "en": "We are still looking at the case, and we will write to you only when we have a final answer",
+        "pt-BR": "Ainda estamos analisando o caso, e vamos escrever só quando tivermos uma resposta final",
+        "es": "Todavía estamos analizando el caso, y te escribiremos solo cuando tengamos una respuesta final"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "It separates what was checked from what nobody can know: 30 days with a log and 45 without. The customer can then decide, for example, to change a password. \"Nothing was read\" turns the absence of a log into a proof, and falls apart when someone finds a copy of the data. \"Everything was read\" is also a claim without a proof. Silence until a final answer does not help, because the log of those 45 days will never come back. Before you send it, the person who answers for this in the company reads the text.",
+      "pt-BR": "Ela separa o que foi conferido do que ninguém pode saber: 30 dias com log e 45 sem. O cliente pode então decidir, por exemplo, trocar uma senha. \"Nada foi lido\" transforma a falta de log em prova e desmorona quando alguém encontra uma cópia dos dados. \"Tudo foi lido\" também é uma afirmação sem prova. O silêncio até uma resposta final não ajuda, porque o log daqueles 45 dias nunca vai voltar. Antes de enviar, quem responde por isso na empresa lê o texto.",
+      "es": "Separa lo que se comprobó de lo que nadie puede saber: 30 días con log y 45 sin él. El cliente puede entonces decidir, por ejemplo, cambiar una contraseña. \"No se leyó nada\" convierte la falta de log en una prueba y se cae cuando alguien encuentra una copia de los datos. \"Se leyó todo\" también es una afirmación sin prueba. El silencio hasta una respuesta final no ayuda, porque el log de esos 45 días nunca volverá. Antes de enviarla, quien responde por esto en la empresa lee el texto."
+    }
+  }
+]

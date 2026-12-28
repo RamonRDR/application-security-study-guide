@@ -1,0 +1,38 @@
+{"at": "2026-09-14T07:30:12+00:00", "event": "login_accepted", "account": "otto", "member": "otto", "from": "192.0.2.52"}
+{"at": "2026-09-14T08:12:05+00:00", "event": "login_accepted", "account": "bia", "member": "bia", "from": "192.0.2.21"}
+{"at": "2026-09-14T08:13:22+00:00", "event": "switched", "account": "bia", "member": "teo", "from": "192.0.2.21"}
+{"at": "2026-09-14T08:15:44+00:00", "event": "points_sent", "account": "bia", "member": "teo", "from": "192.0.2.21", "to": "bia", "points": 50}
+{"at": "2026-09-14T09:40:03+00:00", "event": "points_sent", "account": null, "member": "otto", "from": "192.0.2.50", "to": "lia", "points": 30, "key": 1}
+{"at": "2026-09-14T11:05:50+00:00", "event": "login_refused", "account": "nilo", "member": null, "from": "192.0.2.31"}
+{"at": "2026-09-14T11:06:14+00:00", "event": "login_refused", "account": "nilo", "member": null, "from": "192.0.2.31"}
+{"at": "2026-09-14T11:07:02+00:00", "event": "login_accepted", "account": "nilo", "member": "nilo", "from": "192.0.2.31"}
+{"at": "2026-09-14T12:20:37+00:00", "event": "login_accepted", "account": "dora", "member": "dora", "from": "192.0.2.64"}
+{"at": "2026-09-14T12:44:09+00:00", "event": "logout", "account": "otto", "member": "otto", "from": "192.0.2.52"}
+{"at": "2026-09-14T13:18:40+00:00", "event": "switched", "account": "nilo", "member": "celia", "from": "192.0.2.31"}
+{"at": "2026-09-14T13:19:55+00:00", "event": "switched", "account": "nilo", "member": "nilo", "from": "192.0.2.31"}
+{"at": "2026-09-14T13:30:08+00:00", "event": "logout", "account": "nilo", "member": "nilo", "from": "192.0.2.31"}
+{"at": "2026-09-14T18:55:47+00:00", "event": "member_joined", "account": "mauro", "member": "mauro", "from": "198.51.100.23"}
+{"at": "2026-09-14T19:02:31+00:00", "event": "login_accepted", "account": "ines", "member": "ines", "from": "192.0.2.77"}
+{"at": "2026-09-14T19:18:03+00:00", "event": "login_refused", "account": "raul", "member": null, "from": "192.0.2.80"}
+{"at": "2026-09-14T19:18:41+00:00", "event": "login_refused", "account": "raul", "member": null, "from": "192.0.2.80"}
+{"at": "2026-09-14T19:19:20+00:00", "event": "login_refused", "account": "raul", "member": null, "from": "192.0.2.80"}
+{"at": "2026-09-14T19:20:36+00:00", "event": "login_refused", "account": "raul", "member": null, "from": "192.0.2.80"}
+{"at": "2026-09-14T19:21:58+00:00", "event": "login_accepted", "account": "raul", "member": "raul", "from": "192.0.2.80"}
+{"at": "2026-09-14T20:30:19+00:00", "event": "points_sent", "account": "ines", "member": "ines", "from": "192.0.2.77", "to": "mauro", "points": 20}
+{"at": "2026-09-14T21:02:11+00:00", "event": "login_accepted", "account": "mauro", "member": "mauro", "from": "198.51.100.23"}
+{"at": "2026-09-14T21:03:05+00:00", "event": "switch_refused", "account": "mauro", "member": "mauro", "from": "198.51.100.23", "asked": 99}
+{"at": "2026-09-14T21:04:18+00:00", "event": "switched", "account": "mauro", "member": "celia", "from": "198.51.100.23"}
+{"at": "2026-09-14T21:05:02+00:00", "event": "points_sent", "account": "mauro", "member": "celia", "from": "198.51.100.23", "to": "mauro", "points": 400}
+{"at": "2026-09-14T21:06:30+00:00", "event": "switched", "account": "mauro", "member": "otto", "from": "198.51.100.23"}
+{"at": "2026-09-14T21:07:12+00:00", "event": "key_created", "account": "mauro", "member": "otto", "from": "198.51.100.23", "key": 4}
+{"at": "2026-09-14T21:08:44+00:00", "event": "switched", "account": "mauro", "member": "dora", "from": "198.51.100.23"}
+{"at": "2026-09-14T21:10:26+00:00", "event": "login_accepted", "account": "celia", "member": "celia", "from": "192.0.2.31"}
+{"at": "2026-09-15T01:14:09+00:00", "event": "login_refused", "account": "admin", "member": null, "from": "203.0.113.9"}
+{"at": "2026-09-15T01:14:11+00:00", "event": "login_refused", "account": "root", "member": null, "from": "203.0.113.9"}
+{"at": "2026-09-15T02:58:20+00:00", "event": "login_accepted", "account": "mauro", "member": "mauro", "from": "203.0.113.77"}
+{"at": "2026-09-15T02:59:03+00:00", "event": "switched", "account": "mauro", "member": "raul", "from": "203.0.113.77"}
+{"at": "2026-09-15T03:00:41+00:00", "event": "points_sent", "account": "mauro", "member": "raul", "from": "203.0.113.77", "to": "mauro", "points": 250}
+{"at": "2026-09-15T03:11:27+00:00", "event": "points_sent", "account": null, "member": "otto", "from": "203.0.113.77", "to": "mauro", "points": 900, "key": 4}
+{"at": "2026-09-15T06:40:16+00:00", "event": "points_sent", "account": null, "member": "otto", "from": "192.0.2.50", "to": "lia", "points": 30, "key": 1}
+{"at": "2026-09-15T07:10:45+00:00", "event": "login_accepted", "account": "lia", "member": "lia", "from": "192.0.2.52"}
+{"at": "2026-09-15T07:12:30+00:00", "event": "points_sent", "account": "lia", "member": "lia", "from": "192.0.2.52", "to": "otto", "points": 10}

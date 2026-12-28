@@ -1,0 +1,66 @@
+{
+  "startProblems": [
+    "test_each_request_has_one_line_with_its_facts",
+    "test_refusals_are_in_the_diary",
+    "test_the_diary_has_no_code_of_an_invitation",
+    "test_the_diary_has_no_password",
+    "test_the_diary_has_no_password_that_was_refused_by_the_form",
+    "test_the_diary_has_no_token",
+    "test_the_diary_has_no_value_of_the_query",
+    "test_the_diary_says_which_field_was_wrong",
+    "test_the_size_of_the_body_is_counted_in_bytes"
+  ],
+  "defects": [
+    {
+      "name": "the route is the address that the visitor asked for",
+      "file": "app/diary.py",
+      "old": "getattr(request.scope.get(\"route\"), \"path\", None)",
+      "new": "request.url.path",
+      "fails": [
+        "test_an_address_that_does_not_exist_has_no_route",
+        "test_refusals_are_in_the_diary",
+        "test_the_diary_has_no_code_of_an_invitation"
+      ]
+    },
+    {
+      "name": "the problems have the value that was refused",
+      "file": "app/diary.py",
+      "old": "[\".\".join(map(str, problem[\"loc\"])) for problem in getattr(request.state, \"problems\", [])]",
+      "new": "[str(problem) for problem in getattr(request.state, \"problems\", [])]",
+      "fails": [
+        "test_the_diary_has_no_password_that_was_refused_by_the_form",
+        "test_the_diary_says_which_field_was_wrong"
+      ]
+    },
+    {
+      "name": "the headers are still in the diary",
+      "file": "app/diary.py",
+      "old": "\"size\": len(body),",
+      "new": "\"size\": len(body), \"headers\": dict(request.headers),",
+      "fails": [
+        "test_the_diary_has_no_token"
+      ]
+    },
+    {
+      "name": "refused requests are left out",
+      "file": "app/diary.py",
+      "old": "    line = {\n",
+      "new": "    if status >= 400:\n        return\n    line = {\n",
+      "fails": [
+        "test_an_address_that_does_not_exist_has_no_route",
+        "test_refusals_are_in_the_diary",
+        "test_the_diary_says_which_field_was_wrong",
+        "test_the_size_of_the_body_is_counted_in_bytes"
+      ]
+    },
+    {
+      "name": "only the field of the password is hidden, and the query stays",
+      "file": "app/diary.py",
+      "old": "\"size\": len(body),",
+      "new": "\"size\": len(body), \"query\": str(request.query_params),",
+      "fails": [
+        "test_the_diary_has_no_value_of_the_query"
+      ]
+    }
+  ]
+}

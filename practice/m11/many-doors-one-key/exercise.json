@@ -1,0 +1,69 @@
+{
+  "startProblems": [
+    "test_a_morning_of_typing_mistakes_is_not_an_alert",
+    "test_an_attack_from_the_address_of_the_office_is_an_alert",
+    "test_names_that_do_not_exist_count_as_one_name",
+    "test_the_account_that_the_attacker_opened_is_shown",
+    "test_the_mistakes_of_a_whole_day_are_not_an_alert",
+    "test_the_order_of_the_lines_does_not_matter"
+  ],
+  "defects": [
+    {
+      "name": "the time is divided into fixed half hours",
+      "file": "rule.py",
+      "old": "0 <= moment(event) - start <= WINDOW}",
+      "new": "moment(event) // WINDOW == start // WINDOW}",
+      "fails": [
+        "test_a_slow_attack_across_two_half_hours_is_an_alert"
+      ]
+    },
+    {
+      "name": "any success from any address forgives a refusal",
+      "file": "rule.py",
+      "old": "for address, group in sorted(by_address.items()):\n        names, start = busiest(without_success(group))",
+      "new": "for address, group in sorted(by_address.items()):\n        names, start = busiest([event for event in without_success(events) if event[\"from\"] == address])",
+      "fails": [
+        "test_a_success_from_another_address_does_not_hide_the_attack"
+      ]
+    },
+    {
+      "name": "typing mistakes are counted",
+      "file": "rule.py",
+      "old": "busiest(without_success(group))",
+      "new": "busiest([event for event in group if event[\"event\"] == \"refused\"])",
+      "fails": [
+        "test_a_morning_of_typing_mistakes_is_not_an_alert"
+      ]
+    },
+    {
+      "name": "refusals are counted, and not names",
+      "file": "rule.py",
+      "old": "if len(names) < NAMES:",
+      "new": "if len(group) < NAMES:",
+      "fails": [
+        "test_a_morning_of_typing_mistakes_is_not_an_alert",
+        "test_a_person_who_forgot_the_password_is_not_an_alert",
+        "test_a_success_from_another_address_does_not_hide_the_attack",
+        "test_the_mistakes_of_a_whole_day_are_not_an_alert"
+      ]
+    },
+    {
+      "name": "people who always enter from the address are accused",
+      "file": "rule.py",
+      "old": ">= start} - before",
+      "new": ">= start}",
+      "fails": [
+        "test_an_attack_from_the_address_of_the_office_is_an_alert"
+      ]
+    },
+    {
+      "name": "the time has no limit",
+      "file": "rule.py",
+      "old": "0 <= moment(event) - start <= WINDOW}",
+      "new": "0 <= moment(event) - start}",
+      "fails": [
+        "test_the_mistakes_of_a_whole_day_are_not_an_alert"
+      ]
+    }
+  ]
+}

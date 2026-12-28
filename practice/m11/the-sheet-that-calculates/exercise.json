@@ -1,0 +1,50 @@
+{
+  "startProblems": [
+    "test_a_text_does_not_begin_another_cell",
+    "test_a_text_never_begins_a_formula",
+    "test_an_international_phone_is_accepted_and_can_be_read",
+    "test_common_texts_are_not_changed"
+  ],
+  "defects": [
+    {
+      "name": "only the equals sign is a formula",
+      "file": "app/sheet.py",
+      "old": "FORMULA = (\"=\", \"+\", \"-\", \"@\", \"\\t\", \"\\r\", \"\\n\")",
+      "new": "FORMULA = (\"=\",)",
+      "fails": [
+        "test_a_text_never_begins_a_formula",
+        "test_an_international_phone_is_accepted_and_can_be_read"
+      ]
+    },
+    {
+      "name": "the numbers become texts too",
+      "file": "app/sheet.py",
+      "old": "\"'\" + cell if isinstance(cell, str) and cell.startswith(FORMULA) else cell",
+      "new": "\"'\" + str(cell) if str(cell).startswith(FORMULA) else cell",
+      "fails": [
+        "test_a_negative_number_is_still_a_number"
+      ]
+    },
+    {
+      "name": "the cells are joined by hand",
+      "file": "app/sheet.py",
+      "old": "    writer.writerows([as_text(cell) for cell in row] for row in rows)\n",
+      "new": "    for row in rows:\n        file.write(\",\".join(str(as_text(cell)) for cell in row) + \"\\r\\n\")\n",
+      "fails": [
+        "test_a_text_does_not_begin_another_cell",
+        "test_a_text_never_begins_a_formula",
+        "test_common_texts_are_not_changed"
+      ]
+    },
+    {
+      "name": "the signs disappear from the text",
+      "file": "app/sheet.py",
+      "old": "\"'\" + cell if isinstance(cell, str) and cell.startswith(FORMULA) else cell",
+      "new": "cell.lstrip(\"=+-@\\t\\r\\n\") if isinstance(cell, str) else cell",
+      "fails": [
+        "test_a_text_never_begins_a_formula",
+        "test_an_international_phone_is_accepted_and_can_be_read"
+      ]
+    }
+  ]
+}

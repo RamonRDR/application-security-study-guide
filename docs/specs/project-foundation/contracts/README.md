@@ -27,6 +27,14 @@ Twelve categories with 100 entries in total. The number of entries of each categ
 
 [`practice/fixes.json`](../../../../practice/fixes.json) has examples of a fix, right and wrong, with the exact problems that each one must cause. `scripts/security_smoke.py` proves them in CI, and also that every stage passes the normal uses.
 
+## Projects and assessments
+
+[`practice/exercise.py`](../../../../practice/exercise.py) starts a project or a challenge in a new folder and checks it. It copies the work, runs the fixed tests of the exercise there and never changes the folder of the learner. `test_attacks.py` tries the flaw and `test_uses.py` uses the service normally, so a fix that breaks the function is refused. When the exercise asks for tests, it also plants defects and expects the tests of the learner to notice them. In a document, it only looks for open parts. It runs the code of that folder, so use it only with your own work.
+
+Each `exercise.json` names the stage, when there is one, the problems of the start and the planted defects, with the tests that must fail. [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves all of it. Files that are wrong on purpose say so in their first lines. [`scripts/projects.py`](../../../../scripts/projects.py) compares the pages of the projects with the files.
+
+The files of [`assessments`](../../../../assessments/quizzes.json) are the source of `quizzes`, `challenges` and `interviews`. Nobody edits these pages by hand: `python -m scripts.assessments --write` creates them, and CI refuses a page that differs. Each record has an ID that does not change and at least one lesson.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.

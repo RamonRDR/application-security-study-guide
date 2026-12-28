@@ -1,0 +1,46 @@
+{
+  "startProblems": [
+    "test_a_quantity_below_one_is_refused",
+    "test_more_than_a_hundred_units_are_refused",
+    "test_the_price_of_the_request_does_not_change_the_total"
+  ],
+  "defects": [
+    {
+      "name": "a negative quantity still gives a discount",
+      "file": "app/main.py",
+      "old": "Field(ge=1, le=100)",
+      "new": "Field(le=100)",
+      "fails": [
+        "test_a_quantity_below_one_is_refused"
+      ]
+    },
+    {
+      "name": "the limit refuses an order that is right",
+      "file": "app/main.py",
+      "old": "le=100)",
+      "new": "lt=100)",
+      "fails": [
+        "test_a_hundred_units_are_accepted"
+      ]
+    },
+    {
+      "name": "an expensive product costs less",
+      "file": "app/main.py",
+      "old": "CATALOG[line.code][1]",
+      "new": "min(18000, CATALOG[line.code][1])",
+      "fails": [
+        "test_the_price_of_the_request_does_not_change_the_total"
+      ]
+    },
+    {
+      "name": "every line is counted as one unit",
+      "file": "app/main.py",
+      "old": "total += line.quantity * CATALOG",
+      "new": "total += CATALOG",
+      "fails": [
+        "test_a_hundred_units_are_accepted",
+        "test_the_total_of_an_honest_request"
+      ]
+    }
+  ]
+}

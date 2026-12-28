@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "guideId": "application-security-study-guide",
-  "status": "in-progress",
+  "status": "published",
   "locales": [
     "en",
     "pt-BR",
@@ -2453,7 +2453,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/search-without-injection/README.md",
             "pt-BR": "projects/search-without-injection/README.pt-BR.md",
@@ -2486,7 +2486,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/orders-only-for-their-owner/README.md",
             "pt-BR": "projects/orders-only-for-their-owner/README.pt-BR.md",
@@ -2519,7 +2519,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/comments-without-scripts/README.md",
             "pt-BR": "projects/comments-without-scripts/README.pt-BR.md",
@@ -2553,7 +2553,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/password-reset-service/README.md",
             "pt-BR": "projects/password-reset-service/README.pt-BR.md",
@@ -2587,7 +2587,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/document-upload/README.md",
             "pt-BR": "projects/document-upload/README.pt-BR.md",
@@ -2621,7 +2621,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/signed-webhook-receiver/README.md",
             "pt-BR": "projects/signed-webhook-receiver/README.pt-BR.md",
@@ -2655,7 +2655,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/inherited-service-review/README.md",
             "pt-BR": "projects/inherited-service-review/README.pt-BR.md",
@@ -2688,7 +2688,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/incident-from-alert-to-report/README.md",
             "pt-BR": "projects/incident-from-alert-to-report/README.pt-BR.md",
@@ -3127,7 +3127,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/junior/README.md",
             "pt-BR": "quizzes/junior/README.pt-BR.md",
@@ -3158,7 +3158,7 @@
           "prerequisites": [],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/mid/README.md",
             "pt-BR": "quizzes/mid/README.pt-BR.md",
@@ -3189,7 +3189,7 @@
           "prerequisites": [],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/senior/README.md",
             "pt-BR": "quizzes/senior/README.pt-BR.md",
@@ -3220,7 +3220,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "challenges/README.md",
             "pt-BR": "challenges/README.pt-BR.md",
@@ -3251,7 +3251,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/questions/README.md",
             "pt-BR": "interviews/questions/README.pt-BR.md",
@@ -3282,7 +3282,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/junior/README.md",
             "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
@@ -3313,7 +3313,7 @@
           "prerequisites": [],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/mid/README.md",
             "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
@@ -3344,7 +3344,7 @@
           "prerequisites": [],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/senior/README.md",
             "pt-BR": "interviews/mocks/senior/README.pt-BR.md",

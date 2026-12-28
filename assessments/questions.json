@@ -1,0 +1,986 @@
+[
+  {
+    "id": "question-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.validating-at-the-border",
+      "m05.scripts-in-a-comment"
+    ],
+    "question": {
+      "en": "What is the difference between validating a text and escaping it? When do you need each one?",
+      "pt-BR": "Qual é a diferença entre validar um texto e escapá-lo? Quando você precisa de cada um?",
+      "es": "¿Cuál es la diferencia entre validar un texto y escaparlo? ¿Cuándo necesitas cada uno?"
+    },
+    "answer": {
+      "en": "Validating asks if I accept the value. Escaping asks how I write it in a certain place. They happen at two different moments: I validate when the data enters, and I escape when it leaves for another language, such as HTML.\n\nTake a site of recipes. The number of portions must be from 1 to 50, so I refuse anything else at the entrance. The title is free text. `Fish & chips <30 min` is a good title, and if I refuse the signs, I only annoy an honest cook. But if I put it in the page as it is, the browser may read a part of it as a tag. So I accept it, keep it as it was typed, and escape it in the page.\n\nI do not escape when I save, because the same title also goes to an email and to an app, and each one has other rules. If I could keep only one against scripts in a page, it would be the escape.",
+      "pt-BR": "Validar pergunta se eu aceito o valor. Escapar pergunta como eu o escrevo em um certo lugar. Acontecem em dois momentos diferentes: eu valido quando o dado entra, e escapo quando ele sai para outra linguagem, como o HTML.\n\nPense em um site de receitas. O número de porções precisa ser de 1 a 50, então eu recuso qualquer outra coisa na entrada. O título é texto livre. `Fish & chips <30 min` é um bom título, e se eu recusar os sinais, só incomodo um cozinheiro honesto. Mas se eu o colocar na página como está, o navegador pode ler uma parte dele como uma tag. Então eu aceito, guardo como foi digitado, e escapo na página.\n\nEu não escapo ao salvar, porque o mesmo título também vai para um email e para um aplicativo, e cada um tem outras regras. Se eu só pudesse manter um contra scripts em uma página, seria o escape.",
+      "es": "Validar pregunta si acepto el valor. Escapar pregunta cómo lo escribo en cierto lugar. Ocurren en dos momentos diferentes: valido cuando el dato entra, y escapo cuando sale hacia otro lenguaje, como HTML.\n\nPiensa en un sitio de recetas. El número de porciones debe ser de 1 a 50, así que rechazo cualquier otra cosa en la entrada. El título es texto libre. `Fish & chips <30 min` es un buen título, y si rechazo los signos, solo molesto a un cocinero honesto. Pero si lo pongo en la página como está, el navegador puede leer una parte como una etiqueta. Entonces lo acepto, lo guardo como se escribió, y lo escapo en la página.\n\nNo escapo al guardar, porque el mismo título también va a un correo y a una aplicación, y cada uno tiene otras reglas. Si solo pudiera conservar uno contra scripts en una página, sería el escape."
+    },
+    "rubric": [
+      {
+        "en": "Says that validation decides what enters and escaping decides how it is written.",
+        "pt-BR": "Diz que a validação decide o que entra e o escape decide como se escreve.",
+        "es": "Dice que la validación decide qué entra y el escape decide cómo se escribe."
+      },
+      {
+        "en": "Places each one at its moment: entrance and exit.",
+        "pt-BR": "Coloca cada um no seu momento: entrada e saída.",
+        "es": "Ubica cada uno en su momento: entrada y salida."
+      },
+      {
+        "en": "Gives a valid text that is still dangerous in one place.",
+        "pt-BR": "Dá um texto válido que ainda é perigoso em um lugar.",
+        "es": "Da un texto válido que aún es peligroso en un lugar."
+      },
+      {
+        "en": "Explains why escaping when saving is a mistake.",
+        "pt-BR": "Explica por que escapar ao salvar é um erro.",
+        "es": "Explica por qué escapar al guardar es un error."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.sql-injection-in-the-portal",
+      "m02.data-that-becomes-code"
+    ],
+    "question": {
+      "en": "A colleague removes the quotes from every text before using it in SQL. Why do you prefer parameters?",
+      "pt-BR": "Um colega remove as aspas de todo texto antes de usá-lo no SQL. Por que você prefere parâmetros?",
+      "es": "Un colega quita las comillas de todo texto antes de usarlo en SQL. ¿Por qué prefieres parámetros?"
+    },
+    "answer": {
+      "en": "Because cleaning tries to guess every dangerous text, and a parameter does not need to guess. With a parameter, the query goes to the database with a mark in the place of the value, and the value goes beside it. The database already knows what is command, so no value can change it.\n\nCleaning fails on both sides. Imagine a clinic that searches by age, with `WHERE age > ` and the text joined after it. There are no quotes in that query, so removing them stops nothing: someone sends `0 OR 1=1` and receives all the rows. And the honest side loses too, because the patient Sean O'Hara becomes another person.\n\nI would also say where parameters end: they replace a value, and never the name of a column or the direction of an order. For those, I choose from a fixed list in the code. Validating the age as a number is still good, but as a rule of the data, and not as the defense.",
+      "pt-BR": "Porque limpar tenta adivinhar todo texto perigoso, e um parâmetro não precisa adivinhar. Com um parâmetro, a consulta vai para o banco com uma marca no lugar do valor, e o valor vai ao lado. O banco já sabe o que é comando, então nenhum valor consegue mudá-lo.\n\nA limpeza falha dos dois lados. Imagine uma clínica que busca por idade, com `WHERE age > ` e o texto juntado depois. Não há aspas nessa consulta, então removê-las não impede nada: alguém envia `0 OR 1=1` e recebe todas as linhas. E o lado honesto também perde, porque o paciente Sean O'Hara vira outra pessoa.\n\nTambém diria onde os parâmetros terminam: eles substituem um valor, e nunca o nome de uma coluna ou a direção de uma ordem. Para esses, eu escolho de uma lista fixa no código. Validar a idade como número continua sendo bom, mas como uma regra do dado, e não como a defesa.",
+      "es": "Porque limpiar intenta adivinar todo texto peligroso, y un parámetro no necesita adivinar. Con un parámetro, la consulta va a la base de datos con una marca en el lugar del valor, y el valor va al lado. La base de datos ya sabe qué es comando, así que ningún valor puede cambiarlo.\n\nLa limpieza falla por los dos lados. Imagina una clínica que busca por edad, con `WHERE age > ` y el texto unido después. No hay comillas en esa consulta, así que quitarlas no impide nada: alguien envía `0 OR 1=1` y recibe todas las filas. Y el lado honesto también pierde, porque el paciente Sean O'Hara se vuelve otra persona.\n\nTambién diría dónde terminan los parámetros: reemplazan un valor, y nunca el nombre de una columna o la dirección de un orden. Para esos, elijo de una lista fija en el código. Validar la edad como número sigue siendo bueno, pero como una regla del dato, y no como la defensa."
+    },
+    "rubric": [
+      {
+        "en": "Explains that a parameter sends the value apart from the command.",
+        "pt-BR": "Explica que um parâmetro envia o valor separado do comando.",
+        "es": "Explica que un parámetro envía el valor separado del comando."
+      },
+      {
+        "en": "Shows an attack that passes the cleaning.",
+        "pt-BR": "Mostra um ataque que passa pela limpeza.",
+        "es": "Muestra un ataque que pasa la limpieza."
+      },
+      {
+        "en": "Shows an honest value that the cleaning breaks.",
+        "pt-BR": "Mostra um valor honesto que a limpeza estraga.",
+        "es": "Muestra un valor honesto que la limpieza arruina."
+      },
+      {
+        "en": "Says what a parameter cannot replace and what to do there.",
+        "pt-BR": "Diz o que um parâmetro não pode substituir e o que fazer ali.",
+        "es": "Dice qué no puede reemplazar un parámetro y qué hacer ahí."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m06.choosing-the-right-tool",
+      "m06.upgrading-stored-passwords"
+    ],
+    "question": {
+      "en": "Explain hashing, encryption and signing to someone who mixes them up. Give one use of each.",
+      "pt-BR": "Explique hash, criptografia e assinatura para alguém que mistura os três. Dê um uso de cada um.",
+      "es": "Explica hash, cifrado y firma a alguien que mezcla los tres. Da un uso de cada uno."
+    },
+    "answer": {
+      "en": "I start from the question that each one answers. Encryption answers \"who may read this?\". Whoever has the key gets the text back. A signature answers \"who wrote this, and did it change?\". It hides nothing. A hash answers \"is this the same content?\". It has no key and no way back.\n\nIn a pharmacy app, I would encrypt the backup that goes to another company, because we need to read it again one day. I would sign the prescription that the doctor sends, so that the pharmacy can check who wrote it and that nobody changed the dose. And I would publish the hash of the installer, so that a person can see if the download arrived whole.\n\nPasswords are the special case. The app never needs to read one, so encryption is wrong: a stolen key opens all of them. A common hash is also wrong, because it is fast and an attacker can try millions. I use a slow function made for passwords, with a different salt for each person.",
+      "pt-BR": "Eu começo pela pergunta que cada um responde. A criptografia responde \"quem pode ler isto?\". Quem tem a chave recebe o texto de volta. A assinatura responde \"quem escreveu isto, e mudou?\". Ela não esconde nada. O hash responde \"é o mesmo conteúdo?\". Ele não tem chave nem volta.\n\nEm um aplicativo de farmácia, eu criptografaria o backup que vai para outra empresa, porque um dia precisamos lê-lo de novo. Eu assinaria a receita que a médica envia, para a farmácia conferir quem a escreveu e que ninguém mudou a dose. E eu publicaria o hash do instalador, para uma pessoa ver se o download chegou inteiro.\n\nSenhas são o caso especial. O aplicativo nunca precisa ler uma, então criptografar é errado: uma chave roubada abre todas. Um hash comum também é errado, porque é rápido e um atacante pode tentar milhões. Eu uso uma função lenta feita para senhas, com um salt diferente para cada pessoa.",
+      "es": "Empiezo por la pregunta que responde cada uno. El cifrado responde \"¿quién puede leer esto?\". Quien tiene la clave recupera el texto. La firma responde \"¿quién escribió esto, y cambió?\". No oculta nada. El hash responde \"¿es el mismo contenido?\". No tiene clave ni vuelta atrás.\n\nEn una aplicación de farmacia, cifraría la copia de seguridad que va a otra empresa, porque un día necesitamos leerla otra vez. Firmaría la receta que envía la médica, para que la farmacia compruebe quién la escribió y que nadie cambió la dosis. Y publicaría el hash del instalador, para que una persona vea si la descarga llegó entera.\n\nLas contraseñas son el caso especial. La aplicación nunca necesita leer una, así que cifrar es incorrecto: una clave robada las abre todas. Un hash común también es incorrecto, porque es rápido y un atacante puede probar millones. Uso una función lenta hecha para contraseñas, con una sal diferente para cada persona."
+    },
+    "rubric": [
+      {
+        "en": "Gives the question or the purpose of each tool, not only its name.",
+        "pt-BR": "Dá a pergunta ou o propósito de cada ferramenta, não só o nome.",
+        "es": "Da la pregunta o el propósito de cada herramienta, no solo el nombre."
+      },
+      {
+        "en": "Says which ones need a key and which one can be undone.",
+        "pt-BR": "Diz quais precisam de uma chave e qual pode ser desfeito.",
+        "es": "Dice cuáles necesitan una clave y cuál se puede deshacer."
+      },
+      {
+        "en": "Chooses a fitting use for each one.",
+        "pt-BR": "Escolhe um uso adequado para cada um.",
+        "es": "Elige un uso adecuado para cada uno."
+      },
+      {
+        "en": "Explains why passwords need a slow hash with a salt.",
+        "pt-BR": "Explica por que senhas precisam de um hash lento com salt.",
+        "es": "Explica por qué las contraseñas necesitan un hash lento con sal."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.functions-hidden-by-the-menu",
+      "m04.the-order-of-someone-else"
+    ],
+    "question": {
+      "en": "When do you answer 403, and when do you answer 404, to someone who may not see something?",
+      "pt-BR": "Quando você responde 403, e quando responde 404, a alguém que não pode ver algo?",
+      "es": "¿Cuándo respondes 403, y cuándo respondes 404, a alguien que no puede ver algo?"
+    },
+    "answer": {
+      "en": "I ask what the refusal itself tells. A 403 says \"this exists, and it is not for you\". If the existence is no secret, that is honest and helps the person. If the existence is already information, I answer 404, exactly as for something that does not exist.\n\nIn a hospital system, everyone knows that there is a page of the pharmacy. A nurse who opens it without permission receives 403, and knows whom to ask. But a request for the record of a patient of another unit receives 404. With a 403, someone could try the names of neighbors and learn who was ever treated there.\n\nThe 404 must be the same in everything: the same text, the same headers, and no error that appears only for a real record. In the log, I write the true reason, so the team can tell a refusal from a wrong address. And before both comes 401: that one is for when I do not know who is asking.",
+      "pt-BR": "Eu pergunto o que a própria recusa conta. Um 403 diz \"isto existe, e não é para você\". Se a existência não é segredo, isso é honesto e ajuda a pessoa. Se a existência já é uma informação, eu respondo 404, exatamente como para algo que não existe.\n\nEm um sistema de hospital, todos sabem que há uma página da farmácia. Uma pessoa da enfermagem que a abre sem permissão recebe 403, e sabe a quem pedir. Mas uma requisição para o prontuário de um paciente de outra unidade recebe 404. Com um 403, alguém poderia tentar os nomes dos vizinhos e descobrir quem já foi tratado ali.\n\nO 404 precisa ser igual em tudo: o mesmo texto, os mesmos cabeçalhos, e nenhum erro que só aparece para um registro real. No log, eu escrevo o motivo verdadeiro, para a equipe distinguir uma recusa de um endereço errado. E antes dos dois vem o 401: esse é para quando eu não sei quem está pedindo.",
+      "es": "Pregunto qué cuenta el propio rechazo. Un 403 dice \"esto existe, y no es para ti\". Si la existencia no es un secreto, eso es honesto y ayuda a la persona. Si la existencia ya es información, respondo 404, exactamente como para algo que no existe.\n\nEn un sistema de hospital, todos saben que hay una página de la farmacia. Una persona de enfermería que la abre sin permiso recibe 403, y sabe a quién pedírselo. Pero una petición del historial de un paciente de otra unidad recibe 404. Con un 403, alguien podría probar los nombres de sus vecinos y descubrir quién fue tratado ahí.\n\nEl 404 debe ser igual en todo: el mismo texto, las mismas cabeceras, y ningún error que solo aparezca para un registro real. En el log, escribo el motivo verdadero, para que el equipo distinga un rechazo de una dirección equivocada. Y antes de los dos viene el 401: ese es para cuando no sé quién está pidiendo."
+    },
+    "rubric": [
+      {
+        "en": "Decides by what the existence of the thing reveals.",
+        "pt-BR": "Decide pelo que a existência da coisa revela.",
+        "es": "Decide por lo que revela la existencia de la cosa."
+      },
+      {
+        "en": "Gives one example of each answer.",
+        "pt-BR": "Dá um exemplo de cada resposta.",
+        "es": "Da un ejemplo de cada respuesta."
+      },
+      {
+        "en": "Says that the 404 must be equal to the one of something that does not exist.",
+        "pt-BR": "Diz que o 404 precisa ser igual ao de algo que não existe.",
+        "es": "Dice que el 404 debe ser igual al de algo que no existe."
+      },
+      {
+        "en": "Separates both from 401.",
+        "pt-BR": "Separa os dois do 401.",
+        "es": "Separa los dos del 401."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-05",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.the-order-of-someone-else",
+      "m04.separating-companies"
+    ],
+    "question": {
+      "en": "Every route of an API checks the role of the person. Is that enough? Explain with an example.",
+      "pt-BR": "Toda rota de uma API confere o papel da pessoa. Isso basta? Explique com um exemplo.",
+      "es": "Cada ruta de una API comprueba el rol de la persona. ¿Eso basta? Explica con un ejemplo."
+    },
+    "answer": {
+      "en": "It is necessary, and it is only half. The role says what kind of thing a person may do. Ownership says to which record. A check of the role cannot answer the second question, because everyone with the same role receives the same yes.\n\nIn a school, the role \"teacher\" may write grades. If the route checks only that, the teacher of music can change a grade of the class of mathematics, by sending another number of the class. What was missing is the comparison between this teacher and this class.\n\nI put them in two places. The role is checked at the entrance of the route, where one table shows all the rules. The ownership goes in the query, such as \"this class, where this teacher works\", so the record of someone else is not even found. To test it, I use two people with the same role. With a teacher and a student, the tests are green and the flaw stays. And the identity always comes from the session, never from a field of the request.",
+      "pt-BR": "É necessário, e é só metade. O papel diz que tipo de coisa uma pessoa pode fazer. A posse diz em qual registro. Uma conferência do papel não consegue responder à segunda pergunta, porque todos com o mesmo papel recebem o mesmo sim.\n\nEm uma escola, o papel \"professor\" pode escrever notas. Se a rota só confere isso, quem ensina música pode mudar uma nota da turma de matemática, enviando outro número de turma. O que faltou foi a comparação entre este professor e esta turma.\n\nEu coloco as duas em lugares diferentes. O papel é conferido na entrada da rota, onde uma tabela mostra todas as regras. A posse vai na consulta, como \"esta turma, onde este professor trabalha\", então o registro de outra pessoa nem é encontrado. Para testar, eu uso duas pessoas com o mesmo papel. Com um professor e um aluno, os testes ficam verdes e a falha continua. E a identidade sempre vem da sessão, nunca de um campo da requisição.",
+      "es": "Es necesario, y es solo la mitad. El rol dice qué tipo de cosa puede hacer una persona. La propiedad dice sobre qué registro. Una comprobación del rol no puede responder la segunda pregunta, porque todos los que tienen el mismo rol reciben el mismo sí.\n\nEn una escuela, el rol \"profesor\" puede escribir notas. Si la ruta solo comprueba eso, quien enseña música puede cambiar una nota de la clase de matemáticas, enviando otro número de clase. Lo que faltó fue la comparación entre este profesor y esta clase.\n\nLas pongo en dos lugares. El rol se comprueba en la entrada de la ruta, donde una tabla muestra todas las reglas. La propiedad va en la consulta, como \"esta clase, donde trabaja este profesor\", así que el registro de otra persona ni siquiera se encuentra. Para probarlo, uso dos personas con el mismo rol. Con un profesor y un alumno, las pruebas quedan verdes y el fallo sigue. Y la identidad siempre viene de la sesión, nunca de un campo de la petición."
+    },
+    "rubric": [
+      {
+        "en": "Says that the role answers \"what\" and ownership answers \"to which record\".",
+        "pt-BR": "Diz que o papel responde \"o quê\" e a posse responde \"em qual registro\".",
+        "es": "Dice que el rol responde \"qué\" y la propiedad responde \"sobre qué registro\"."
+      },
+      {
+        "en": "Gives an example with two people of the same role.",
+        "pt-BR": "Dá um exemplo com duas pessoas do mesmo papel.",
+        "es": "Da un ejemplo con dos personas del mismo rol."
+      },
+      {
+        "en": "Puts the ownership near the query, and takes the identity from the session.",
+        "pt-BR": "Coloca a posse perto da consulta, e tira a identidade da sessão.",
+        "es": "Pone la propiedad cerca de la consulta, y toma la identidad de la sesión."
+      },
+      {
+        "en": "Says how to test it.",
+        "pt-BR": "Diz como testar.",
+        "es": "Dice cómo probarlo."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-06",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m05.forms-from-another-site",
+      "m03.protecting-the-session-cookie"
+    ],
+    "question": {
+      "en": "The session cookie has `SameSite=Lax`. Do the forms still need a CSRF token?",
+      "pt-BR": "O cookie de sessão tem `SameSite=Lax`. Os formulários ainda precisam de um token contra CSRF?",
+      "es": "La cookie de sesión tiene `SameSite=Lax`. ¿Los formularios todavía necesitan un token contra CSRF?"
+    },
+    "answer": {
+      "en": "For most applications I keep both, because they answer in different places. `SameSite=Lax` is an instruction to the browser: do not send this cookie with a form that comes from another site. The token is a proof that my server checks: this form came from one of my pages.\n\nLax leaves some doors. A site is wider than an origin. If the company has a forum at `forum.shop.example` and someone puts a script there, a form from it to `account.shop.example` is of the same site, and the cookie goes. Lax also lets the cookie go when a person follows a link, so a GET that changes something is open. And it depends on the browser.\n\nThe token covers the forum, because that page cannot read mine. It does not cover a script inside my own page, which can read the token: that is another flaw. When would I leave it out? In an API that receives a token in a header, and no cookie, the browser adds nothing by itself, so there is no CSRF to stop.",
+      "pt-BR": "Na maioria das aplicações eu mantenho os dois, porque eles respondem em lugares diferentes. `SameSite=Lax` é uma instrução para o navegador: não envie este cookie com um formulário que vem de outro site. O token é uma prova que o meu servidor confere: este formulário veio de uma das minhas páginas.\n\nO Lax deixa algumas portas. Um site é mais largo do que uma origem. Se a empresa tem um fórum em `forum.shop.example` e alguém coloca um script ali, um formulário dele para `account.shop.example` é do mesmo site, e o cookie vai. O Lax também deixa o cookie ir quando uma pessoa segue um link, então um GET que muda algo fica aberto. E ele depende do navegador.\n\nO token cobre o fórum, porque aquela página não consegue ler a minha. Ele não cobre um script dentro da minha própria página, que consegue ler o token: essa é outra falha. Quando eu o deixaria de fora? Em uma API que recebe um token em um cabeçalho, e nenhum cookie, o navegador não acrescenta nada sozinho, então não há CSRF para impedir.",
+      "es": "En la mayoría de las aplicaciones mantengo los dos, porque responden en lugares diferentes. `SameSite=Lax` es una instrucción para el navegador: no envíes esta cookie con un formulario que viene de otro sitio. El token es una prueba que comprueba mi servidor: este formulario vino de una de mis páginas.\n\nLax deja algunas puertas. Un sitio es más ancho que un origen. Si la empresa tiene un foro en `forum.shop.example` y alguien pone un script ahí, un formulario suyo hacia `account.shop.example` es del mismo sitio, y la cookie va. Lax también deja ir la cookie cuando una persona sigue un enlace, así que un GET que cambia algo queda abierto. Y depende del navegador.\n\nEl token cubre el foro, porque esa página no puede leer la mía. No cubre un script dentro de mi propia página, que puede leer el token: ese es otro fallo. ¿Cuándo lo dejaría fuera? En una API que recibe un token en una cabecera, y ninguna cookie, el navegador no añade nada por sí solo, así que no hay CSRF que impedir."
+    },
+    "rubric": [
+      {
+        "en": "Says that one is applied by the browser and the other by the server.",
+        "pt-BR": "Diz que um é aplicado pelo navegador e o outro pelo servidor.",
+        "es": "Dice que uno lo aplica el navegador y el otro el servidor."
+      },
+      {
+        "en": "Gives a case that `SameSite=Lax` lets pass.",
+        "pt-BR": "Dá um caso que `SameSite=Lax` deixa passar.",
+        "es": "Da un caso que `SameSite=Lax` deja pasar."
+      },
+      {
+        "en": "Says that the token does not stop a script inside your own page.",
+        "pt-BR": "Diz que o token não impede um script na própria página.",
+        "es": "Dice que el token no impide un script en la propia página."
+      },
+      {
+        "en": "Names a case in which CSRF does not apply.",
+        "pt-BR": "Cita um caso em que CSRF não se aplica.",
+        "es": "Nombra un caso en que CSRF no se aplica."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-07",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.errors-that-say-too-much",
+      "m08.events-worth-an-alert"
+    ],
+    "question": {
+      "en": "An unexpected error happens in your service. What does the visitor receive, and what do you keep?",
+      "pt-BR": "Um erro inesperado acontece no seu serviço. O que o visitante recebe, e o que você guarda?",
+      "es": "Ocurre un error inesperado en tu servicio. ¿Qué recibe el visitante, y qué guardas?"
+    },
+    "answer": {
+      "en": "They need different things, so they receive different texts. The visitor needs to know that it failed, if trying again makes sense, and how to ask for help. The team needs the cause.\n\nSuppose that a bus company sells tickets, and the payment breaks. The visitor receives the status 500, a short sentence and a random reference, such as \"we could not finish, your card was not charged, reference 7Q2F\". The sentence about the card must be true, so I write it only if the code knows it. In the log, with the same reference, I keep the exception, the place in the code, the route and the number of the order.\n\nI never send the text of the exception, because it may show a query, a path of the server or a value of another person. I also do not answer 200 with an apology, because other programs would believe it. And in the log I am careful too: the number of the card does not go there.",
+      "pt-BR": "Eles precisam de coisas diferentes, então recebem textos diferentes. O visitante precisa saber que falhou, se faz sentido tentar de novo, e como pedir ajuda. A equipe precisa da causa.\n\nSuponha que uma empresa de ônibus vende passagens, e o pagamento quebra. O visitante recebe o status 500, uma frase curta e uma referência aleatória, como \"não conseguimos terminar, seu cartão não foi cobrado, referência 7Q2F\". A frase sobre o cartão precisa ser verdade, então eu só a escrevo se o código sabe disso. No log, com a mesma referência, eu guardo a exceção, o lugar no código, a rota e o número do pedido.\n\nEu nunca envio o texto da exceção, porque ele pode mostrar uma consulta, um caminho do servidor ou um valor de outra pessoa. Também não respondo 200 com um pedido de desculpas, porque outros programas acreditariam. E no log eu também tomo cuidado: o número do cartão não vai para lá.",
+      "es": "Necesitan cosas diferentes, así que reciben textos diferentes. El visitante necesita saber que falló, si tiene sentido probar otra vez, y cómo pedir ayuda. El equipo necesita la causa.\n\nSupón que una empresa de autobuses vende boletos, y el pago se rompe. El visitante recibe el estado 500, una frase corta y una referencia aleatoria, como \"no pudimos terminar, no se cobró tu tarjeta, referencia 7Q2F\". La frase sobre la tarjeta debe ser verdad, así que solo la escribo si el código lo sabe. En el log, con la misma referencia, guardo la excepción, el lugar en el código, la ruta y el número del pedido.\n\nNunca envío el texto de la excepción, porque puede mostrar una consulta, una ruta del servidor o un valor de otra persona. Tampoco respondo 200 con una disculpa, porque otros programas lo creerían. Y en el log también tengo cuidado: el número de la tarjeta no va ahí."
+    },
+    "rubric": [
+      {
+        "en": "Separates what the visitor needs from what the team needs.",
+        "pt-BR": "Separa o que o visitante precisa do que a equipe precisa.",
+        "es": "Separa lo que necesita el visitante de lo que necesita el equipo."
+      },
+      {
+        "en": "Connects the two with a reference that cannot be guessed.",
+        "pt-BR": "Liga os dois com uma referência que não se adivinha.",
+        "es": "Une los dos con una referencia que no se adivina."
+      },
+      {
+        "en": "Says what an error text may reveal.",
+        "pt-BR": "Diz o que um texto de erro pode revelar.",
+        "es": "Dice qué puede revelar un texto de error."
+      },
+      {
+        "en": "Uses the right status, and keeps secrets out of the log too.",
+        "pt-BR": "Usa o status certo, e deixa os segredos fora do log também.",
+        "es": "Usa el estado correcto, y deja los secretos fuera del log también."
+      }
+    ]
+  },
+  {
+    "id": "question-junior-08",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m06.checking-the-other-side",
+      "m01.trust-boundaries"
+    ],
+    "question": {
+      "en": "\"The whole site uses HTTPS, so the data is safe.\" What is true in this sentence, and what is missing?",
+      "pt-BR": "\"O site inteiro usa HTTPS, então os dados estão seguros.\" O que é verdade nessa frase, e o que falta?",
+      "es": "\"Todo el sitio usa HTTPS, así que los datos están seguros.\" ¿Qué es verdad en esta frase, y qué falta?"
+    },
+    "answer": {
+      "en": "What is true is about the road. HTTPS hides the content between the browser and the server, notices if someone changes it on the way, and shows that the server really answers for that name. On the network of a hotel, that matters a lot.\n\nWhat is missing is about the two ends. HTTPS does not know who the person is or what they may see. Think of a site of a condominium, where each neighbor sees the bills. If I change the number of the apartment in the address and see the bill of another one, that request was perfectly encrypted. The same happens with a password that is easy to guess, a script in a comment, and a backup that someone left open.\n\nThere is also the inside. Often HTTPS ends at a proxy, and from there the request goes on without it, so I ask where it ends. So my sentence would be: \"nobody on the way reads or changes the data\", and then I would ask about the rest.",
+      "pt-BR": "O que é verdade é sobre a estrada. O HTTPS esconde o conteúdo entre o navegador e o servidor, percebe se alguém o muda no caminho, e mostra que o servidor realmente responde por aquele nome. Na rede de um hotel, isso importa muito.\n\nO que falta é sobre as duas pontas. O HTTPS não sabe quem é a pessoa nem o que ela pode ver. Pense em um site de condomínio, em que cada vizinho vê as contas. Se eu mudo o número do apartamento no endereço e vejo a conta de outro, essa requisição foi perfeitamente criptografada. O mesmo acontece com uma senha fácil de adivinhar, um script em um comentário, e um backup que alguém deixou aberto.\n\nHá também o lado de dentro. Muitas vezes o HTTPS termina em um proxy, e dali a requisição segue sem ele, então eu pergunto onde ele termina. Então a minha frase seria: \"ninguém no caminho lê ou muda os dados\", e depois eu perguntaria sobre o resto.",
+      "es": "Lo que es verdad es sobre el camino. HTTPS oculta el contenido entre el navegador y el servidor, nota si alguien lo cambia en el camino, y muestra que el servidor realmente responde por ese nombre. En la red de un hotel, eso importa mucho.\n\nLo que falta es sobre los dos extremos. HTTPS no sabe quién es la persona ni qué puede ver. Piensa en el sitio de un condominio, donde cada vecino ve las cuentas. Si cambio el número del apartamento en la dirección y veo la cuenta de otro, esa petición estaba perfectamente cifrada. Lo mismo pasa con una contraseña fácil de adivinar, un script en un comentario, y una copia de seguridad que alguien dejó abierta.\n\nTambién está el lado de adentro. Muchas veces HTTPS termina en un proxy, y desde ahí la petición sigue sin él, así que pregunto dónde termina. Entonces mi frase sería: \"nadie en el camino lee o cambia los datos\", y después preguntaría por el resto."
+    },
+    "rubric": [
+      {
+        "en": "Says what HTTPS gives: secrecy, integrity and the identity of the server.",
+        "pt-BR": "Diz o que o HTTPS dá: sigilo, integridade e a identidade do servidor.",
+        "es": "Dice qué da HTTPS: secreto, integridad y la identidad del servidor."
+      },
+      {
+        "en": "Gives a flaw that passes inside an encrypted request.",
+        "pt-BR": "Dá uma falha que passa dentro de uma requisição criptografada.",
+        "es": "Da un fallo que pasa dentro de una petición cifrada."
+      },
+      {
+        "en": "Asks where the encryption ends.",
+        "pt-BR": "Pergunta onde a criptografia termina.",
+        "es": "Pregunta dónde termina el cifrado."
+      },
+      {
+        "en": "Corrects the sentence without calling HTTPS useless.",
+        "pt-BR": "Corrige a frase sem chamar o HTTPS de inútil.",
+        "es": "Corrige la frase sin llamar inútil a HTTPS."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.mistakes-with-jwt",
+      "m03.ending-a-session"
+    ],
+    "question": {
+      "en": "A new product needs a login. How do you choose between a server session and a JWT?",
+      "pt-BR": "Um produto novo precisa de um login. Como você escolhe entre uma sessão no servidor e um JWT?",
+      "es": "Un producto nuevo necesita un login. ¿Cómo eliges entre una sesión en el servidor y un JWT?"
+    },
+    "answer": {
+      "en": "I start with one question: how fast must we be able to end a login? With a session, the browser has a random number and the facts stay with me. I delete the row, and it ends now. With a JWT, the facts travel in the token, and any service with the key can check them alone. That is useful, and it also means that nobody asks me again until it expires.\n\nFor a site of courses, with pages and one database, I choose the session. The query costs little, and \"log out of all devices\" is one command.\n\nFor an app where six services receive the person, I may use a JWT of five or ten minutes between them, with the algorithm, the issuer, the audience and the date checked. Something with state stays behind it, to renew or refuse. If the team wants a list of canceled tokens consulted at each request, I say that we built a session again, with more parts.",
+      "pt-BR": "Eu começo com uma pergunta: com que rapidez precisamos conseguir encerrar um login? Com uma sessão, o navegador tem um número aleatório e os fatos ficam comigo. Eu apago a linha, e ela termina agora. Com um JWT, os fatos viajam no token, e qualquer serviço com a chave pode conferi-los sozinho. Isso é útil, e também significa que ninguém me pergunta de novo até ele expirar.\n\nPara um site de cursos, com páginas e um banco, eu escolho a sessão. A consulta custa pouco, e \"sair de todos os aparelhos\" é um comando.\n\nPara um aplicativo em que seis serviços recebem a pessoa, eu posso usar um JWT de cinco ou dez minutos entre eles, com o algoritmo, o emissor, a audiência e a data conferidos. Algo com estado fica atrás dele, para renovar ou recusar. Se a equipe quer uma lista de tokens cancelados consultada em cada requisição, eu digo que construímos uma sessão de novo, com mais peças.",
+      "es": "Empiezo con una pregunta: ¿qué tan rápido debemos poder terminar un login? Con una sesión, el navegador tiene un número aleatorio y los datos se quedan conmigo. Borro la fila, y termina ahora. Con un JWT, los datos viajan en el token, y cualquier servicio con la clave puede comprobarlos solo. Eso es útil, y también significa que nadie me pregunta otra vez hasta que venza.\n\nPara un sitio de cursos, con páginas y una base de datos, elijo la sesión. La consulta cuesta poco, y \"salir de todos los dispositivos\" es un comando.\n\nPara una aplicación donde seis servicios reciben a la persona, puedo usar un JWT de cinco o diez minutos entre ellos, con el algoritmo, el emisor, la audiencia y la fecha comprobados. Algo con estado queda detrás, para renovar o rechazar. Si el equipo quiere una lista de tokens cancelados consultada en cada petición, digo que construimos una sesión otra vez, con más piezas."
+    },
+    "rubric": [
+      {
+        "en": "Compares where the facts live and who can check them.",
+        "pt-BR": "Compara onde os fatos vivem e quem pode conferi-los.",
+        "es": "Compara dónde viven los datos y quién puede comprobarlos."
+      },
+      {
+        "en": "Uses the end of a login as a criterion.",
+        "pt-BR": "Usa o fim de um login como critério.",
+        "es": "Usa el fin de un login como criterio."
+      },
+      {
+        "en": "Decides for a concrete case, and says what would change the decision.",
+        "pt-BR": "Decide para um caso concreto, e diz o que mudaria a decisão.",
+        "es": "Decide para un caso concreto, y dice qué cambiaría la decisión."
+      },
+      {
+        "en": "Names the checks or the costs of a JWT.",
+        "pt-BR": "Cita as conferências ou os custos de um JWT.",
+        "es": "Nombra las comprobaciones o los costos de un JWT."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.addresses-from-visitors",
+      "m07.a-safe-outgoing-client"
+    ],
+    "question": {
+      "en": "A chat shows a preview of any link that a person sends, and the server opens the link. What worries you, and what do you do?",
+      "pt-BR": "Um chat mostra uma prévia de qualquer link que uma pessoa envia, e o servidor abre o link. O que preocupa você, e o que você faz?",
+      "es": "Un chat muestra una vista previa de cualquier enlace que envía una persona, y el servidor abre el enlace. ¿Qué te preocupa, y qué haces?"
+    },
+    "answer": {
+      "en": "The person chooses the address and my server makes the visit, from inside our network. This is SSRF. A link to an internal panel, or to the address where a cloud keeps the credentials of the machine, would appear as a nice preview.\n\nA list of bad addresses does not solve it. The same place has many spellings, a harmless name can point to an internal number, a good page can redirect, and the answer of the DNS can change between my check and my call. When the destinations are known, I use a short list of allowed ones. A chat cannot do that, because any public site is valid.\n\nSo here I put the visitor in a separate place. A small service, in a network that cannot reach anything internal, with no credentials. In it, I resolve the name, accept only public numbers, call the number that I checked, and repeat this at each redirect. I also limit time, size and type, and return only the title and an image.",
+      "pt-BR": "A pessoa escolhe o endereço e o meu servidor faz a visita, de dentro da nossa rede. Isto é SSRF. Um link para um painel interno, ou para o endereço em que uma nuvem guarda as credenciais da máquina, apareceria como uma bela prévia.\n\nUma lista de endereços ruins não resolve. O mesmo lugar tem muitas grafias, um nome inofensivo pode apontar para um número interno, uma página boa pode redirecionar, e a resposta do DNS pode mudar entre a minha conferência e a minha chamada. Quando os destinos são conhecidos, eu uso uma lista curta dos permitidos. Um chat não consegue fazer isso, porque qualquer site público é válido.\n\nEntão aqui eu coloco esse visitante em um lugar separado. Um serviço pequeno, em uma rede que não alcança nada interno, sem credenciais. Nele, eu resolvo o nome, aceito só números públicos, chamo o número que conferi, e repito isso em cada redirecionamento. Também limito tempo, tamanho e tipo, e devolvo só o título e uma imagem.",
+      "es": "La persona elige la dirección y mi servidor hace la visita, desde dentro de nuestra red. Esto es SSRF. Un enlace a un panel interno, o a la dirección donde una nube guarda las credenciales de la máquina, aparecería como una linda vista previa.\n\nUna lista de direcciones malas no lo resuelve. El mismo lugar tiene muchas formas de escribirse, un nombre inofensivo puede apuntar a un número interno, una página buena puede redirigir, y la respuesta del DNS puede cambiar entre mi comprobación y mi llamada. Cuando los destinos son conocidos, uso una lista corta de los permitidos. Un chat no puede hacerlo, porque cualquier sitio público es válido.\n\nEntonces aquí pongo a ese visitante en un lugar separado. Un servicio pequeño, en una red que no alcanza nada interno, sin credenciales. En él, resuelvo el nombre, acepto solo números públicos, llamo al número que comprobé, y repito esto en cada redirección. También limito tiempo, tamaño y tipo, y devuelvo solo el título y una imagen."
+    },
+    "rubric": [
+      {
+        "en": "Explains that the server goes where the person cannot.",
+        "pt-BR": "Explica que o servidor vai aonde a pessoa não consegue.",
+        "es": "Explica que el servidor va adonde la persona no puede."
+      },
+      {
+        "en": "Gives two reasons why a list of bad addresses fails.",
+        "pt-BR": "Dá dois motivos para uma lista de endereços ruins falhar.",
+        "es": "Da dos razones por las que falla una lista de direcciones malas."
+      },
+      {
+        "en": "Chooses a list of allowed addresses when possible, and says why it is not possible here.",
+        "pt-BR": "Escolhe uma lista de endereços permitidos quando é possível, e diz por que aqui não é.",
+        "es": "Elige una lista de direcciones permitidas cuando es posible, y dice por qué aquí no lo es."
+      },
+      {
+        "en": "Isolates the network, and limits redirects, time and size.",
+        "pt-BR": "Isola a rede, e limita redirecionamentos, tempo e tamanho.",
+        "es": "Aísla la red, y limita redirecciones, tiempo y tamaño."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.content-security-policy",
+      "m05.scripts-in-a-comment"
+    ],
+    "question": {
+      "en": "What does a Content Security Policy solve, and what does it leave open?",
+      "pt-BR": "O que uma Content Security Policy resolve, e o que ela deixa aberto?",
+      "es": "¿Qué resuelve una Content Security Policy, y qué deja abierto?"
+    },
+    "answer": {
+      "en": "It is a second defense against scripts that enter a page. The first one is to write each text in the right form for its place. The policy is for the day when someone forgets. It tells the browser which scripts may run, so an inserted one appears in the page and does nothing.\n\nIt only works well if it is strict. In a news site, I would use a nonce, new in each answer, on our own scripts. If the policy has `'unsafe-inline'` without a nonce or a hash, the inserted script runs too, and the header is mostly decoration.\n\nIt leaves many things open. Inserted text without a script can still lie to the reader, for example with a false notice and a link. And it does nothing on the server: not for injection in SQL, not for permission. The cost is in the old pages and in the scripts of partners, so I begin in the mode that only reports, read what would break, and then turn it on.",
+      "pt-BR": "Ela é uma segunda defesa contra scripts que entram em uma página. A primeira é escrever cada texto na forma certa para o seu lugar. A política é para o dia em que alguém esquece. Ela diz ao navegador quais scripts podem rodar, então um script inserido aparece na página e não faz nada.\n\nEla só funciona bem se for estrita. Em um site de notícias, eu usaria um nonce, novo em cada resposta, nos nossos próprios scripts. Se a política tem `'unsafe-inline'` sem um nonce ou um hash, o script inserido também roda, e o cabeçalho é quase só decoração.\n\nEla deixa muita coisa aberta. Um texto inserido sem script ainda pode mentir para o leitor, por exemplo com um aviso falso e um link. E ela não faz nada no servidor: nem pela injeção em SQL, nem pela permissão. O custo está nas páginas antigas e nos scripts de parceiros, então eu começo no modo que só relata, leio o que quebraria, e depois a ligo.",
+      "es": "Es una segunda defensa contra scripts que entran en una página. La primera es escribir cada texto en la forma correcta para su lugar. La política es para el día en que alguien se olvida. Le dice al navegador qué scripts pueden correr, así que un script insertado aparece en la página y no hace nada.\n\nSolo funciona bien si es estricta. En un sitio de noticias, usaría un nonce, nuevo en cada respuesta, en nuestros propios scripts. Si la política tiene `'unsafe-inline'` sin un nonce o un hash, el script insertado también corre, y la cabecera es casi solo decoración.\n\nDeja muchas cosas abiertas. Un texto insertado sin script todavía puede mentirle al lector, por ejemplo con un aviso falso y un enlace. Y no hace nada en el servidor: ni por la inyección en SQL, ni por el permiso. El costo está en las páginas viejas y en los scripts de socios, así que empiezo en el modo que solo informa, leo qué se rompería, y después la activo."
+    },
+    "rubric": [
+      {
+        "en": "Presents it as a second defense, after the escape.",
+        "pt-BR": "Apresenta-a como uma segunda defesa, depois do escape.",
+        "es": "La presenta como una segunda defensa, después del escape."
+      },
+      {
+        "en": "Says what makes a policy weak.",
+        "pt-BR": "Diz o que torna uma política fraca.",
+        "es": "Dice qué hace débil a una política."
+      },
+      {
+        "en": "Gives two things that it does not solve.",
+        "pt-BR": "Dá duas coisas que ela não resolve.",
+        "es": "Da dos cosas que no resuelve."
+      },
+      {
+        "en": "Has a plan to turn it on without breaking the pages.",
+        "pt-BR": "Tem um plano para ligá-la sem quebrar as páginas.",
+        "es": "Tiene un plan para activarla sin romper las páginas."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.limiting-password-guesses",
+      "m07.limits-on-expensive-work"
+    ],
+    "question": {
+      "en": "How do you limit password guesses without letting an attacker lock people out of their accounts?",
+      "pt-BR": "Como você limita tentativas de senha sem deixar um atacante trancar as pessoas fora das próprias contas?",
+      "es": "¿Cómo limitas los intentos de contraseña sin dejar que un atacante bloquee a las personas fuera de sus cuentas?"
+    },
+    "answer": {
+      "en": "The limit must cost more to the attacker than to the owner. A lock after five wrong passwords does the opposite: anyone who knows my name can close my account every morning.\n\nFor a site that sells tickets to concerts, I combine a few counters. By name and address together, a small limit stops one machine against one person, and the owner still enters from home. By address alone, a much higher limit, because a university may share one. By name alone, I do not close the door. I slow the next tries, or ask for one more proof, and I tell the owner. A device that already logged in correctly has its own counter, so the owner almost never notices an attack.\n\nNo limit stops someone with a thousand addresses and one try for each name. For that, I look at the total of refusals, refuse the leaked passwords, and offer a second factor. The numbers depend on the public, so I would start by measuring how many times honest people fail.",
+      "pt-BR": "O limite precisa custar mais ao atacante do que ao dono. Uma trava depois de cinco senhas erradas faz o contrário: qualquer pessoa que sabe o meu nome pode fechar a minha conta toda manhã.\n\nPara um site que vende ingressos de shows, eu combino alguns contadores. Por nome e endereço juntos, um limite pequeno para uma máquina contra uma pessoa, e o dono ainda entra de casa. Só por endereço, um limite bem mais alto, porque uma universidade pode dividir um. Só por nome, eu não fecho a porta. Eu deixo as próximas tentativas mais lentas, ou peço mais uma prova, e aviso o dono. Um aparelho que já entrou corretamente tem o próprio contador, então o dono quase nunca nota um ataque.\n\nNenhum limite para alguém com mil endereços e uma tentativa para cada nome. Para isso, eu olho o total de recusas, recuso as senhas vazadas, e ofereço um segundo fator. Os números dependem do público, então eu começaria medindo quantas vezes as pessoas honestas erram.",
+      "es": "El límite debe costarle más al atacante que al dueño. Un bloqueo después de cinco contraseñas equivocadas hace lo contrario: cualquiera que sepa mi nombre puede cerrar mi cuenta cada mañana.\n\nPara un sitio que vende entradas de conciertos, combino algunos contadores. Por nombre y dirección juntos, un límite pequeño detiene a una máquina contra una persona, y el dueño todavía entra desde su casa. Solo por dirección, un límite mucho más alto, porque una universidad puede compartir una. Solo por nombre, no cierro la puerta. Hago más lentos los próximos intentos, o pido una prueba más, y aviso al dueño. Un dispositivo que ya entró correctamente tiene su propio contador, así que el dueño casi nunca nota un ataque.\n\nNingún límite detiene a alguien con mil direcciones y un intento por cada nombre. Para eso, miro el total de rechazos, rechazo las contraseñas filtradas, y ofrezco un segundo factor. Los números dependen del público, así que empezaría midiendo cuántas veces fallan las personas honestas."
+    },
+    "rubric": [
+      {
+        "en": "Explains how a lock by name helps the attacker.",
+        "pt-BR": "Explica como uma trava por nome ajuda o atacante.",
+        "es": "Explica cómo un bloqueo por nombre ayuda al atacante."
+      },
+      {
+        "en": "Combines counters, and says what each one stops.",
+        "pt-BR": "Combina contadores, e diz o que cada um impede.",
+        "es": "Combina contadores, y dice qué detiene cada uno."
+      },
+      {
+        "en": "Names an attack that the limits do not see, and another measure.",
+        "pt-BR": "Cita um ataque que os limites não veem, e outra medida.",
+        "es": "Nombra un ataque que los límites no ven, y otra medida."
+      },
+      {
+        "en": "Says that the numbers depend on the case and need a measurement.",
+        "pt-BR": "Diz que os números dependem do caso e precisam de uma medição.",
+        "es": "Dice que los números dependen del caso y necesitan una medición."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.events-worth-an-alert",
+      "m06.keeping-less-personal-data"
+    ],
+    "question": {
+      "en": "Which facts do you write in a security log, and which ones do you keep out of it?",
+      "pt-BR": "Quais fatos você escreve em um log de segurança, e quais deixa fora dele?",
+      "es": "¿Qué datos escribes en un log de seguridad, y cuáles dejas fuera?"
+    },
+    "answer": {
+      "en": "I think of the person who will read it, at night, with one question: what happened to this account? So each event has the time with its zone, the action, who did it, the origin, the object, and if it was accepted or refused. In a bank of blood, that means \"account 82 opened the record of donor 510, refused, from this address\". I write the permission changes, the exports and the logins, not each page that opens.\n\nI keep out everything that opens a door: passwords, even wrong ones, session tokens, codes, and complete addresses with a token inside. I also keep out what the reader does not need.\n\nThe usual leak is a line that copies the whole request \"for a while\". So I choose the fields, instead of hiding the bad ones.\n\nA log is also a store of personal data. It needs few readers, a date to be deleted, and a copy that the attacked service cannot change. How long depends on the law and on how late we usually notice.",
+      "pt-BR": "Eu penso na pessoa que vai lê-lo, à noite, com uma pergunta: o que aconteceu com esta conta? Então cada evento tem a hora com o fuso, a ação, quem fez, a origem, o objeto, e se foi aceito ou recusado. Em um banco de sangue, isso significa \"a conta 82 abriu a ficha do doador 510, recusado, deste endereço\". Eu escrevo as mudanças de permissão, as exportações e os logins, não cada página que abre.\n\nEu deixo fora tudo o que abre uma porta: senhas, mesmo erradas, tokens de sessão, códigos, e endereços completos com um token dentro. Também deixo fora o que o leitor não precisa.\n\nO vazamento comum é uma linha que copia a requisição inteira \"por um tempo\". Então eu escolho os campos, em vez de esconder os ruins.\n\nUm log também é um depósito de dados pessoais. Precisa de poucos leitores, de uma data para ser apagado, e de uma cópia que o serviço atacado não consiga mudar. Quanto tempo depende da lei e de quão tarde costumamos perceber.",
+      "es": "Pienso en la persona que va a leerlo, de noche, con una pregunta: ¿qué pasó con esta cuenta? Entonces cada evento tiene la hora con su zona, la acción, quién la hizo, el origen, el objeto, y si fue aceptada o rechazada. En un banco de sangre, eso significa \"la cuenta 82 abrió la ficha del donante 510, rechazado, desde esta dirección\". Escribo los cambios de permiso, las exportaciones y los logins, no cada página que se abre.\n\nDejo fuera todo lo que abre una puerta: contraseñas, incluso equivocadas, tokens de sesión, códigos, y direcciones completas con un token dentro. También dejo fuera lo que el lector no necesita.\n\nLa filtración habitual es una línea que copia la petición entera \"por un tiempo\". Entonces elijo los campos, en vez de ocultar los malos.\n\nUn log también es un depósito de datos personales. Necesita pocos lectores, una fecha para borrarse, y una copia que el servicio atacado no pueda cambiar. Cuánto tiempo depende de la ley y de qué tan tarde solemos notarlo."
+    },
+    "rubric": [
+      {
+        "en": "Lists the facts that answer who, what, when, from where and the result.",
+        "pt-BR": "Lista os fatos que respondem quem, o quê, quando, de onde e o resultado.",
+        "es": "Enumera los datos que responden quién, qué, cuándo, desde dónde y el resultado."
+      },
+      {
+        "en": "Keeps secrets out, including wrong passwords and tokens in addresses.",
+        "pt-BR": "Deixa os segredos fora, inclusive senhas erradas e tokens em endereços.",
+        "es": "Deja fuera los secretos, incluidas contraseñas equivocadas y tokens en direcciones."
+      },
+      {
+        "en": "Chooses fields instead of copying the request.",
+        "pt-BR": "Escolhe campos em vez de copiar a requisição.",
+        "es": "Elige campos en vez de copiar la petición."
+      },
+      {
+        "en": "Speaks of readers, protection and an end for the log.",
+        "pt-BR": "Fala de leitores, proteção e um fim para o log.",
+        "es": "Habla de lectores, protección y un fin para el log."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.tools-that-read-code",
+      "m04.reviewing-access-control"
+    ],
+    "question": {
+      "en": "The code scanner of your project shows zero findings. What do you conclude, and what do you do next?",
+      "pt-BR": "O scanner de código do seu projeto mostra zero achados. O que você conclui, e o que faz depois?",
+      "es": "El escáner de código de tu proyecto muestra cero hallazgos. ¿Qué concluyes, y qué haces después?"
+    },
+    "answer": {
+      "en": "I conclude that none of the forms that this tool knows appears in the files that it read. That is good news, and small. First I check that it really ran: which folders, which languages, which rules, and how many lines somebody silenced.\n\nThen I think of what it cannot know. In a system of vacations, an employee may not approve their own request. That is a rule of the company, and the code without it looks perfectly normal. The scanner also does not see a permission that is missing, a step out of order, a wrong setting in production, or a flaw in the way two services trust each other.\n\nSo I spend the time of people there. I list the routes and ask of each one who may use it, and on which records. I write tests with two people of the same role. I read the parts that deal with login, money and files. The scanner stays in the pipeline, because it never gets tired of the simple mistakes.",
+      "pt-BR": "Eu concluo que nenhuma das formas que essa ferramenta conhece aparece nos arquivos que ela leu. É uma boa notícia, e pequena. Primeiro eu confiro se ela realmente rodou: quais pastas, quais linguagens, quais regras, e quantas linhas alguém silenciou.\n\nDepois eu penso no que ela não consegue saber. Em um sistema de férias, uma pessoa não pode aprovar o próprio pedido. Essa é uma regra da empresa, e o código sem ela parece perfeitamente normal. O scanner também não vê uma permissão que falta, um passo fora de ordem, uma configuração errada em produção, ou uma falha no modo como dois serviços confiam um no outro.\n\nEntão eu gasto ali o tempo das pessoas. Listo as rotas e pergunto de cada uma quem pode usá-la, e em quais registros. Escrevo testes com duas pessoas do mesmo papel. Leio as partes que lidam com login, dinheiro e arquivos. O scanner fica no pipeline, porque nunca se cansa dos erros simples.",
+      "es": "Concluyo que ninguna de las formas que esta herramienta conoce aparece en los archivos que leyó. Es una buena noticia, y pequeña. Primero compruebo que realmente corrió: qué carpetas, qué lenguajes, qué reglas, y cuántas líneas alguien silenció.\n\nDespués pienso en lo que no puede saber. En un sistema de vacaciones, una persona no puede aprobar su propia solicitud. Esa es una regla de la empresa, y el código sin ella parece perfectamente normal. El escáner tampoco ve un permiso que falta, un paso fuera de orden, una configuración equivocada en producción, o un fallo en la forma en que dos servicios confían uno en el otro.\n\nEntonces gasto ahí el tiempo de las personas. Enumero las rutas y pregunto de cada una quién puede usarla, y sobre qué registros. Escribo pruebas con dos personas del mismo rol. Leo las partes que tratan con login, dinero y archivos. El escáner se queda en el pipeline, porque nunca se cansa de los errores simples."
+    },
+    "rubric": [
+      {
+        "en": "Limits the conclusion to the rules and the files of the tool.",
+        "pt-BR": "Limita a conclusão às regras e aos arquivos da ferramenta.",
+        "es": "Limita la conclusión a las reglas y los archivos de la herramienta."
+      },
+      {
+        "en": "Checks that the tool really ran and what was silenced.",
+        "pt-BR": "Confere se a ferramenta realmente rodou e o que foi silenciado.",
+        "es": "Comprueba que la herramienta realmente corrió y qué se silenció."
+      },
+      {
+        "en": "Gives an example of a rule of the business that it cannot see.",
+        "pt-BR": "Dá um exemplo de regra do negócio que ela não consegue ver.",
+        "es": "Da un ejemplo de una regla del negocio que no puede ver."
+      },
+      {
+        "en": "Says where to use the time of people, and keeps the tool.",
+        "pt-BR": "Diz onde usar o tempo das pessoas, e mantém a ferramenta.",
+        "es": "Dice dónde usar el tiempo de las personas, y conserva la herramienta."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.cors-without-holes",
+      "m05.what-the-browser-trusts"
+    ],
+    "question": {
+      "en": "The front end shows a CORS error, and a colleague wants to accept every origin so that the work can go on. What do you say?",
+      "pt-BR": "O front-end mostra um erro de CORS, e um colega quer aceitar toda origem para o trabalho continuar. O que você diz?",
+      "es": "El front-end muestra un error de CORS, y un colega quiere aceptar todos los orígenes para seguir trabajando. ¿Qué dices?"
+    },
+    "answer": {
+      "en": "I first ask what the service has and how it knows the person. CORS does not close a server. It opens to other pages what the browser keeps closed by default, so the question is which pages may read these answers.\n\nIf it is a public table of holidays, without a login, `*` is right and I say yes. If it is the service of salaries with a cookie, accepting any origin and also credentials means that any page an employee visits can read the salaries with the session of that employee. The browser refuses `*` together with credentials, and then people write code that copies the `Origin` of the request to the answer. That is the same hole, without the warning.\n\nWhat I propose takes five minutes: a list with the exact origins, one for production and, only in the setting of development, the local address of the front end. And I would say that this does not protect against forms from other sites, or against programs that are not browsers.",
+      "pt-BR": "Primeiro eu pergunto o que o serviço tem e como ele conhece a pessoa. CORS não fecha um servidor. Ele abre para outras páginas o que o navegador mantém fechado por padrão, então a questão é quais páginas podem ler essas respostas.\n\nSe é uma tabela pública de feriados, sem login, `*` está certo e eu digo sim. Se é o serviço de salários com um cookie, aceitar qualquer origem e também credenciais significa que qualquer página que um funcionário visita pode ler os salários com a sessão dele. O navegador recusa `*` junto com credenciais, e então as pessoas escrevem código que copia o `Origin` da requisição para a resposta. É o mesmo buraco, sem o aviso.\n\nO que eu proponho leva cinco minutos: uma lista com as origens exatas, uma para produção e, só na configuração de desenvolvimento, o endereço local do front-end. E eu diria que isso não protege contra formulários de outros sites, nem contra programas que não são navegadores.",
+      "es": "Primero pregunto qué tiene el servicio y cómo conoce a la persona. CORS no cierra un servidor. Abre a otras páginas lo que el navegador mantiene cerrado por defecto, así que la pregunta es qué páginas pueden leer estas respuestas.\n\nSi es una tabla pública de feriados, sin login, `*` está bien y digo que sí. Si es el servicio de salarios con una cookie, aceptar cualquier origen y también credenciales significa que cualquier página que visite un empleado puede leer los salarios con su sesión. El navegador rechaza `*` junto con credenciales, y entonces la gente escribe código que copia el `Origin` de la petición a la respuesta. Es el mismo agujero, sin la advertencia.\n\nLo que propongo toma cinco minutos: una lista con los orígenes exactos, uno para producción y, solo en la configuración de desarrollo, la dirección local del front-end. Y diría que esto no protege contra formularios de otros sitios, ni contra programas que no son navegadores."
+    },
+    "rubric": [
+      {
+        "en": "Says that CORS opens reading, and does not protect the server.",
+        "pt-BR": "Diz que o CORS abre a leitura, e não protege o servidor.",
+        "es": "Dice que CORS abre la lectura, y no protege al servidor."
+      },
+      {
+        "en": "Decides by the data and by the use of cookies.",
+        "pt-BR": "Decide pelos dados e pelo uso de cookies.",
+        "es": "Decide por los datos y por el uso de cookies."
+      },
+      {
+        "en": "Recognizes the danger of copying `Origin` to the answer.",
+        "pt-BR": "Reconhece o perigo de copiar `Origin` para a resposta.",
+        "es": "Reconoce el peligro de copiar `Origin` a la respuesta."
+      },
+      {
+        "en": "Offers a quick and exact solution for the colleague.",
+        "pt-BR": "Oferece uma solução rápida e exata para o colega.",
+        "es": "Ofrece una solución rápida y exacta para el colega."
+      }
+    ]
+  },
+  {
+    "id": "question-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.testing-every-role",
+      "m04.one-place-to-decide"
+    ],
+    "question": {
+      "en": "How do you make sure that nobody forgets the permission check in the next route of an API with a hundred routes?",
+      "pt-BR": "Como você garante que ninguém esqueça a conferência de permissão na próxima rota de uma API com cem rotas?",
+      "es": "¿Cómo te aseguras de que nadie olvide la comprobación de permiso en la próxima ruta de una API con cien rutas?"
+    },
+    "answer": {
+      "en": "I do not count on memory. I change what happens when someone forgets: a route without a rule must refuse, instead of open.\n\nIn a service of rentals, I would put a check before every route, which reads the rule declared for it. Without a rule, the answer is a refusal and a clear message in the log.\n\nThen a test reads the list of routes of the application and compares it with a table of expected answers for each role. A new route without a line makes the test fail, and the review shows the line that someone wrote. This table must come from the rules of the business, not from a copy of what the service answers today.\n\nThis covers who may use the route. It does not cover whose record it is. For that, I give the routes only functions that already receive the person, and test with two customers. For a hundred old routes, I would start by informing without refusing, and close group by group.",
+      "pt-BR": "Eu não conto com a memória. Eu mudo o que acontece quando alguém esquece: uma rota sem regra precisa recusar, em vez de abrir.\n\nEm um serviço de aluguéis, eu colocaria uma conferência antes de toda rota, que lê a regra declarada para ela. Sem regra, a resposta é uma recusa e uma mensagem clara no log.\n\nDepois um teste lê a lista de rotas da aplicação e a compara com uma tabela de respostas esperadas para cada papel. Uma rota nova sem uma linha faz o teste falhar, e a revisão mostra a linha que alguém escreveu. Essa tabela precisa vir das regras do negócio, não de uma cópia do que o serviço responde hoje.\n\nIsso cobre quem pode usar a rota. Não cobre de quem é o registro. Para isso, eu dou às rotas só funções que já recebem a pessoa, e testo com dois clientes. Para cem rotas antigas, eu começaria avisando sem recusar, e fecharia grupo por grupo.",
+      "es": "No cuento con la memoria. Cambio lo que pasa cuando alguien se olvida: una ruta sin regla debe rechazar, en vez de abrir.\n\nEn un servicio de alquileres, pondría una comprobación antes de cada ruta, que lee la regla declarada para ella. Sin regla, la respuesta es un rechazo y un mensaje claro en el log.\n\nDespués una prueba lee la lista de rutas de la aplicación y la compara con una tabla de respuestas esperadas para cada rol. Una ruta nueva sin una línea hace fallar la prueba, y la revisión muestra la línea que alguien escribió. Esa tabla debe venir de las reglas del negocio, no de una copia de lo que el servicio responde hoy.\n\nEsto cubre quién puede usar la ruta. No cubre de quién es el registro. Para eso, les doy a las rutas solo funciones que ya reciben a la persona, y pruebo con dos clientes. Para cien rutas viejas, empezaría avisando sin rechazar, y cerraría grupo por grupo."
+    },
+    "rubric": [
+      {
+        "en": "Changes the default, so that forgetting means refusing.",
+        "pt-BR": "Muda o padrão, para que esquecer signifique recusar.",
+        "es": "Cambia el valor por defecto, para que olvidar signifique rechazar."
+      },
+      {
+        "en": "Has a test that finds a route without a rule.",
+        "pt-BR": "Tem um teste que encontra uma rota sem regra.",
+        "es": "Tiene una prueba que encuentra una ruta sin regla."
+      },
+      {
+        "en": "Separates the rule of the route from the owner of the record.",
+        "pt-BR": "Separa a regra da rota do dono do registro.",
+        "es": "Separa la regla de la ruta del dueño del registro."
+      },
+      {
+        "en": "Has a way to reach the old routes without stopping the service.",
+        "pt-BR": "Tem um jeito de chegar às rotas antigas sem parar o serviço.",
+        "es": "Tiene una forma de llegar a las rutas viejas sin parar el servicio."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-01",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.packages-you-depend-on",
+      "m08.a-list-of-components"
+    ],
+    "question": {
+      "en": "A package that you use has a critical flaw, but your code never calls the affected part. What do you do?",
+      "pt-BR": "Um pacote que você usa tem uma falha crítica, mas o seu código nunca chama a parte afetada. O que você faz?",
+      "es": "Un paquete que usas tiene un fallo crítico, pero tu código nunca llama a la parte afectada. ¿Qué haces?"
+    },
+    "answer": {
+      "en": "\"Never calls\" is a claim, so I ask for its proof first. I read the notice to know which function is affected and what input it needs. Then I look in our code, and also in the other packages, because one of them may call it for us. For example, a flaw in the reader of TIFF images: we only accept PNG, but does the library choose the reader by our setting or by the content of the file? That difference decides everything, so I try it with a harmless file.\n\nIf it is reachable, it is an urgent repair. If it is not, I lower the urgency and do not close the subject. The update enters the normal work of the week, because a small change today is cheaper than a big one on the day when someone starts to use that part. If the update breaks something, I write down why we are not affected, who checked, and a date to look again. A test that fails if TIFF is accepted keeps the reason true.",
+      "pt-BR": "\"Nunca chama\" é uma afirmação, então eu peço primeiro a prova dela. Leio o aviso para saber qual função é afetada e de que entrada ela precisa. Depois procuro no nosso código, e também nos outros pacotes, porque um deles pode chamá-la por nós. Por exemplo, uma falha no leitor de imagens TIFF: nós só aceitamos PNG, mas a biblioteca escolhe o leitor pela nossa configuração ou pelo conteúdo do arquivo? Essa diferença decide tudo, então eu experimento com um arquivo inofensivo.\n\nSe é alcançável, é uma correção urgente. Se não é, eu baixo a urgência e não encerro o assunto. A atualização entra no trabalho normal da semana, porque uma mudança pequena hoje é mais barata do que uma grande no dia em que alguém começa a usar aquela parte. Se a atualização quebra algo, eu escrevo por que não somos afetados, quem conferiu, e uma data para olhar de novo. Um teste que falha se TIFF for aceito mantém o motivo verdadeiro.",
+      "es": "\"Nunca llama\" es una afirmación, así que primero pido su prueba. Leo el aviso para saber qué función está afectada y qué entrada necesita. Después busco en nuestro código, y también en los otros paquetes, porque uno de ellos puede llamarla por nosotros. Por ejemplo, un fallo en el lector de imágenes TIFF: solo aceptamos PNG, pero ¿la biblioteca elige el lector por nuestra configuración o por el contenido del archivo? Esa diferencia lo decide todo, así que lo pruebo con un archivo inofensivo.\n\nSi se puede alcanzar, es una corrección urgente. Si no, bajo la urgencia y no cierro el tema. La actualización entra en el trabajo normal de la semana, porque un cambio pequeño hoy es más barato que uno grande el día en que alguien empiece a usar esa parte. Si la actualización rompe algo, escribo por qué no estamos afectados, quién lo comprobó, y una fecha para mirar otra vez. Una prueba que falla si se acepta TIFF mantiene verdadera la razón."
+    },
+    "rubric": [
+      {
+        "en": "Asks for evidence of the reach, including calls made by other packages.",
+        "pt-BR": "Pede evidência do alcance, inclusive chamadas feitas por outros pacotes.",
+        "es": "Pide evidencia del alcance, incluidas las llamadas hechas por otros paquetes."
+      },
+      {
+        "en": "Lowers the urgency without closing the subject.",
+        "pt-BR": "Baixa a urgência sem encerrar o assunto.",
+        "es": "Baja la urgencia sin cerrar el tema."
+      },
+      {
+        "en": "Records the reason, the owner and a date to look again.",
+        "pt-BR": "Registra o motivo, o responsável e uma data para olhar de novo.",
+        "es": "Registra la razón, el responsable y una fecha para mirar otra vez."
+      },
+      {
+        "en": "Weighs the cost of updating now against updating later.",
+        "pt-BR": "Pesa o custo de atualizar agora contra o de atualizar depois.",
+        "es": "Compara el costo de actualizar ahora con el de actualizar después."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-02",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.receiving-a-report",
+      "m00.permission-and-limits"
+    ],
+    "question": {
+      "en": "A stranger writes that they found a serious flaw in your product. How do you lead the next days?",
+      "pt-BR": "Uma pessoa desconhecida escreve que encontrou uma falha séria no seu produto. Como você conduz os próximos dias?",
+      "es": "Una persona desconocida escribe que encontró un fallo serio en tu producto. ¿Cómo conduces los próximos días?"
+    },
+    "answer": {
+      "en": "On the same day, a person answers: thank you, we received it, this is the reference, and we will write again on a certain date. Silence is what turns a helper into a public post.\n\nThen someone technical repeats it in a test environment. Suppose that the report says that the app of a gym shows the plan of any member. If it is true, I measure the reach, look in the logs for others who did the same, and decide by risk if we close the function until the fix. That is separate from the conversation, so the fix does not wait for it.\n\nThe person receives the truth at each step: confirmed or not, a date for the fix, a request to wait before publishing, and at the end a test of the fix and the credit, if they want it. If the data of members was seen, the lawyers and the management enter early, because there may be a duty to notify.\n\nAnd after it, I look for the same flaw in other places.",
+      "pt-BR": "No mesmo dia, uma pessoa responde: obrigado, recebemos, esta é a referência, e vamos escrever de novo em certa data. O silêncio é o que transforma quem ajuda em uma publicação aberta.\n\nDepois alguém técnico repete o caso em um ambiente de teste. Suponha que o relato diz que o aplicativo de uma academia mostra o plano de qualquer membro. Se é verdade, eu meço o alcance, procuro nos logs outros que fizeram o mesmo, e decido pelo risco se fechamos a função até a correção. Isso é separado da conversa, então a correção não espera por ela.\n\nA pessoa recebe a verdade em cada etapa: confirmado ou não, uma data para a correção, um pedido para esperar antes de publicar, e no fim um teste da correção e o crédito, se ela quiser. Se dados de membros foram vistos, o jurídico e a direção entram cedo, porque pode haver um dever de avisar.\n\nE depois de tudo, eu procuro a mesma falha em outros lugares.",
+      "es": "El mismo día, una persona responde: gracias, lo recibimos, esta es la referencia, y escribiremos otra vez en cierta fecha. El silencio es lo que convierte a quien ayuda en una publicación abierta.\n\nDespués alguien técnico repite el caso en un entorno de prueba. Supón que el informe dice que la aplicación de un gimnasio muestra el plan de cualquier miembro. Si es verdad, mido el alcance, busco en los logs a otros que hicieron lo mismo, y decido por el riesgo si cerramos la función hasta la corrección. Eso va separado de la conversación, así que la corrección no la espera.\n\nLa persona recibe la verdad en cada etapa: confirmado o no, una fecha para la corrección, un pedido de esperar antes de publicar, y al final una prueba de la corrección y el crédito, si lo quiere. Si se vieron datos de miembros, los abogados y la dirección entran temprano, porque puede haber un deber de avisar.\n\nY después de todo, busco el mismo fallo en otros lugares."
+    },
+    "rubric": [
+      {
+        "en": "Answers quickly, with respect and with a date.",
+        "pt-BR": "Responde rápido, com respeito e com uma data.",
+        "es": "Responde rápido, con respeto y con una fecha."
+      },
+      {
+        "en": "Confirms the flaw safely, and looks for past use in the logs.",
+        "pt-BR": "Confirma a falha com segurança, e procura uso passado nos logs.",
+        "es": "Confirma el fallo de forma segura, y busca uso pasado en los logs."
+      },
+      {
+        "en": "Decides the containment by risk, apart from the conversation.",
+        "pt-BR": "Decide a contenção pelo risco, separada da conversa.",
+        "es": "Decide la contención por el riesgo, aparte de la conversación."
+      },
+      {
+        "en": "Agrees on publication and credit, and calls the legal side when data was seen.",
+        "pt-BR": "Combina a publicação e o crédito, e chama o jurídico quando dados foram vistos.",
+        "es": "Acuerda la publicación y el crédito, y llama al área legal cuando se vieron datos."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-03",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.one-place-to-decide",
+      "m05.content-security-policy"
+    ],
+    "question": {
+      "en": "When is a second check a good defense in depth, and when is it only the same rule written twice?",
+      "pt-BR": "Quando uma segunda conferência é uma boa defesa em profundidade, e quando é só a mesma regra escrita duas vezes?",
+      "es": "¿Cuándo una segunda comprobación es una buena defensa en profundidad, y cuándo es solo la misma regla escrita dos veces?"
+    },
+    "answer": {
+      "en": "I ask one question: which mistake would make both fail together? If the answer is \"the same one\", it is a copy. If they fail for different reasons, it is depth.\n\nIn a system of invoices, imagine that the route, the service and the query each have an `if` that says which accountant sees which company. Three copies of one idea. When the rule changes, someone updates two, and now there is a difference that nobody can explain.\n\nI would write the rule once, near the data. For depth, I add things of another nature: the user of the database that serves the page cannot delete invoices, the export has a limit of lines, and an alert rings when one account opens two hundred companies. None of them knows the rule of the accountant. They only make its failure smaller or visible.\n\nEach layer also costs reading and maintenance, so I ask what it would have stopped in a real case. For low risk, one good check with a test is enough.",
+      "pt-BR": "Eu faço uma pergunta: qual erro faria as duas falharem juntas? Se a resposta é \"o mesmo\", é uma cópia. Se elas falham por motivos diferentes, é profundidade.\n\nEm um sistema de notas fiscais, imagine que a rota, o serviço e a consulta têm, cada um, um `if` que diz qual contador vê qual empresa. Três cópias de uma ideia. Quando a regra muda, alguém atualiza duas, e agora há uma diferença que ninguém sabe explicar.\n\nEu escreveria a regra uma vez, perto dos dados. Para a profundidade, acrescento coisas de outra natureza: o usuário do banco que atende a página não pode apagar notas, a exportação tem um limite de linhas, e um alerta toca quando uma conta abre duzentas empresas. Nenhuma delas conhece a regra do contador. Elas só deixam a falha dela menor ou visível.\n\nCada camada também custa leitura e manutenção, então eu pergunto o que ela teria impedido em um caso real. Para um risco baixo, uma boa conferência com um teste basta.",
+      "es": "Hago una pregunta: ¿qué error haría fallar a las dos juntas? Si la respuesta es \"el mismo\", es una copia. Si fallan por razones diferentes, es profundidad.\n\nEn un sistema de facturas, imagina que la ruta, el servicio y la consulta tienen, cada uno, un `if` que dice qué contador ve qué empresa. Tres copias de una idea. Cuando la regla cambia, alguien actualiza dos, y ahora hay una diferencia que nadie sabe explicar.\n\nEscribiría la regla una vez, cerca de los datos. Para la profundidad, añado cosas de otra naturaleza: el usuario de la base de datos que atiende la página no puede borrar facturas, la exportación tiene un límite de líneas, y una alerta suena cuando una cuenta abre doscientas empresas. Ninguna conoce la regla del contador. Solo hacen su fallo más pequeño o visible.\n\nCada capa también cuesta lectura y mantenimiento, así que pregunto qué habría impedido en un caso real. Para un riesgo bajo, una buena comprobación con una prueba basta."
+    },
+    "rubric": [
+      {
+        "en": "Uses independent failure as the criterion.",
+        "pt-BR": "Usa a falha independente como critério.",
+        "es": "Usa el fallo independiente como criterio."
+      },
+      {
+        "en": "Shows how copies of a rule become different with time.",
+        "pt-BR": "Mostra como cópias de uma regra ficam diferentes com o tempo.",
+        "es": "Muestra cómo las copias de una regla se vuelven diferentes con el tiempo."
+      },
+      {
+        "en": "Gives layers of another nature: less power, limits or alerts.",
+        "pt-BR": "Dá camadas de outra natureza: menos poder, limites ou alertas.",
+        "es": "Da capas de otra naturaleza: menos poder, límites o alertas."
+      },
+      {
+        "en": "Weighs the cost of each layer against the risk.",
+        "pt-BR": "Pesa o custo de cada camada contra o risco.",
+        "es": "Compara el costo de cada capa con el riesgo."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.failing-safely",
+      "m01.ordering-by-risk"
+    ],
+    "question": {
+      "en": "The service that decides permissions is down. Do the other services refuse everyone or let everyone pass?",
+      "pt-BR": "O serviço que decide as permissões está fora do ar. Os outros serviços recusam todo mundo ou deixam todo mundo passar?",
+      "es": "El servicio que decide los permisos está caído. ¿Los otros servicios rechazan a todos o dejan pasar a todos?"
+    },
+    "answer": {
+      "en": "My default is to refuse, and I decide it action by action, together with the business, before that day arrives. A system that opens when the check fails gives the attacker a goal: make the check fail.\n\nBut refusing also hurts, and sometimes people. In a hospital, a doctor without the allergies of a patient is a real danger. There I would design an emergency access: reading only, for who already has a valid login, with a reason typed, a strong record and a review on the next day. In the same hospital, changing a dose or exporting a list still waits.\n\nThe services can keep the last decision for some minutes. The cost is that a permission removed now still works during that time, so the number must be accepted by someone.\n\nI also check that the refusal is honest: a 503 that says \"try again\", and not a 403, and an alert that rings at once. Then I turn the service off in a test, because the code that nobody runs is where the door opens.",
+      "pt-BR": "O meu padrão é recusar, e eu decido isso ação por ação, junto com o negócio, antes de esse dia chegar. Um sistema que abre quando a conferência falha dá ao atacante um objetivo: fazer a conferência falhar.\n\nMas recusar também machuca, e às vezes pessoas. Em um hospital, uma médica sem as alergias de um paciente é um perigo real. Ali eu desenharia um acesso de emergência: só leitura, para quem já tem um login válido, com um motivo digitado, um registro forte e uma revisão no dia seguinte. No mesmo hospital, mudar uma dose ou exportar uma lista ainda espera.\n\nOs serviços podem guardar a última decisão por alguns minutos. O custo é que uma permissão retirada agora ainda funciona durante esse tempo, então o número precisa ser aceito por alguém.\n\nEu também confiro se a recusa é honesta: um 503 que diz \"tente de novo\", e não um 403, e um alerta que toca na hora. Depois eu desligo o serviço em um teste, porque é no código que ninguém executa que a porta se abre.",
+      "es": "Mi valor por defecto es rechazar, y lo decido acción por acción, junto con el negocio, antes de que llegue ese día. Un sistema que se abre cuando la comprobación falla le da al atacante un objetivo: hacer fallar la comprobación.\n\nPero rechazar también hace daño, y a veces a personas. En un hospital, una médica sin las alergias de un paciente es un peligro real. Ahí diseñaría un acceso de emergencia: solo lectura, para quien ya tiene un login válido, con un motivo escrito, un registro fuerte y una revisión al día siguiente. En el mismo hospital, cambiar una dosis o exportar una lista todavía espera.\n\nLos servicios pueden guardar la última decisión unos minutos. El costo es que un permiso retirado ahora todavía funciona durante ese tiempo, así que alguien debe aceptar el número.\n\nTambién compruebo que el rechazo sea honesto: un 503 que dice \"prueba otra vez\", y no un 403, y una alerta que suena enseguida. Después apago el servicio en una prueba, porque en el código que nadie ejecuta es donde se abre la puerta."
+    },
+    "rubric": [
+      {
+        "en": "Takes refusal as the default, and explains why.",
+        "pt-BR": "Toma a recusa como padrão, e explica por quê.",
+        "es": "Toma el rechazo como valor por defecto, y explica por qué."
+      },
+      {
+        "en": "Separates actions by the harm of opening and of closing.",
+        "pt-BR": "Separa as ações pelo dano de abrir e de fechar.",
+        "es": "Separa las acciones por el daño de abrir y de cerrar."
+      },
+      {
+        "en": "Designs an exception with limits, a record and a review.",
+        "pt-BR": "Desenha uma exceção com limites, registro e revisão.",
+        "es": "Diseña una excepción con límites, registro y revisión."
+      },
+      {
+        "en": "Names the cost of keeping old decisions, and tests the failure.",
+        "pt-BR": "Cita o custo de guardar decisões antigas, e testa a falha.",
+        "es": "Nombra el costo de guardar decisiones viejas, y prueba la caída."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.separating-companies",
+      "m04.testing-every-role"
+    ],
+    "question": {
+      "en": "Many customers share one database. Where do you put the separation between them: in the code, in the database or in separate databases?",
+      "pt-BR": "Muitos clientes dividem um banco de dados. Onde você coloca a separação entre eles: no código, no banco ou em bancos separados?",
+      "es": "Muchos clientes comparten una base de datos. ¿Dónde pones la separación entre ellos: en el código, en la base de datos o en bases separadas?"
+    },
+    "answer": {
+      "en": "I compare them by one accident: a developer forgets the filter of the customer. With the rule in one layer of the code, the accident is harder, but a report written directly in SQL passes beside it. With rows protected by the database, the forgotten filter returns nothing. With separate databases, the query does not even reach the others.\n\nThe rule in the database needs the identity of the customer in each connection, and connections are reused, so an identity left from the last request is a new flaw. In PostgreSQL, the owner of the table normally passes over the policies, so the application uses another user. Separate databases multiply migrations, backups and price.\n\nFor a product for small shops, I begin with one layer in the code and a test with two customers for each function, and add the protection of the database on the tables that hurt most. For a few large hospitals, with contracts that ask for it, I separate. Backups, caches, search and exports need the same separation.",
+      "pt-BR": "Eu os comparo por um acidente: alguém esquece o filtro do cliente. Com a regra em uma camada do código, o acidente é mais difícil, mas um relatório escrito direto em SQL passa ao lado dela. Com linhas protegidas pelo banco, o filtro esquecido não devolve nada. Com bancos separados, a consulta nem alcança os outros.\n\nA regra no banco precisa da identidade do cliente em cada conexão, e as conexões são reusadas, então uma identidade que sobrou da última requisição é uma falha nova. No PostgreSQL, o dono da tabela normalmente passa por cima das políticas, então a aplicação usa outro usuário. Bancos separados multiplicam migrações, backups e preço.\n\nPara um produto para lojas pequenas, eu começo com uma camada no código e um teste com dois clientes para cada função, e acrescento a proteção do banco nas tabelas que mais doem. Para poucos hospitais grandes, com contratos que pedem isso, eu separo. Backups, caches, busca e exportações precisam da mesma separação.",
+      "es": "Los comparo por un accidente: alguien olvida el filtro del cliente. Con la regla en una capa del código, el accidente es más difícil, pero un informe escrito directo en SQL pasa por el lado. Con filas protegidas por la base de datos, el filtro olvidado no devuelve nada. Con bases separadas, la consulta ni siquiera alcanza las otras.\n\nLa regla en la base de datos necesita la identidad del cliente en cada conexión, y las conexiones se reutilizan, así que una identidad que quedó de la última petición es un fallo nuevo. En PostgreSQL, el dueño de la tabla normalmente pasa por encima de las políticas, así que la aplicación usa otro usuario. Las bases separadas multiplican migraciones, copias de seguridad y precio.\n\nPara un producto para tiendas pequeñas, empiezo con una capa en el código y una prueba con dos clientes para cada función, y añado la protección de la base de datos en las tablas que más duelen. Para pocos hospitales grandes, con contratos que lo piden, separo. Copias de seguridad, cachés, búsqueda y exportaciones necesitan la misma separación."
+    },
+    "rubric": [
+      {
+        "en": "Compares the options by what happens when someone makes a mistake.",
+        "pt-BR": "Compara as opções pelo que acontece quando alguém erra.",
+        "es": "Compara las opciones por lo que pasa cuando alguien se equivoca."
+      },
+      {
+        "en": "Names a real cost or a trap of each option.",
+        "pt-BR": "Cita um custo real ou uma armadilha de cada opção.",
+        "es": "Nombra un costo real o una trampa de cada opción."
+      },
+      {
+        "en": "Chooses for a concrete case, with the risk and the number of customers.",
+        "pt-BR": "Escolhe para um caso concreto, com o risco e o número de clientes.",
+        "es": "Elige para un caso concreto, con el riesgo y el número de clientes."
+      },
+      {
+        "en": "Remembers the copies outside the database.",
+        "pt-BR": "Lembra das cópias fora do banco.",
+        "es": "Recuerda las copias fuera de la base de datos."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.security-checks-in-the-pipeline",
+      "m01.keeping-the-model-alive"
+    ],
+    "question": {
+      "en": "The director asks how you know that the security of the product is improving. Which measures do you show, and which ones do you refuse?",
+      "pt-BR": "A direção pergunta como você sabe que a segurança do produto está melhorando. Quais medidas você mostra, e quais recusa?",
+      "es": "La dirección pregunta cómo sabes que la seguridad del producto está mejorando. ¿Qué medidas muestras, y cuáles rechazas?"
+    },
+    "answer": {
+      "en": "I start by saying that no number shows that a product is safe. Numbers show if we react well and if we repeat our mistakes, and that is already worth a page.\n\nI refuse the count of findings as a goal. In my example, a team that sells insurance turned on a new tool and went from 12 to 90. Nothing got worse, we only began to see. If I promise fewer findings, the easy way is to look less.\n\nI show four things. The time from knowing about a serious flaw to having the fix in production. How many serious ones are older than the date that we accepted, with the name of who accepted. Which flaws came back, or appeared again in another place with the same cause. And how much of the critical part, such as login, payment and documents, has a threat model and tests of permission that ran this month.\n\nWith each number goes a decision that I need, such as two weeks for the old document service.",
+      "pt-BR": "Eu começo dizendo que nenhum número mostra que um produto é seguro. Números mostram se reagimos bem e se repetimos os nossos erros, e isso já vale uma página.\n\nEu recuso a contagem de achados como meta. No meu exemplo, uma equipe que vende seguros ligou uma ferramenta nova e foi de 12 para 90. Nada piorou, nós só começamos a ver. Se eu prometo menos achados, o jeito fácil é olhar menos.\n\nEu mostro quatro coisas. O tempo entre saber de uma falha séria e ter a correção em produção. Quantas sérias passaram da data que aceitamos, com o nome de quem aceitou. Quais falhas voltaram, ou apareceram em outro lugar com a mesma causa. E quanto da parte crítica, como login, pagamento e documentos, tem um modelo de ameaças e testes de permissão que rodaram neste mês.\n\nCom cada número vai uma decisão de que eu preciso, como duas semanas para o serviço antigo de documentos.",
+      "es": "Empiezo diciendo que ningún número muestra que un producto es seguro. Los números muestran si reaccionamos bien y si repetimos nuestros errores, y eso ya vale una página.\n\nRechazo el conteo de hallazgos como meta. En mi ejemplo, un equipo que vende seguros activó una herramienta nueva y pasó de 12 a 90. Nada empeoró, solo empezamos a ver. Si prometo menos hallazgos, el camino fácil es mirar menos.\n\nMuestro cuatro cosas. El tiempo entre saber de un fallo serio y tener la corrección en producción. Cuántos serios pasaron la fecha que aceptamos, con el nombre de quien la aceptó. Qué fallos volvieron, o aparecieron en otro lugar con la misma causa. Y cuánto de la parte crítica, como login, pago y documentos, tiene un modelo de amenazas y pruebas de permiso que corrieron este mes.\n\nCon cada número va una decisión que necesito, como dos semanas para el servicio viejo de documentos."
+    },
+    "rubric": [
+      {
+        "en": "Says that no number proves that the product is safe.",
+        "pt-BR": "Diz que nenhum número prova que o produto é seguro.",
+        "es": "Dice que ningún número demuestra que el producto es seguro."
+      },
+      {
+        "en": "Explains how a count of findings can mislead.",
+        "pt-BR": "Explica como uma contagem de achados pode enganar.",
+        "es": "Explica cómo un conteo de hallazgos puede engañar."
+      },
+      {
+        "en": "Chooses measures of reaction, repetition and coverage of the critical part.",
+        "pt-BR": "Escolhe medidas de reação, repetição e cobertura da parte crítica.",
+        "es": "Elige medidas de reacción, repetición y cobertura de la parte crítica."
+      },
+      {
+        "en": "Connects each measure to a decision.",
+        "pt-BR": "Liga cada medida a uma decisão.",
+        "es": "Une cada medida a una decisión."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.keeping-less-personal-data",
+      "m01.what-is-worth-protecting"
+    ],
+    "question": {
+      "en": "The product team wants to keep every fact about the customers forever, because it may be useful. How do you discuss it?",
+      "pt-BR": "A equipe de produto quer guardar todo fato sobre os clientes para sempre, porque pode ser útil. Como você discute isso?",
+      "es": "El equipo de producto quiere guardar todo dato de los clientes para siempre, porque puede ser útil. ¿Cómo lo discutes?"
+    },
+    "answer": {
+      "en": "I ask which question they want to answer, because usually the question needs much less than everything. And I bring the other side of the account: what we keep can be copied, asked for by a court, or sent to the wrong person.\n\nIn an app of bicycles, they wanted all the routes of each person, forever, to plan new stations. A route shows where someone lives and at what hour the house is empty. For stations, it was enough to keep the count of trips for each area and hour, and the exact route for thirty days, for complaints. Removing the name is not enough here, because the start and the end of the trip point to the person.\n\nSo I propose a table: each fact, its purpose, who reads it, and when it ends. The deletion is a job that runs and that we test, and it includes the copies in reports and backups. Some facts must stay, such as invoices, and there I ask the legal team, because it depends on the country.",
+      "pt-BR": "Pergunto que pergunta eles querem responder, porque normalmente ela precisa de muito menos do que tudo. E trago o outro lado da conta: o que guardamos pode ser copiado, pedido por um tribunal, ou enviado à pessoa errada.\n\nEm um aplicativo de bicicletas, eles queriam todas as rotas de cada pessoa, para sempre, para planejar estações novas. Uma rota mostra onde alguém mora e a que hora a casa está vazia. Para as estações, bastava guardar a contagem de viagens por área e hora, e a rota exata por trinta dias, para reclamações. Tirar o nome não basta aqui, porque o começo e o fim da viagem apontam para a pessoa.\n\nEntão eu proponho uma tabela: cada fato, o seu propósito, quem o lê, e quando termina. A exclusão é uma tarefa que roda e que nós testamos, e inclui as cópias em relatórios e backups. Alguns fatos precisam ficar, como notas fiscais, e ali eu pergunto ao jurídico, porque depende do país.",
+      "es": "Pregunto qué pregunta quieren responder, porque normalmente necesita mucho menos que todo. Y traigo el otro lado de la cuenta: lo que guardamos puede ser copiado, pedido por un tribunal, o enviado a la persona equivocada.\n\nEn una aplicación de bicicletas, querían todas las rutas de cada persona, para siempre, para planear estaciones nuevas. Una ruta muestra dónde vive alguien y a qué hora la casa está vacía. Para las estaciones, bastaba guardar el conteo de viajes por zona y hora, y la ruta exacta por treinta días, para reclamos. Quitar el nombre no basta aquí, porque el comienzo y el fin del viaje apuntan a la persona.\n\nEntonces propongo una tabla: cada dato, su propósito, quién lo lee, y cuándo termina. El borrado es una tarea que corre y que probamos, e incluye las copias en informes y copias de seguridad. Algunos datos deben quedarse, como las facturas, y ahí pregunto al área legal, porque depende del país."
+    },
+    "rubric": [
+      {
+        "en": "Starts from the question that the data should answer.",
+        "pt-BR": "Começa pela pergunta que os dados deveriam responder.",
+        "es": "Empieza por la pregunta que los datos deberían responder."
+      },
+      {
+        "en": "Shows the concrete harm of keeping, and offers less detail or less time.",
+        "pt-BR": "Mostra o dano concreto de guardar, e oferece menos detalhe ou menos tempo.",
+        "es": "Muestra el daño concreto de guardar, y ofrece menos detalle o menos tiempo."
+      },
+      {
+        "en": "Says why removing the name may not be enough.",
+        "pt-BR": "Diz por que tirar o nome pode não bastar.",
+        "es": "Dice por qué quitar el nombre puede no bastar."
+      },
+      {
+        "en": "Makes the deletion real, with copies, tests and legal exceptions.",
+        "pt-BR": "Torna a exclusão real, com cópias, testes e exceções legais.",
+        "es": "Hace real el borrado, con copias, pruebas y excepciones legales."
+      }
+    ]
+  },
+  {
+    "id": "question-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.changing-a-key-in-use",
+      "m01.trust-boundaries"
+    ],
+    "question": {
+      "en": "A partner company needs to read data of your customers through an API. What do you decide before you give the first key?",
+      "pt-BR": "Uma empresa parceira precisa ler dados dos seus clientes por uma API. O que você decide antes de entregar a primeira chave?",
+      "es": "Una empresa asociada necesita leer datos de tus clientes por una API. ¿Qué decides antes de entregar la primera clave?"
+    },
+    "answer": {
+      "en": "I treat the partner as someone who may be invaded one day, even if I trust the people. So the question is what an attacker with that key would get, and how fast we could stop it.\n\nSay that a clinic for animals sends vaccine records to an insurer. First, the data: only the animals insured there, only the vaccines, and not the address of the owner. That limit lives on our side, tied to the key. Next, the customer: someone must agree with this sharing, and leaving the insurer must close it.\n\nThen the key itself. One for each partner and each environment, kept by us only as a hash, with a way of having two at the same time, so that the change does not stop the service. We try that change before we need it. Reading only, with a limit of requests and an alert for a strange volume.\n\nAnd the people: who receives the call at night, on both sides, how soon they tell us about an incident, and what they delete at the end of the contract.",
+      "pt-BR": "Eu trato o parceiro como alguém que pode ser invadido um dia, mesmo que eu confie nas pessoas. Então a pergunta é o que um atacante com aquela chave conseguiria, e com que rapidez poderíamos pará-lo.\n\nDigamos que uma clínica de animais envia registros de vacinas a uma seguradora. Primeiro, os dados: só os animais segurados ali, só as vacinas, e não o endereço do dono. Esse limite vive do nosso lado, preso à chave. Depois, o cliente: alguém precisa concordar com esse compartilhamento, e sair da seguradora precisa encerrá-lo.\n\nEntão a própria chave. Uma para cada parceiro e cada ambiente, guardada por nós só como hash, com um jeito de ter duas ao mesmo tempo, para que a troca não pare o serviço. Nós experimentamos essa troca antes de precisar dela. Só leitura, com um limite de requisições e um alerta para um volume estranho.\n\nE as pessoas: quem recebe a ligação à noite, dos dois lados, em quanto tempo eles nos avisam de um incidente, e o que apagam no fim do contrato.",
+      "es": "Trato al socio como alguien que puede ser invadido un día, aunque confíe en las personas. Entonces la pregunta es qué conseguiría un atacante con esa clave, y qué tan rápido podríamos detenerlo.\n\nDigamos que una clínica de animales envía registros de vacunas a una aseguradora. Primero, los datos: solo los animales asegurados ahí, solo las vacunas, y no la dirección del dueño. Ese límite vive de nuestro lado, atado a la clave. Después, el cliente: alguien debe aceptar que se comparta, y dejar la aseguradora debe cerrarlo.\n\nLuego la propia clave. Una para cada socio y cada entorno, guardada por nosotros solo como hash, con una forma de tener dos al mismo tiempo, para que el cambio no pare el servicio. Probamos ese cambio antes de necesitarlo. Solo lectura, con un límite de peticiones y una alerta para un volumen extraño.\n\nY las personas: quién recibe la llamada de noche, de los dos lados, qué tan pronto nos avisan de un incidente, y qué borran al final del contrato."
+    },
+    "rubric": [
+      {
+        "en": "Begins from what a stolen key would open.",
+        "pt-BR": "Começa pelo que uma chave roubada abriria.",
+        "es": "Empieza por lo que abriría una clave robada."
+      },
+      {
+        "en": "Limits the data on our own side, by customer and by field.",
+        "pt-BR": "Limita os dados do próprio lado, por cliente e por campo.",
+        "es": "Limita los datos del propio lado, por cliente y por campo."
+      },
+      {
+        "en": "Plans the life of the key: one for each partner, a change without a stop, an end.",
+        "pt-BR": "Planeja a vida da chave: uma para cada parceiro, uma troca sem parada, um fim.",
+        "es": "Planea la vida de la clave: una para cada socio, un cambio sin parada, un fin."
+      },
+      {
+        "en": "Includes alerts, contacts and what happens at the end of the contract.",
+        "pt-BR": "Inclui alertas, contatos e o que acontece no fim do contrato.",
+        "es": "Incluye alertas, contactos y qué pasa al final del contrato."
+      }
+    ]
+  }
+]

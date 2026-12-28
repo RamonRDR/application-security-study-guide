@@ -1,0 +1,62 @@
+{
+  "startProblems": [
+    "test_a_new_header_each_time_does_not_pass_the_limit",
+    "test_a_text_that_is_not_an_address_is_never_used",
+    "test_the_header_of_a_direct_visitor_is_ignored",
+    "test_two_lines_of_the_header_are_one_list",
+    "test_what_the_visitor_wrote_before_the_proxy_is_ignored"
+  ],
+  "defects": [
+    {
+      "name": "the last address is used even when nobody that we know wrote it",
+      "file": "app/address.py",
+      "old": "if peer not in proxies:",
+      "new": "if not forwarded:",
+      "fails": [
+        "test_a_new_header_each_time_does_not_pass_the_limit",
+        "test_the_header_of_a_direct_visitor_is_ignored"
+      ]
+    },
+    {
+      "name": "the second proxy is taken for the visitor",
+      "file": "app/address.py",
+      "old": "        if address not in proxies:\n            return address\n",
+      "new": "        return address\n",
+      "fails": [
+        "test_the_visitor_behind_one_proxy_or_two",
+        "test_what_the_visitor_wrote_before_the_proxy_is_ignored"
+      ]
+    },
+    {
+      "name": "only the first line of the header is read",
+      "file": "app/address.py",
+      "old": "\",\".join(forwarded).split(\",\")",
+      "new": "(forwarded or [\"\"])[0].split(\",\")",
+      "fails": [
+        "test_two_lines_of_the_header_are_one_list"
+      ]
+    },
+    {
+      "name": "the header is never read",
+      "file": "app/address.py",
+      "old": "if peer not in proxies:",
+      "new": "if peer:",
+      "fails": [
+        "test_the_visitor_behind_one_proxy_or_two",
+        "test_two_lines_of_the_header_are_one_list",
+        "test_visitors_behind_the_same_proxy_have_their_own_limits",
+        "test_what_the_visitor_wrote_before_the_proxy_is_ignored"
+      ]
+    },
+    {
+      "name": "a text that is not an address is accepted",
+      "file": "app/address.py",
+      "old": "            address = str(ip_address(text.strip()))\n        except ValueError:\n            return peer",
+      "new": "            address = str(ip_address(text.strip()))\n        except ValueError:\n            return text.strip()",
+      "fails": [
+        "test_a_proxy_that_does_not_say_who_it_serves",
+        "test_a_text_that_is_not_an_address_is_never_used"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,14 @@ Doce categorías, con 100 registros en total. El número de registros de cada ca
 
 [`practice/fixes.json`](../../../../practice/fixes.json) tiene ejemplos de corrección, correctos y equivocados, con los problemas exactos que cada uno debe causar. `scripts/security_smoke.py` los demuestra en CI, y también que toda etapa supera los usos normales.
 
+## Proyectos y evaluaciones
+
+[`practice/exercise.py`](../../../../practice/exercise.py) inicia un proyecto o un desafío en una carpeta nueva y lo comprueba. Copia el trabajo, ejecuta ahí las pruebas fijas del ejercicio y nunca cambia la carpeta del estudiante. `test_attacks.py` intenta el fallo y `test_uses.py` usa el servicio con normalidad, así que una corrección que rompe la función se rechaza. Cuando el ejercicio pide pruebas, también planta defectos y espera que las pruebas del estudiante los detecten. En un documento, solo busca partes abiertas. Ejecuta el código de esa carpeta, así que úsalo solo con tu propio trabajo.
+
+Cada `exercise.json` indica la etapa, cuando hay una, los problemas del inicio y los defectos plantados, con las pruebas que deben fallar. [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) demuestra todo eso. Los archivos equivocados a propósito lo dicen en sus primeras líneas. [`scripts/projects.py`](../../../../scripts/projects.py) compara las páginas de los proyectos con los archivos.
+
+Los archivos de [`assessments`](../../../../assessments/quizzes.json) son la fuente de `quizzes`, `challenges` e `interviews`. Nadie edita esas páginas a mano: `python -m scripts.assessments --write` las crea, y CI rechaza una página diferente. Cada registro tiene un ID que no cambia y al menos una lección.
+
 ## Learning Hub
 
 El consumidor, el lock y los casos negativos llegan en el Sprint 7.

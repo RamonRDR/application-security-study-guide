@@ -1,0 +1,107 @@
+{
+  "startProblems": [
+    "test_a_change_leaves_the_other_people_alone",
+    "test_a_copy_of_the_database_has_no_link",
+    "test_a_link_changes_the_password_once",
+    "test_a_link_stops_after_thirty_minutes",
+    "test_a_link_works_until_the_last_second",
+    "test_a_mailbox_receives_at_most_three_links_that_work",
+    "test_a_short_password_does_not_waste_the_link",
+    "test_every_name_causes_the_same_work_before_the_answer",
+    "test_every_name_receives_the_same_answer",
+    "test_ten_wrong_links_close_both_routes_for_the_address",
+    "test_the_change_cancels_the_other_links_of_the_person",
+    "test_the_change_ends_every_session_of_the_person",
+    "test_the_closed_address_opens_after_fifteen_minutes",
+    "test_the_owner_always_has_a_link_that_works",
+    "test_the_tokens_are_long_and_different",
+    "test_the_whole_way_works",
+    "test_who_asks_in_the_name_of_someone_does_not_lock_the_owner_out",
+    "test_wrong_links_of_one_address_do_not_stop_another"
+  ],
+  "defects": [
+    {
+      "name": "only a name that exists causes work",
+      "file": "app/reset.py",
+      "old": "    db.execute(\"INSERT INTO asked (name) VALUES (?)\", (name,))",
+      "new": "    if db.execute(\"SELECT 1 FROM people WHERE name = ?\", (name,)).fetchone() is None:\n        return\n    db.execute(\"INSERT INTO asked (name) VALUES (?)\", (name,))",
+      "fails": [
+        "test_every_name_causes_the_same_work_before_the_answer"
+      ]
+    },
+    {
+      "name": "a new link cancels the last one",
+      "file": "app/reset.py",
+      "old": "        token = secrets.token_urlsafe(32)",
+      "new": "        db.execute(\"DELETE FROM links WHERE person = ?\", (person[\"id\"],))\n        token = secrets.token_urlsafe(32)",
+      "fails": [
+        "test_a_mailbox_receives_at_most_three_links_that_work",
+        "test_who_asks_in_the_name_of_someone_does_not_lock_the_owner_out"
+      ]
+    },
+    {
+      "name": "the limit of messages lasts longer than the links",
+      "file": "app/reset.py",
+      "old": "DELETE FROM links WHERE expires <= ?\", (now,))",
+      "new": "DELETE FROM links WHERE expires <= ?\", (now - 60 * 60,))",
+      "fails": [
+        "test_the_owner_always_has_a_link_that_works"
+      ]
+    },
+    {
+      "name": "the token is saved as it is",
+      "file": "app/reset.py",
+      "old": "    return hashlib.sha256(token.encode()).hexdigest()",
+      "new": "    return token",
+      "fails": [
+        "test_a_copy_of_the_database_has_no_link"
+      ]
+    },
+    {
+      "name": "the other links of the person go on working",
+      "file": "app/reset.py",
+      "old": "    db.execute(\"DELETE FROM links WHERE person = ?\", (person[\"id\"],))\n",
+      "new": "",
+      "fails": [
+        "test_the_change_cancels_the_other_links_of_the_person"
+      ]
+    },
+    {
+      "name": "the old sessions stay open",
+      "file": "app/reset.py",
+      "old": "    db.execute(\"DELETE FROM sessions WHERE person = ?\", (person[\"id\"],))\n",
+      "new": "",
+      "fails": [
+        "test_the_change_ends_every_session_of_the_person"
+      ]
+    },
+    {
+      "name": "the change ends the sessions of everyone",
+      "file": "app/reset.py",
+      "old": "DELETE FROM sessions WHERE person = ?\", (person[\"id\"],))",
+      "new": "DELETE FROM sessions\")",
+      "fails": [
+        "test_a_change_leaves_the_other_people_alone"
+      ]
+    },
+    {
+      "name": "the wrong links of everyone are counted together",
+      "file": "app/reset.py",
+      "old": " FROM wrong_links WHERE address = ?\", (address,))",
+      "new": " FROM wrong_links\")",
+      "fails": [
+        "test_wrong_links_of_one_address_do_not_stop_another"
+      ]
+    },
+    {
+      "name": "the refusal undoes the count of the wrong link",
+      "file": "app/reset.py",
+      "old": "(address, now))\n        db.commit()\n",
+      "new": "(address, now))\n",
+      "fails": [
+        "test_ten_wrong_links_close_both_routes_for_the_address",
+        "test_the_closed_address_opens_after_fifteen_minutes"
+      ]
+    }
+  ]
+}

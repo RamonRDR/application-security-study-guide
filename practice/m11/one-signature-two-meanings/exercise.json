@@ -1,0 +1,63 @@
+{
+  "startProblems": [
+    "test_a_digit_does_not_move_to_the_amount",
+    "test_a_text_does_not_move_to_the_next_value",
+    "test_a_text_does_not_move_when_the_first_value_ends_with_a_mark",
+    "test_the_signature_of_a_gift_does_not_open_an_invitation",
+    "test_the_signature_of_an_invitation_does_not_open_a_gift"
+  ],
+  "defects": [
+    {
+      "name": "the values are joined with a vertical bar",
+      "file": "app/signing.py",
+      "old": "json.dumps([kind, *values])",
+      "new": "\"|\".join(map(str, [kind, *values]))",
+      "fails": [
+        "test_a_text_does_not_move_to_the_next_value",
+        "test_a_text_does_not_move_when_the_first_value_ends_with_a_mark"
+      ]
+    },
+    {
+      "name": "the kind is not signed",
+      "file": "app/signing.py",
+      "old": "json.dumps([kind, *values])",
+      "new": "json.dumps(values)",
+      "fails": [
+        "test_the_signature_of_a_gift_does_not_open_an_invitation",
+        "test_the_signature_of_an_invitation_does_not_open_a_gift"
+      ]
+    },
+    {
+      "name": "quotes are put around the values by hand",
+      "file": "app/signing.py",
+      "old": "json.dumps([kind, *values])",
+      "new": "kind + \", \".join(f'\"{value}\"' for value in values)",
+      "fails": [
+        "test_a_text_does_not_move_to_the_next_value"
+      ]
+    },
+    {
+      "name": "the values are signed without their order and limits",
+      "file": "app/signing.py",
+      "old": "json.dumps([kind, *values])",
+      "new": "json.dumps([kind, \"\".join(map(str, values))])",
+      "fails": [
+        "test_a_digit_does_not_move_to_the_amount",
+        "test_a_text_does_not_move_to_the_next_value",
+        "test_a_text_does_not_move_when_the_first_value_ends_with_a_mark"
+      ]
+    },
+    {
+      "name": "a text that is not simple is refused",
+      "file": "app/signing.py",
+      "old": "    # JSON marks where",
+      "new": "    if any(mark in str(value) for value in values for mark in \"|\\\"\\\\\\n\"):\n        raise ValueError(\"This text cannot be signed\")\n    # JSON marks where",
+      "fails": [
+        "test_a_gift_opens_with_any_text",
+        "test_a_text_does_not_move_to_the_next_value",
+        "test_a_text_does_not_move_when_the_first_value_ends_with_a_mark",
+        "test_an_invitation_opens_with_any_text"
+      ]
+    }
+  ]
+}

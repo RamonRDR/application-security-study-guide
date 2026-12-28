@@ -1,0 +1,118 @@
+{
+  "startProblems": [
+    "test_a_deleted_document_gives_its_space_back",
+    "test_a_document_of_another_kind_is_refused_and_leaves_nothing",
+    "test_a_name_that_nobody_can_read_is_refused",
+    "test_the_browser_saves_the_document_and_does_not_guess",
+    "test_the_name_never_becomes_a_path",
+    "test_the_name_on_disk_says_nothing_about_the_document",
+    "test_the_name_returns_as_it_was_typed",
+    "test_the_number_of_documents_has_a_limit_for_each_person",
+    "test_the_size_is_counted_while_the_document_arrives",
+    "test_the_space_has_a_limit_for_each_person",
+    "test_two_documents_may_have_the_same_name",
+    "test_two_uploads_at_the_same_time_do_not_pass_the_limit"
+  ],
+  "defects": [
+    {
+      "name": "the name loses only its dots",
+      "file": "app/documents.py",
+      "old": "    stored = secrets.token_hex(16)\n",
+      "new": "    stored = name.replace(\"../\", \"\")\n",
+      "fails": [
+        "test_a_deleted_document_gives_its_space_back",
+        "test_each_person_has_an_own_list_and_an_own_limit",
+        "test_the_name_never_becomes_a_path",
+        "test_the_name_on_disk_says_nothing_about_the_document",
+        "test_the_number_of_documents_has_a_limit_for_each_person",
+        "test_the_space_has_a_limit_for_each_person",
+        "test_two_documents_may_have_the_same_name",
+        "test_two_uploads_at_the_same_time_do_not_pass_the_limit"
+      ]
+    },
+    {
+      "name": "only the end of the name is checked",
+      "file": "app/documents.py",
+      "old": "beginning.startswith(first) and name",
+      "new": "name",
+      "fails": [
+        "test_a_document_of_another_kind_is_refused_and_leaves_nothing"
+      ]
+    },
+    {
+      "name": "only the content is checked",
+      "file": "app/documents.py",
+      "old": "beginning.startswith(first) and name.lower().endswith(ends)",
+      "new": "beginning.startswith(first)",
+      "fails": [
+        "test_a_document_of_another_kind_is_refused_and_leaves_nothing"
+      ]
+    },
+    {
+      "name": "the size is measured after the whole document arrived",
+      "file": "app/documents.py",
+      "old": "        async for piece in request.stream():\n",
+      "new": "        for piece in [await request.body()]:\n",
+      "fails": [
+        "test_the_size_is_counted_while_the_document_arrives"
+      ]
+    },
+    {
+      "name": "the size comes from the header of the visitor",
+      "file": "app/documents.py",
+      "old": "            if size > request.app.state.largest:",
+      "new": "            if int(request.headers.get(\"content-length\", 0)) > request.app.state.largest:",
+      "fails": [
+        "test_the_size_is_counted_while_the_document_arrives"
+      ]
+    },
+    {
+      "name": "the quota is checked only before the document arrives",
+      "file": "app/documents.py",
+      "old": "        check_quota(request, db, person, size)\n",
+      "new": "",
+      "fails": [
+        "test_a_deleted_document_gives_its_space_back",
+        "test_the_space_has_a_limit_for_each_person",
+        "test_two_uploads_at_the_same_time_do_not_pass_the_limit"
+      ]
+    },
+    {
+      "name": "only an expected refusal deletes the file",
+      "file": "app/documents.py",
+      "old": "except BaseException:",
+      "new": "except HTTPException:",
+      "fails": [
+        "test_a_visitor_who_goes_away_leaves_nothing"
+      ]
+    },
+    {
+      "name": "the document opens as a page of the service",
+      "file": "app/documents.py",
+      "old": ", filename=row[\"name\"],",
+      "new": ",",
+      "fails": [
+        "test_the_browser_saves_the_document_and_does_not_guess",
+        "test_the_name_returns_as_it_was_typed"
+      ]
+    },
+    {
+      "name": "a deleted document stays on the disk",
+      "file": "app/documents.py",
+      "old": "    (request.app.state.folder / \"files\" / row[\"stored\"]).unlink(missing_ok=True)\n",
+      "new": "",
+      "fails": [
+        "test_a_deleted_document_gives_its_space_back"
+      ]
+    },
+    {
+      "name": "only the plainest letters are accepted in a name",
+      "file": "app/documents.py",
+      "old": "if not name.isprintable():",
+      "new": "if not name.replace(\" \", \"\").replace(\".\", \"\").isascii() or not name.isprintable():",
+      "fails": [
+        "test_the_name_returns_as_it_was_typed"
+      ]
+    }
+  ]
+}

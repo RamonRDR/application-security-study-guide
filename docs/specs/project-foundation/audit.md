@@ -72,3 +72,17 @@ Checked locally on 2026-12-28 on Linux:
 Known limits of stage 1.0, which the lessons explain: a document is not scanned, a change of price or of profile leaves no event, one address can still try many names, and nobody reads the alerts unless a person or a schedule runs them.
 
 Not verified: the PowerShell commands, which were not run, and the example pipeline on GitHub.
+
+## Sprint 6
+
+Sprint 5 closed on 2026-12-28: PR 6 squashed as `f48f175`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The fixed tests accept the 20 answers of the projects and challenges, and refuse the 20 starts and the 126 planted defects, each with the exact tests expected. CI repeats all of it on Ubuntu, and the answers and starts on Windows.
+- Where the start has a flaw, it was also tried by hand against the running service, before and after the correction. The outputs in the solutions come from these runs. The comments project was opened in Chromium.
+- The tests of simultaneous requests decide the order themselves. Each was run at least 20 times with the same result.
+- The answers of 16 quizzes are proven by running them, and CI repeats this on both systems. The others were reviewed by reading, some with the documentation.
+- The people, companies, logs and addresses are invented. Every attack stays on the machine of the learner.
+
+Not verified: the projects and challenges on a Windows machine, step by step as a learner; CI there runs only their tests. No CSV file was opened in a real spreadsheet. Nobody else has followed a project from start to end, and no external person reviewed the model answers. The hours of each project are estimates. Passing the checker does not prove that a service is safe: each page says what the checker does not see.

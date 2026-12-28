@@ -1,0 +1,125 @@
+{
+  "documents": [
+    "key-change.md"
+  ],
+  "startProblems": [
+    "key-change.md: still has TODO",
+    "test_a_busy_database_makes_the_sender_try_again",
+    "test_a_changed_body_is_refused",
+    "test_a_field_that_we_do_not_know_changes_nothing",
+    "test_a_notice_changes_the_payment",
+    "test_a_notice_repeated_after_three_days_is_counted_once",
+    "test_a_notice_that_comes_before_the_payment_is_sent_again_and_works",
+    "test_a_notice_without_a_good_signature_is_refused",
+    "test_a_repeated_notice_is_counted_once",
+    "test_no_notice_is_lost_while_the_key_changes",
+    "test_the_clocks_may_differ_by_five_minutes",
+    "test_the_last_status_is_the_one_of_the_highest_sequence",
+    "test_the_service_does_not_start_without_good_keys"
+  ],
+  "defects": [
+    {
+      "name": "the JSON is written again before the signature",
+      "file": "app/notices.py",
+      "old": "    body = await request.body()\n",
+      "new": "    import json\n    body = json.dumps(json.loads(await request.body())).encode()\n",
+      "fails": [
+        "test_a_busy_database_makes_the_sender_try_again",
+        "test_a_changed_body_is_refused",
+        "test_a_field_that_we_do_not_know_changes_nothing",
+        "test_a_notice_changes_the_payment",
+        "test_a_notice_repeated_after_three_days_is_counted_once",
+        "test_a_notice_that_comes_before_the_payment_is_sent_again_and_works",
+        "test_a_repeated_notice_is_counted_once",
+        "test_a_signed_text_without_the_agreed_form_is_not_sent_again",
+        "test_an_unknown_status_is_not_sent_again",
+        "test_no_notice_is_lost_while_the_key_changes",
+        "test_the_clocks_may_differ_by_five_minutes",
+        "test_the_last_status_is_the_one_of_the_highest_sequence"
+      ]
+    },
+    {
+      "name": "only the first key is tried",
+      "file": "app/notices.py",
+      "old": "for key in request.app.state.keys]",
+      "new": "for key in request.app.state.keys[:1]]",
+      "fails": [
+        "test_no_notice_is_lost_while_the_key_changes"
+      ]
+    },
+    {
+      "name": "a time in the future is accepted",
+      "file": "app/notices.py",
+      "old": "abs(request.app.state.clock() - int(moment)) > TOLERANCE",
+      "new": "request.app.state.clock() - int(moment) > TOLERANCE",
+      "fails": [
+        "test_a_notice_far_from_now_is_refused"
+      ]
+    },
+    {
+      "name": "the identifiers are forgotten after ten minutes",
+      "file": "app/notices.py",
+      "old": "    new = db.execute(",
+      "new": "    db.execute(\"DELETE FROM notices WHERE at < ?\", (int(request.app.state.clock()) - 600,))\n    new = db.execute(",
+      "fails": [
+        "test_a_notice_repeated_after_three_days_is_counted_once"
+      ]
+    },
+    {
+      "name": "the identifier is saved before the change",
+      "file": "app/notices.py",
+      "old": "        return {\"result\": \"repeated\"}\n",
+      "new": "        return {\"result\": \"repeated\"}\n    db.commit()\n",
+      "fails": [
+        "test_a_notice_that_comes_before_the_payment_is_sent_again_and_works"
+      ]
+    },
+    {
+      "name": "a repeated notice is refused",
+      "file": "app/notices.py",
+      "old": "        return {\"result\": \"repeated\"}\n",
+      "new": "        raise HTTPException(409, \"Repeated\")\n",
+      "fails": [
+        "test_a_notice_repeated_after_three_days_is_counted_once",
+        "test_a_repeated_notice_is_counted_once",
+        "test_no_notice_is_lost_while_the_key_changes"
+      ]
+    },
+    {
+      "name": "the last notice to arrive wins",
+      "file": "app/notices.py",
+      "old": "CASE WHEN :sequence > sequence THEN :status ELSE status END",
+      "new": ":status",
+      "fails": [
+        "test_the_last_status_is_the_one_of_the_highest_sequence"
+      ]
+    },
+    {
+      "name": "a late notice is thrown away with its money",
+      "file": "app/notices.py",
+      "old": "MAX(sequence, :sequence) WHERE id = :payment\"\"\", notice.model_dump())\n",
+      "new": "MAX(sequence, :sequence) WHERE id = :payment AND :sequence > sequence\"\"\", notice.model_dump())\n    if done.rowcount == 0 and db.execute(\"SELECT 1 FROM payments WHERE id = ?\", (notice.payment,)).fetchone():\n        return {\"result\": \"late\"}\n",
+      "fails": [
+        "test_the_last_status_is_the_one_of_the_highest_sequence"
+      ]
+    },
+    {
+      "name": "a payment that is not known yet is refused for ever",
+      "file": "app/notices.py",
+      "old": "HTTPException(503, \"This",
+      "new": "HTTPException(404, \"This",
+      "fails": [
+        "test_a_notice_that_comes_before_the_payment_is_sent_again_and_works"
+      ]
+    },
+    {
+      "name": "the service starts without a key",
+      "file": "app/main.py",
+      "old": "if not 1 <= len(keys) <= 2 or min(map(len, keys)) < 32:",
+      "new": "if len(keys) > 2:",
+      "fails": [
+        "test_the_service_does_not_start_without_good_keys"
+      ]
+    }
+  ]
+}
