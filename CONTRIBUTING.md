@@ -12,6 +12,13 @@ You need Python 3.12 and Git. These use only the standard library:
 
 ```bash
 python scripts/validate.py
+python -m scripts.validate_curriculum
 python -m unittest discover -s tests -v
+```
+
+To test Stockgate and run its attacks on your machine, install the locked packages in a virtual environment:
+
+```bash
+python -m pip install --require-hashes -r stockgate/requirements/dev.txt
 python -m scripts.security_smoke
 ```

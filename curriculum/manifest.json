@@ -1,0 +1,3357 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "application-security-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceEntries": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started",
+        "pt-BR": "Primeiros passos",
+        "es": "Primeros pasos"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.what-is-application-security",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What Application Security Is",
+            "pt-BR": "O que é segurança de aplicações",
+            "es": "Qué es la seguridad de aplicaciones"
+          },
+          "objectives": {
+            "en": [
+              "Tell a flaw, a threat and a risk apart with one example of each"
+            ],
+            "pt-BR": [
+              "Diferenciar falha, ameaça e risco com um exemplo de cada"
+            ],
+            "es": [
+              "Diferenciar fallo, amenaza y riesgo con un ejemplo de cada uno"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/what-is-application-security/README.md",
+            "pt-BR": "modules/m00/what-is-application-security/README.pt-BR.md",
+            "es": "modules/m00/what-is-application-security/README.es.md"
+          }
+        },
+        {
+          "id": "m00.permission-and-limits",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Permission and Limits",
+            "pt-BR": "Permissão e limites",
+            "es": "Permiso y límites"
+          },
+          "objectives": {
+            "en": [
+              "Decide what you may test, with whose permission and where to stop"
+            ],
+            "pt-BR": [
+              "Decidir o que você pode testar, com a permissão de quem e onde parar"
+            ],
+            "es": [
+              "Decidir qué puedes probar, con el permiso de quién y dónde parar"
+            ]
+          },
+          "prerequisites": [
+            "m00.what-is-application-security"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/permission-and-limits/README.md",
+            "pt-BR": "modules/m00/permission-and-limits/README.pt-BR.md",
+            "es": "modules/m00/permission-and-limits/README.es.md"
+          }
+        },
+        {
+          "id": "m00.the-stockgate-portal",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "The Stockgate Portal",
+            "pt-BR": "O portal Stockgate",
+            "es": "El portal Stockgate"
+          },
+          "objectives": {
+            "en": [
+              "Find your way around the stages of Stockgate and its list of planted flaws"
+            ],
+            "pt-BR": [
+              "Encontrar-se nas etapas do Stockgate e na lista de falhas plantadas"
+            ],
+            "es": [
+              "Orientarte en las etapas de Stockgate y en su lista de fallos plantados"
+            ]
+          },
+          "prerequisites": [
+            "m00.permission-and-limits"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/the-stockgate-portal/README.md",
+            "pt-BR": "modules/m00/the-stockgate-portal/README.pt-BR.md",
+            "es": "modules/m00/the-stockgate-portal/README.es.md"
+          }
+        },
+        {
+          "id": "m00.preparing-the-environment",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Preparing the Environment",
+            "pt-BR": "Preparar o ambiente",
+            "es": "Preparar el entorno"
+          },
+          "objectives": {
+            "en": [
+              "Install the locked packages and run the portal only on your machine"
+            ],
+            "pt-BR": [
+              "Instalar os pacotes travados e executar o portal só na sua máquina"
+            ],
+            "es": [
+              "Instalar los paquetes bloqueados y ejecutar el portal solo en tu equipo"
+            ]
+          },
+          "prerequisites": [
+            "m00.the-stockgate-portal"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/preparing-the-environment/README.md",
+            "pt-BR": "modules/m00/preparing-the-environment/README.pt-BR.md",
+            "es": "modules/m00/preparing-the-environment/README.es.md"
+          }
+        },
+        {
+          "id": "m00.following-a-request",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Following a Request",
+            "pt-BR": "Seguir uma requisição",
+            "es": "Seguir una petición"
+          },
+          "objectives": {
+            "en": [
+              "Follow one request from the form to the database and mark each point that trusts its input"
+            ],
+            "pt-BR": [
+              "Seguir uma requisição do formulário ao banco e marcar cada ponto que confia na entrada"
+            ],
+            "es": [
+              "Seguir una petición del formulario a la base de datos y marcar cada punto que confía en la entrada"
+            ]
+          },
+          "prerequisites": [
+            "m00.preparing-the-environment"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/following-a-request/README.md",
+            "pt-BR": "modules/m00/following-a-request/README.pt-BR.md",
+            "es": "modules/m00/following-a-request/README.es.md"
+          }
+        },
+        {
+          "id": "m00.your-first-security-test",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Security Test",
+            "pt-BR": "Seu primeiro teste de segurança",
+            "es": "Tu primera prueba de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Write a test that fails while a flaw is open and passes when it is closed"
+            ],
+            "pt-BR": [
+              "Escrever um teste que falha com a falha aberta e passa quando ela é corrigida"
+            ],
+            "es": [
+              "Escribir una prueba que falla mientras el fallo está abierto y pasa cuando se corrige"
+            ]
+          },
+          "prerequisites": [
+            "m00.following-a-request"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/your-first-security-test/README.md",
+            "pt-BR": "modules/m00/your-first-security-test/README.pt-BR.md",
+            "es": "modules/m00/your-first-security-test/README.es.md"
+          }
+        },
+        {
+          "id": "m00.prove-fix-and-check",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Prove, Fix and Check",
+            "pt-BR": "Provar, corrigir e conferir",
+            "es": "Demostrar, corregir y comprobar"
+          },
+          "objectives": {
+            "en": [
+              "Prove a flaw, fix its cause and check that the portal still works"
+            ],
+            "pt-BR": [
+              "Provar uma falha, corrigir a causa e conferir que o portal continua funcionando"
+            ],
+            "es": [
+              "Demostrar un fallo, corregir su causa y comprobar que el portal sigue funcionando"
+            ]
+          },
+          "prerequisites": [
+            "m00.your-first-security-test"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/prove-fix-and-check/README.md",
+            "pt-BR": "modules/m00/prove-fix-and-check/README.pt-BR.md",
+            "es": "modules/m00/prove-fix-and-check/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Threat Modeling",
+        "pt-BR": "Modelagem de ameaças",
+        "es": "Modelado de amenazas"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.what-is-worth-protecting",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What Is Worth Protecting",
+            "pt-BR": "O que vale proteger",
+            "es": "Qué vale la pena proteger"
+          },
+          "objectives": {
+            "en": [
+              "List what the portal protects and what each loss would cost"
+            ],
+            "pt-BR": [
+              "Listar o que o portal protege e quanto custaria cada perda"
+            ],
+            "es": [
+              "Enumerar lo que protege el portal y cuánto costaría cada pérdida"
+            ]
+          },
+          "prerequisites": [
+            "m00.prove-fix-and-check"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/what-is-worth-protecting/README.md",
+            "pt-BR": "modules/m01/what-is-worth-protecting/README.pt-BR.md",
+            "es": "modules/m01/what-is-worth-protecting/README.es.md"
+          }
+        },
+        {
+          "id": "m01.who-would-attack",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Who Would Attack",
+            "pt-BR": "Quem atacaria",
+            "es": "Quién atacaría"
+          },
+          "objectives": {
+            "en": [
+              "Describe possible attackers by what they want and what they can already do"
+            ],
+            "pt-BR": [
+              "Descrever possíveis atacantes pelo que querem e pelo que já conseguem fazer"
+            ],
+            "es": [
+              "Describir posibles atacantes por lo que quieren y lo que ya pueden hacer"
+            ]
+          },
+          "prerequisites": [
+            "m01.what-is-worth-protecting"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/who-would-attack/README.md",
+            "pt-BR": "modules/m01/who-would-attack/README.pt-BR.md",
+            "es": "modules/m01/who-would-attack/README.es.md"
+          }
+        },
+        {
+          "id": "m01.drawing-the-data-flow",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Drawing the Data Flow",
+            "pt-BR": "Desenhar o fluxo de dados",
+            "es": "Dibujar el flujo de datos"
+          },
+          "objectives": {
+            "en": [
+              "Draw the people, processes, stores and connections of a system"
+            ],
+            "pt-BR": [
+              "Desenhar as pessoas, os processos, os armazenamentos e as conexões de um sistema"
+            ],
+            "es": [
+              "Dibujar las personas, los procesos, los almacenes y las conexiones de un sistema"
+            ]
+          },
+          "prerequisites": [
+            "m01.who-would-attack"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/drawing-the-data-flow/README.md",
+            "pt-BR": "modules/m01/drawing-the-data-flow/README.pt-BR.md",
+            "es": "modules/m01/drawing-the-data-flow/README.es.md"
+          }
+        },
+        {
+          "id": "m01.trust-boundaries",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Trust Boundaries",
+            "pt-BR": "Fronteiras de confiança",
+            "es": "Fronteras de confianza"
+          },
+          "objectives": {
+            "en": [
+              "Mark where data passes from someone you do not control to someone you do"
+            ],
+            "pt-BR": [
+              "Marcar onde os dados passam de quem você não controla para quem você controla"
+            ],
+            "es": [
+              "Marcar dónde pasan los datos de quien no controlas a quien sí controlas"
+            ]
+          },
+          "prerequisites": [
+            "m01.drawing-the-data-flow"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/trust-boundaries/README.md",
+            "pt-BR": "modules/m01/trust-boundaries/README.pt-BR.md",
+            "es": "modules/m01/trust-boundaries/README.es.md"
+          }
+        },
+        {
+          "id": "m01.finding-threats-with-stride",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Finding Threats with STRIDE",
+            "pt-BR": "Encontrar ameaças com STRIDE",
+            "es": "Encontrar amenazas con STRIDE"
+          },
+          "objectives": {
+            "en": [
+              "Ask the six STRIDE questions at each boundary and write down the threats"
+            ],
+            "pt-BR": [
+              "Fazer as seis perguntas do STRIDE em cada fronteira e anotar as ameaças"
+            ],
+            "es": [
+              "Hacer las seis preguntas de STRIDE en cada frontera y anotar las amenazas"
+            ]
+          },
+          "prerequisites": [
+            "m01.trust-boundaries"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/finding-threats-with-stride/README.md",
+            "pt-BR": "modules/m01/finding-threats-with-stride/README.pt-BR.md",
+            "es": "modules/m01/finding-threats-with-stride/README.es.md"
+          }
+        },
+        {
+          "id": "m01.ordering-by-risk",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Ordering by Risk",
+            "pt-BR": "Ordenar por risco",
+            "es": "Ordenar por riesgo"
+          },
+          "objectives": {
+            "en": [
+              "Order threats by impact and ease of attack, with the reason in writing"
+            ],
+            "pt-BR": [
+              "Ordenar as ameaças pelo impacto e pela facilidade do ataque, com o motivo por escrito"
+            ],
+            "es": [
+              "Ordenar las amenazas por impacto y facilidad de ataque, con el motivo por escrito"
+            ]
+          },
+          "prerequisites": [
+            "m01.finding-threats-with-stride"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/ordering-by-risk/README.md",
+            "pt-BR": "modules/m01/ordering-by-risk/README.pt-BR.md",
+            "es": "modules/m01/ordering-by-risk/README.es.md"
+          }
+        },
+        {
+          "id": "m01.security-requirements",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Security Requirements",
+            "pt-BR": "Requisitos de segurança",
+            "es": "Requisitos de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Turn a threat into a requirement that a test can check"
+            ],
+            "pt-BR": [
+              "Transformar uma ameaça em um requisito que um teste consiga conferir"
+            ],
+            "es": [
+              "Convertir una amenaza en un requisito que una prueba pueda comprobar"
+            ]
+          },
+          "prerequisites": [
+            "m01.ordering-by-risk"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/security-requirements/README.md",
+            "pt-BR": "modules/m01/security-requirements/README.pt-BR.md",
+            "es": "modules/m01/security-requirements/README.es.md"
+          }
+        },
+        {
+          "id": "m01.keeping-the-model-alive",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Keeping the Model Alive",
+            "pt-BR": "Manter o modelo atualizado",
+            "es": "Mantener el modelo al día"
+          },
+          "objectives": {
+            "en": [
+              "Update the threat model when a change adds an entry, a store or a partner"
+            ],
+            "pt-BR": [
+              "Atualizar o modelo de ameaças quando uma mudança traz uma entrada, um armazenamento ou um parceiro"
+            ],
+            "es": [
+              "Actualizar el modelo de amenazas cuando un cambio añade una entrada, un almacén o un socio"
+            ]
+          },
+          "prerequisites": [
+            "m01.security-requirements"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/keeping-the-model-alive/README.md",
+            "pt-BR": "modules/m01/keeping-the-model-alive/README.pt-BR.md",
+            "es": "modules/m01/keeping-the-model-alive/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Input & Injection",
+        "pt-BR": "Entradas e injeção",
+        "es": "Entradas e inyección"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.data-that-becomes-code",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Data That Becomes Code",
+            "pt-BR": "Dados que viram código",
+            "es": "Datos que se convierten en código"
+          },
+          "objectives": {
+            "en": [
+              "Recognize the shape that every injection shares"
+            ],
+            "pt-BR": [
+              "Reconhecer a forma que toda injeção tem em comum"
+            ],
+            "es": [
+              "Reconocer la forma que comparten todas las inyecciones"
+            ]
+          },
+          "prerequisites": [
+            "m01.keeping-the-model-alive"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/data-that-becomes-code/README.md",
+            "pt-BR": "modules/m02/data-that-becomes-code/README.pt-BR.md",
+            "es": "modules/m02/data-that-becomes-code/README.es.md"
+          }
+        },
+        {
+          "id": "m02.validating-at-the-border",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Validating at the Border",
+            "pt-BR": "Validar na fronteira",
+            "es": "Validar en la frontera"
+          },
+          "objectives": {
+            "en": [
+              "Accept only the expected form and say what validation does not solve"
+            ],
+            "pt-BR": [
+              "Aceitar só a forma esperada e dizer o que a validação não resolve"
+            ],
+            "es": [
+              "Aceptar solo la forma esperada y decir qué no resuelve la validación"
+            ]
+          },
+          "prerequisites": [
+            "m02.data-that-becomes-code"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/validating-at-the-border/README.md",
+            "pt-BR": "modules/m02/validating-at-the-border/README.pt-BR.md",
+            "es": "modules/m02/validating-at-the-border/README.es.md"
+          }
+        },
+        {
+          "id": "m02.sql-injection-in-the-portal",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "SQL Injection in the Portal",
+            "pt-BR": "Injeção de SQL no portal",
+            "es": "Inyección de SQL en el portal"
+          },
+          "objectives": {
+            "en": [
+              "Prove and close the injection in the search, including the parts that cannot be parameters"
+            ],
+            "pt-BR": [
+              "Provar e corrigir a injeção na busca, inclusive nas partes que não podem ser parâmetros"
+            ],
+            "es": [
+              "Demostrar y corregir la inyección en la búsqueda, incluidas las partes que no pueden ser parámetros"
+            ]
+          },
+          "prerequisites": [
+            "m02.validating-at-the-border"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/sql-injection-in-the-portal/README.md",
+            "pt-BR": "modules/m02/sql-injection-in-the-portal/README.pt-BR.md",
+            "es": "modules/m02/sql-injection-in-the-portal/README.es.md"
+          }
+        },
+        {
+          "id": "m02.running-system-commands",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Running System Commands",
+            "pt-BR": "Executar comandos do sistema",
+            "es": "Ejecutar comandos del sistema"
+          },
+          "objectives": {
+            "en": [
+              "Call another program without a shell and without letting an input become an option"
+            ],
+            "pt-BR": [
+              "Chamar outro programa sem shell e sem deixar uma entrada virar opção"
+            ],
+            "es": [
+              "Llamar a otro programa sin shell y sin dejar que una entrada se convierta en opción"
+            ]
+          },
+          "prerequisites": [
+            "m02.sql-injection-in-the-portal"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/running-system-commands/README.md",
+            "pt-BR": "modules/m02/running-system-commands/README.pt-BR.md",
+            "es": "modules/m02/running-system-commands/README.es.md"
+          }
+        },
+        {
+          "id": "m02.templates-from-users",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Templates from Users",
+            "pt-BR": "Templates vindos de usuários",
+            "es": "Plantillas que vienen de usuarios"
+          },
+          "objectives": {
+            "en": [
+              "Let a person customize a text without letting the text run"
+            ],
+            "pt-BR": [
+              "Deixar uma pessoa personalizar um texto sem deixar o texto executar"
+            ],
+            "es": [
+              "Permitir que una persona personalice un texto sin que el texto se ejecute"
+            ]
+          },
+          "prerequisites": [
+            "m02.running-system-commands"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/templates-from-users/README.md",
+            "pt-BR": "modules/m02/templates-from-users/README.pt-BR.md",
+            "es": "modules/m02/templates-from-users/README.es.md"
+          }
+        },
+        {
+          "id": "m02.unsafe-deserialization",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Unsafe Deserialization",
+            "pt-BR": "Desserialização insegura",
+            "es": "Deserialización insegura"
+          },
+          "objectives": {
+            "en": [
+              "Replace a format that can run code with one that carries only data"
+            ],
+            "pt-BR": [
+              "Trocar um formato que pode executar código por um que só carrega dados"
+            ],
+            "es": [
+              "Sustituir un formato que puede ejecutar código por uno que solo lleva datos"
+            ]
+          },
+          "prerequisites": [
+            "m02.templates-from-users"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/unsafe-deserialization/README.md",
+            "pt-BR": "modules/m02/unsafe-deserialization/README.pt-BR.md",
+            "es": "modules/m02/unsafe-deserialization/README.es.md"
+          }
+        },
+        {
+          "id": "m02.slow-regular-expressions",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Slow Regular Expressions",
+            "pt-BR": "Expressões regulares lentas",
+            "es": "Expresiones regulares lentas"
+          },
+          "objectives": {
+            "en": [
+              "Measure an expression that one short input can block and rewrite it"
+            ],
+            "pt-BR": [
+              "Medir uma expressão que uma entrada curta consegue travar e reescrevê-la"
+            ],
+            "es": [
+              "Medir una expresión que una entrada corta puede bloquear y reescribirla"
+            ]
+          },
+          "prerequisites": [
+            "m02.unsafe-deserialization"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/slow-regular-expressions/README.md",
+            "pt-BR": "modules/m02/slow-regular-expressions/README.pt-BR.md",
+            "es": "modules/m02/slow-regular-expressions/README.es.md"
+          }
+        },
+        {
+          "id": "m02.errors-that-say-too-much",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Errors That Say Too Much",
+            "pt-BR": "Erros que falam demais",
+            "es": "Errores que hablan de más"
+          },
+          "objectives": {
+            "en": [
+              "Give the visitor a short error and keep the details where the team can find them"
+            ],
+            "pt-BR": [
+              "Dar ao visitante um erro curto e guardar os detalhes onde a equipe os encontra"
+            ],
+            "es": [
+              "Dar al visitante un error corto y guardar los detalles donde el equipo los encuentre"
+            ]
+          },
+          "prerequisites": [
+            "m02.slow-regular-expressions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/errors-that-say-too-much/README.md",
+            "pt-BR": "modules/m02/errors-that-say-too-much/README.pt-BR.md",
+            "es": "modules/m02/errors-that-say-too-much/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Identity & Sessions",
+        "pt-BR": "Identidade e sessões",
+        "es": "Identidad y sesiones"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.limiting-password-guesses",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Limiting Password Guesses",
+            "pt-BR": "Limitar tentativas de senha",
+            "es": "Limitar los intentos de contraseña"
+          },
+          "objectives": {
+            "en": [
+              "Slow down guesses without letting an attacker lock out the real owner"
+            ],
+            "pt-BR": [
+              "Frear as tentativas sem deixar um atacante bloquear o dono da conta"
+            ],
+            "es": [
+              "Frenar los intentos sin dejar que un atacante bloquee al dueño de la cuenta"
+            ]
+          },
+          "prerequisites": [
+            "m02.errors-that-say-too-much"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/limiting-password-guesses/README.md",
+            "pt-BR": "modules/m03/limiting-password-guesses/README.pt-BR.md",
+            "es": "modules/m03/limiting-password-guesses/README.es.md"
+          }
+        },
+        {
+          "id": "m03.passwords-people-can-use",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Passwords People Can Use",
+            "pt-BR": "Senhas que as pessoas conseguem usar",
+            "es": "Contraseñas que la gente puede usar"
+          },
+          "objectives": {
+            "en": [
+              "Write a password rule based on length and known leaks, not on symbols"
+            ],
+            "pt-BR": [
+              "Escrever uma regra de senha baseada em tamanho e vazamentos conhecidos, não em símbolos"
+            ],
+            "es": [
+              "Escribir una regla de contraseñas basada en longitud y filtraciones conocidas, no en símbolos"
+            ]
+          },
+          "prerequisites": [
+            "m03.limiting-password-guesses"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/passwords-people-can-use/README.md",
+            "pt-BR": "modules/m03/passwords-people-can-use/README.pt-BR.md",
+            "es": "modules/m03/passwords-people-can-use/README.es.md"
+          }
+        },
+        {
+          "id": "m03.session-identifiers",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Session Identifiers",
+            "pt-BR": "Identificadores de sessão",
+            "es": "Identificadores de sesión"
+          },
+          "objectives": {
+            "en": [
+              "Replace a predictable session with a random one and renew it at login"
+            ],
+            "pt-BR": [
+              "Trocar uma sessão previsível por uma aleatória e renová-la no login"
+            ],
+            "es": [
+              "Sustituir una sesión predecible por una aleatoria y renovarla al iniciar sesión"
+            ]
+          },
+          "prerequisites": [
+            "m03.passwords-people-can-use"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/session-identifiers/README.md",
+            "pt-BR": "modules/m03/session-identifiers/README.pt-BR.md",
+            "es": "modules/m03/session-identifiers/README.es.md"
+          }
+        },
+        {
+          "id": "m03.protecting-the-session-cookie",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Protecting the Session Cookie",
+            "pt-BR": "Proteger o cookie de sessão",
+            "es": "Proteger la cookie de sesión"
+          },
+          "objectives": {
+            "en": [
+              "Choose each cookie attribute by the attack that it stops"
+            ],
+            "pt-BR": [
+              "Escolher cada atributo do cookie pelo ataque que ele impede"
+            ],
+            "es": [
+              "Elegir cada atributo de la cookie por el ataque que evita"
+            ]
+          },
+          "prerequisites": [
+            "m03.session-identifiers"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/protecting-the-session-cookie/README.md",
+            "pt-BR": "modules/m03/protecting-the-session-cookie/README.pt-BR.md",
+            "es": "modules/m03/protecting-the-session-cookie/README.es.md"
+          }
+        },
+        {
+          "id": "m03.ending-a-session",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Ending a Session",
+            "pt-BR": "Encerrar uma sessão",
+            "es": "Terminar una sesión"
+          },
+          "objectives": {
+            "en": [
+              "End a session on the server at logout, on expiry and after a password change"
+            ],
+            "pt-BR": [
+              "Encerrar a sessão no servidor no logout, no vencimento e depois da troca de senha"
+            ],
+            "es": [
+              "Terminar la sesión en el servidor al salir, al vencer y después de cambiar la contraseña"
+            ]
+          },
+          "prerequisites": [
+            "m03.protecting-the-session-cookie"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/ending-a-session/README.md",
+            "pt-BR": "modules/m03/ending-a-session/README.pt-BR.md",
+            "es": "modules/m03/ending-a-session/README.es.md"
+          }
+        },
+        {
+          "id": "m03.safe-password-reset",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Safe Password Reset",
+            "pt-BR": "Recuperação de senha segura",
+            "es": "Recuperación segura de contraseña"
+          },
+          "objectives": {
+            "en": [
+              "Build a reset with a random code that expires, works once and reveals nothing"
+            ],
+            "pt-BR": [
+              "Montar uma recuperação com código aleatório que vence, vale uma vez e não revela nada"
+            ],
+            "es": [
+              "Crear una recuperación con un código aleatorio que vence, sirve una vez y no revela nada"
+            ]
+          },
+          "prerequisites": [
+            "m03.ending-a-session"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/safe-password-reset/README.md",
+            "pt-BR": "modules/m03/safe-password-reset/README.pt-BR.md",
+            "es": "modules/m03/safe-password-reset/README.es.md"
+          }
+        },
+        {
+          "id": "m03.a-second-factor",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "A Second Factor",
+            "pt-BR": "Um segundo fator",
+            "es": "Un segundo factor"
+          },
+          "objectives": {
+            "en": [
+              "Add time-based codes to the login and explain which attacks still pass"
+            ],
+            "pt-BR": [
+              "Acrescentar códigos temporários ao login e explicar que ataques ainda passam"
+            ],
+            "es": [
+              "Añadir códigos temporales al inicio de sesión y explicar qué ataques aún pasan"
+            ]
+          },
+          "prerequisites": [
+            "m03.safe-password-reset"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/a-second-factor/README.md",
+            "pt-BR": "modules/m03/a-second-factor/README.pt-BR.md",
+            "es": "modules/m03/a-second-factor/README.es.md"
+          }
+        },
+        {
+          "id": "m03.mistakes-with-jwt",
+          "moduleId": "M03",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Common Mistakes with JWT",
+            "pt-BR": "Erros comuns com JWT",
+            "es": "Errores comunes con JWT"
+          },
+          "objectives": {
+            "en": [
+              "Find the checks missing from a token validation and decide when a session is the better choice"
+            ],
+            "pt-BR": [
+              "Encontrar as conferências que faltam na validação de um token e decidir quando uma sessão é melhor"
+            ],
+            "es": [
+              "Encontrar las comprobaciones que faltan al validar un token y decidir cuándo conviene más una sesión"
+            ]
+          },
+          "prerequisites": [
+            "m03.a-second-factor"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/mistakes-with-jwt/README.md",
+            "pt-BR": "modules/m03/mistakes-with-jwt/README.pt-BR.md",
+            "es": "modules/m03/mistakes-with-jwt/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Access Control",
+        "pt-BR": "Controle de acesso",
+        "es": "Control de acceso"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.the-order-of-someone-else",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "The Order of Someone Else",
+            "pt-BR": "O pedido de outra pessoa",
+            "es": "El pedido de otra persona"
+          },
+          "objectives": {
+            "en": [
+              "Prove that a login is not a permission and check the owner of each order"
+            ],
+            "pt-BR": [
+              "Provar que login não é permissão e conferir o dono de cada pedido"
+            ],
+            "es": [
+              "Demostrar que iniciar sesión no es tener permiso y comprobar el dueño de cada pedido"
+            ]
+          },
+          "prerequisites": [
+            "m03.mistakes-with-jwt"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/the-order-of-someone-else/README.md",
+            "pt-BR": "modules/m04/the-order-of-someone-else/README.pt-BR.md",
+            "es": "modules/m04/the-order-of-someone-else/README.es.md"
+          }
+        },
+        {
+          "id": "m04.functions-hidden-by-the-menu",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Functions Hidden by the Menu",
+            "pt-BR": "Funções que só o menu esconde",
+            "es": "Funciones que solo oculta el menú"
+          },
+          "objectives": {
+            "en": [
+              "Protect a function on the server, not only by hiding its link"
+            ],
+            "pt-BR": [
+              "Proteger uma função no servidor, não só escondendo o link"
+            ],
+            "es": [
+              "Proteger una función en el servidor, no solo ocultando su enlace"
+            ]
+          },
+          "prerequisites": [
+            "m04.the-order-of-someone-else"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/functions-hidden-by-the-menu/README.md",
+            "pt-BR": "modules/m04/functions-hidden-by-the-menu/README.pt-BR.md",
+            "es": "modules/m04/functions-hidden-by-the-menu/README.es.md"
+          }
+        },
+        {
+          "id": "m04.fields-nobody-should-send",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Fields Nobody Should Send",
+            "pt-BR": "Campos que ninguém deveria enviar",
+            "es": "Campos que nadie debería enviar"
+          },
+          "objectives": {
+            "en": [
+              "List the fields that each form may change and the ones that each answer may show"
+            ],
+            "pt-BR": [
+              "Listar os campos que cada formulário pode mudar e os que cada resposta pode mostrar"
+            ],
+            "es": [
+              "Enumerar los campos que cada formulario puede cambiar y los que cada respuesta puede mostrar"
+            ]
+          },
+          "prerequisites": [
+            "m04.functions-hidden-by-the-menu"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/fields-nobody-should-send/README.md",
+            "pt-BR": "modules/m04/fields-nobody-should-send/README.pt-BR.md",
+            "es": "modules/m04/fields-nobody-should-send/README.es.md"
+          }
+        },
+        {
+          "id": "m04.separating-companies",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Separating Companies",
+            "pt-BR": "Separar as empresas",
+            "es": "Separar las empresas"
+          },
+          "objectives": {
+            "en": [
+              "Put the company in every query so that forgetting it is hard"
+            ],
+            "pt-BR": [
+              "Colocar a empresa em toda consulta, de modo que seja difícil esquecê-la"
+            ],
+            "es": [
+              "Incluir la empresa en cada consulta, de modo que sea difícil olvidarla"
+            ]
+          },
+          "prerequisites": [
+            "m04.fields-nobody-should-send"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/separating-companies/README.md",
+            "pt-BR": "modules/m04/separating-companies/README.pt-BR.md",
+            "es": "modules/m04/separating-companies/README.es.md"
+          }
+        },
+        {
+          "id": "m04.one-place-to-decide",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "One Place to Decide",
+            "pt-BR": "Um só lugar para decidir",
+            "es": "Un solo lugar para decidir"
+          },
+          "objectives": {
+            "en": [
+              "Move the scattered permission checks to one policy that refuses by default"
+            ],
+            "pt-BR": [
+              "Levar as conferências de permissão espalhadas para uma política que recusa por padrão"
+            ],
+            "es": [
+              "Llevar las comprobaciones de permiso dispersas a una política que rechaza por defecto"
+            ]
+          },
+          "prerequisites": [
+            "m04.separating-companies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/one-place-to-decide/README.md",
+            "pt-BR": "modules/m04/one-place-to-decide/README.pt-BR.md",
+            "es": "modules/m04/one-place-to-decide/README.es.md"
+          }
+        },
+        {
+          "id": "m04.abusing-a-business-rule",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Abusing a Business Rule",
+            "pt-BR": "Abusar de uma regra de negócio",
+            "es": "Abusar de una regla de negocio"
+          },
+          "objectives": {
+            "en": [
+              "Find a valid request that breaks the business and protect each change of state"
+            ],
+            "pt-BR": [
+              "Encontrar uma requisição válida que quebra o negócio e proteger cada mudança de estado"
+            ],
+            "es": [
+              "Encontrar una petición válida que rompe el negocio y proteger cada cambio de estado"
+            ]
+          },
+          "prerequisites": [
+            "m04.one-place-to-decide"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/abusing-a-business-rule/README.md",
+            "pt-BR": "modules/m04/abusing-a-business-rule/README.pt-BR.md",
+            "es": "modules/m04/abusing-a-business-rule/README.es.md"
+          }
+        },
+        {
+          "id": "m04.testing-every-role",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing Every Role",
+            "pt-BR": "Testar cada papel",
+            "es": "Probar cada rol"
+          },
+          "objectives": {
+            "en": [
+              "Generate the tests from a table of roles and routes and catch a new route without a rule"
+            ],
+            "pt-BR": [
+              "Gerar os testes a partir de uma tabela de papéis e rotas e perceber uma rota nova sem regra"
+            ],
+            "es": [
+              "Generar las pruebas a partir de una tabla de roles y rutas y detectar una ruta nueva sin regla"
+            ]
+          },
+          "prerequisites": [
+            "m04.abusing-a-business-rule"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/testing-every-role/README.md",
+            "pt-BR": "modules/m04/testing-every-role/README.pt-BR.md",
+            "es": "modules/m04/testing-every-role/README.es.md"
+          }
+        },
+        {
+          "id": "m04.reviewing-access-control",
+          "moduleId": "M04",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing Access Control",
+            "pt-BR": "Revisar o controle de acesso",
+            "es": "Revisar el control de acceso"
+          },
+          "objectives": {
+            "en": [
+              "Review the permissions of a service and report each finding with its evidence"
+            ],
+            "pt-BR": [
+              "Revisar as permissões de um serviço e relatar cada achado com a evidência"
+            ],
+            "es": [
+              "Revisar los permisos de un servicio e informar cada hallazgo con su evidencia"
+            ]
+          },
+          "prerequisites": [
+            "m04.testing-every-role"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/reviewing-access-control/README.md",
+            "pt-BR": "modules/m04/reviewing-access-control/README.pt-BR.md",
+            "es": "modules/m04/reviewing-access-control/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Browser Defenses",
+        "pt-BR": "Defesas do navegador",
+        "es": "Defensas del navegador"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.what-the-browser-trusts",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What the Browser Trusts",
+            "pt-BR": "No que o navegador confia",
+            "es": "En qué confía el navegador"
+          },
+          "objectives": {
+            "en": [
+              "Explain what an origin is and what the browser sends without asking"
+            ],
+            "pt-BR": [
+              "Explicar o que é uma origem e o que o navegador envia sem perguntar"
+            ],
+            "es": [
+              "Explicar qué es un origen y qué envía el navegador sin preguntar"
+            ]
+          },
+          "prerequisites": [
+            "m04.reviewing-access-control"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/what-the-browser-trusts/README.md",
+            "pt-BR": "modules/m05/what-the-browser-trusts/README.pt-BR.md",
+            "es": "modules/m05/what-the-browser-trusts/README.es.md"
+          }
+        },
+        {
+          "id": "m05.scripts-in-a-comment",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Scripts in a Comment",
+            "pt-BR": "Scripts em um comentário",
+            "es": "Scripts en un comentario"
+          },
+          "objectives": {
+            "en": [
+              "Prove stored XSS and escape each value for the place where it appears"
+            ],
+            "pt-BR": [
+              "Provar um XSS armazenado e escapar cada valor para o lugar em que aparece"
+            ],
+            "es": [
+              "Demostrar un XSS almacenado y escapar cada valor para el lugar donde aparece"
+            ]
+          },
+          "prerequisites": [
+            "m05.what-the-browser-trusts"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/scripts-in-a-comment/README.md",
+            "pt-BR": "modules/m05/scripts-in-a-comment/README.pt-BR.md",
+            "es": "modules/m05/scripts-in-a-comment/README.es.md"
+          }
+        },
+        {
+          "id": "m05.content-security-policy",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Content Security Policy",
+            "pt-BR": "Política de conteúdo (CSP)",
+            "es": "Política de contenido (CSP)"
+          },
+          "objectives": {
+            "en": [
+              "Write a policy that stops a script even when the escaping fails"
+            ],
+            "pt-BR": [
+              "Escrever uma política que barra um script mesmo quando o escape falha"
+            ],
+            "es": [
+              "Escribir una política que detiene un script aunque falle el escape"
+            ]
+          },
+          "prerequisites": [
+            "m05.scripts-in-a-comment"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/content-security-policy/README.md",
+            "pt-BR": "modules/m05/content-security-policy/README.pt-BR.md",
+            "es": "modules/m05/content-security-policy/README.es.md"
+          }
+        },
+        {
+          "id": "m05.forms-from-another-site",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Forms from Another Site",
+            "pt-BR": "Formulários de outro site",
+            "es": "Formularios de otro sitio"
+          },
+          "objectives": {
+            "en": [
+              "Prove a CSRF and refuse forms that did not come from the portal"
+            ],
+            "pt-BR": [
+              "Provar um CSRF e recusar formulários que não vieram do portal"
+            ],
+            "es": [
+              "Demostrar un CSRF y rechazar formularios que no vienen del portal"
+            ]
+          },
+          "prerequisites": [
+            "m05.content-security-policy"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/forms-from-another-site/README.md",
+            "pt-BR": "modules/m05/forms-from-another-site/README.pt-BR.md",
+            "es": "modules/m05/forms-from-another-site/README.es.md"
+          }
+        },
+        {
+          "id": "m05.cors-without-holes",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "CORS without Holes",
+            "pt-BR": "CORS sem brechas",
+            "es": "CORS sin agujeros"
+          },
+          "objectives": {
+            "en": [
+              "Find the CORS settings that open private data to any site"
+            ],
+            "pt-BR": [
+              "Encontrar as configurações de CORS que abrem dados privados a qualquer site"
+            ],
+            "es": [
+              "Encontrar las configuraciones de CORS que abren datos privados a cualquier sitio"
+            ]
+          },
+          "prerequisites": [
+            "m05.forms-from-another-site"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/cors-without-holes/README.md",
+            "pt-BR": "modules/m05/cors-without-holes/README.pt-BR.md",
+            "es": "modules/m05/cors-without-holes/README.es.md"
+          }
+        },
+        {
+          "id": "m05.pages-inside-pages",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Pages inside Pages",
+            "pt-BR": "Páginas dentro de páginas",
+            "es": "Páginas dentro de páginas"
+          },
+          "objectives": {
+            "en": [
+              "Stop another site from showing the portal inside its own page"
+            ],
+            "pt-BR": [
+              "Impedir que outro site mostre o portal dentro da própria página"
+            ],
+            "es": [
+              "Evitar que otro sitio muestre el portal dentro de su propia página"
+            ]
+          },
+          "prerequisites": [
+            "m05.cors-without-holes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/pages-inside-pages/README.md",
+            "pt-BR": "modules/m05/pages-inside-pages/README.pt-BR.md",
+            "es": "modules/m05/pages-inside-pages/README.es.md"
+          }
+        },
+        {
+          "id": "m05.headers-with-a-reason",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Headers with a Reason",
+            "pt-BR": "Cabeçalhos com motivo",
+            "es": "Encabezados con motivo"
+          },
+          "objectives": {
+            "en": [
+              "Choose the security headers of a service and test that every answer has them"
+            ],
+            "pt-BR": [
+              "Escolher os cabeçalhos de segurança de um serviço e testar que toda resposta os tem"
+            ],
+            "es": [
+              "Elegir los encabezados de seguridad de un servicio y probar que toda respuesta los tiene"
+            ]
+          },
+          "prerequisites": [
+            "m05.pages-inside-pages"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/headers-with-a-reason/README.md",
+            "pt-BR": "modules/m05/headers-with-a-reason/README.pt-BR.md",
+            "es": "modules/m05/headers-with-a-reason/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Cryptography & Secrets",
+        "pt-BR": "Criptografia e segredos",
+        "es": "Criptografía y secretos"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.choosing-the-right-tool",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Hash, Signature or Encryption",
+            "pt-BR": "Hash, assinatura ou cifra",
+            "es": "Hash, firma o cifrado"
+          },
+          "objectives": {
+            "en": [
+              "Choose between hash, signature and encryption by the question to be answered"
+            ],
+            "pt-BR": [
+              "Escolher entre hash, assinatura e cifra pela pergunta que precisa ser respondida"
+            ],
+            "es": [
+              "Elegir entre hash, firma y cifrado según la pregunta que hay que responder"
+            ]
+          },
+          "prerequisites": [
+            "m05.headers-with-a-reason"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/choosing-the-right-tool/README.md",
+            "pt-BR": "modules/m06/choosing-the-right-tool/README.pt-BR.md",
+            "es": "modules/m06/choosing-the-right-tool/README.es.md"
+          }
+        },
+        {
+          "id": "m06.upgrading-stored-passwords",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Upgrading Stored Passwords",
+            "pt-BR": "Atualizar senhas guardadas",
+            "es": "Actualizar contraseñas guardadas"
+          },
+          "objectives": {
+            "en": [
+              "Move stored passwords to a slow hash without asking everyone for a new one"
+            ],
+            "pt-BR": [
+              "Levar as senhas guardadas para um hash lento sem pedir uma nova a todos"
+            ],
+            "es": [
+              "Llevar las contraseñas guardadas a un hash lento sin pedir una nueva a todos"
+            ]
+          },
+          "prerequisites": [
+            "m06.choosing-the-right-tool"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/upgrading-stored-passwords/README.md",
+            "pt-BR": "modules/m06/upgrading-stored-passwords/README.pt-BR.md",
+            "es": "modules/m06/upgrading-stored-passwords/README.es.md"
+          }
+        },
+        {
+          "id": "m06.numbers-nobody-can-guess",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Numbers Nobody Can Guess",
+            "pt-BR": "Números que ninguém adivinha",
+            "es": "Números que nadie adivina"
+          },
+          "objectives": {
+            "en": [
+              "Tell a random number for a game from a random number for a secret"
+            ],
+            "pt-BR": [
+              "Diferenciar um número aleatório para um jogo de um para um segredo"
+            ],
+            "es": [
+              "Diferenciar un número aleatorio para un juego de uno para un secreto"
+            ]
+          },
+          "prerequisites": [
+            "m06.upgrading-stored-passwords"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/numbers-nobody-can-guess/README.md",
+            "pt-BR": "modules/m06/numbers-nobody-can-guess/README.pt-BR.md",
+            "es": "modules/m06/numbers-nobody-can-guess/README.es.md"
+          }
+        },
+        {
+          "id": "m06.checking-the-other-side",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Checking the Other Side",
+            "pt-BR": "Conferir o outro lado",
+            "es": "Comprobar el otro lado"
+          },
+          "objectives": {
+            "en": [
+              "Keep certificate checks on in a client and explain what is lost without them"
+            ],
+            "pt-BR": [
+              "Manter a conferência de certificados ligada em um cliente e explicar o que se perde sem ela"
+            ],
+            "es": [
+              "Mantener activa la comprobación de certificados en un cliente y explicar qué se pierde sin ella"
+            ]
+          },
+          "prerequisites": [
+            "m06.numbers-nobody-can-guess"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/checking-the-other-side/README.md",
+            "pt-BR": "modules/m06/checking-the-other-side/README.pt-BR.md",
+            "es": "modules/m06/checking-the-other-side/README.es.md"
+          }
+        },
+        {
+          "id": "m06.changing-a-key-in-use",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Changing a Key in Use",
+            "pt-BR": "Trocar uma chave em uso",
+            "es": "Cambiar una clave en uso"
+          },
+          "objectives": {
+            "en": [
+              "Replace a key in steps so that no valid request is refused"
+            ],
+            "pt-BR": [
+              "Trocar uma chave em passos, sem recusar nenhuma requisição válida"
+            ],
+            "es": [
+              "Sustituir una clave por pasos, sin rechazar ninguna petición válida"
+            ]
+          },
+          "prerequisites": [
+            "m06.checking-the-other-side"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/changing-a-key-in-use/README.md",
+            "pt-BR": "modules/m06/changing-a-key-in-use/README.pt-BR.md",
+            "es": "modules/m06/changing-a-key-in-use/README.es.md"
+          }
+        },
+        {
+          "id": "m06.a-secret-in-the-history",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "A Secret in the History",
+            "pt-BR": "Um segredo no histórico",
+            "es": "Un secreto en el historial"
+          },
+          "objectives": {
+            "en": [
+              "Find a secret in the code and in the Git history and act in the right order"
+            ],
+            "pt-BR": [
+              "Encontrar um segredo no código e no histórico do Git e agir na ordem certa"
+            ],
+            "es": [
+              "Encontrar un secreto en el código y en el historial de Git y actuar en el orden correcto"
+            ]
+          },
+          "prerequisites": [
+            "m06.changing-a-key-in-use"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/a-secret-in-the-history/README.md",
+            "pt-BR": "modules/m06/a-secret-in-the-history/README.pt-BR.md",
+            "es": "modules/m06/a-secret-in-the-history/README.es.md"
+          }
+        },
+        {
+          "id": "m06.keeping-less-personal-data",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Keeping Less Personal Data",
+            "pt-BR": "Guardar menos dados pessoais",
+            "es": "Guardar menos datos personales"
+          },
+          "objectives": {
+            "en": [
+              "Decide which personal data to keep, for how long and who may see it"
+            ],
+            "pt-BR": [
+              "Decidir que dados pessoais guardar, por quanto tempo e quem pode vê-los"
+            ],
+            "es": [
+              "Decidir qué datos personales guardar, durante cuánto tiempo y quién puede verlos"
+            ]
+          },
+          "prerequisites": [
+            "m06.a-secret-in-the-history"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/keeping-less-personal-data/README.md",
+            "pt-BR": "modules/m06/keeping-less-personal-data/README.pt-BR.md",
+            "es": "modules/m06/keeping-less-personal-data/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Files & Integrations",
+        "pt-BR": "Arquivos e integrações",
+        "es": "Archivos e integraciones"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m07.receiving-files",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Receiving Files",
+            "pt-BR": "Receber arquivos",
+            "es": "Recibir archivos"
+          },
+          "objectives": {
+            "en": [
+              "Accept documents by content and size, and never open them as pages"
+            ],
+            "pt-BR": [
+              "Aceitar documentos pelo conteúdo e pelo tamanho e nunca abri-los como páginas"
+            ],
+            "es": [
+              "Aceptar documentos por contenido y tamaño, y no abrirlos nunca como páginas"
+            ]
+          },
+          "prerequisites": [
+            "m06.keeping-less-personal-data"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/receiving-files/README.md",
+            "pt-BR": "modules/m07/receiving-files/README.pt-BR.md",
+            "es": "modules/m07/receiving-files/README.es.md"
+          }
+        },
+        {
+          "id": "m07.paths-that-escape",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Paths That Escape",
+            "pt-BR": "Caminhos que escapam",
+            "es": "Rutas que escapan"
+          },
+          "objectives": {
+            "en": [
+              "Prove a path that leaves the folder and keep every file inside it"
+            ],
+            "pt-BR": [
+              "Provar um caminho que sai da pasta e manter todo arquivo dentro dela"
+            ],
+            "es": [
+              "Demostrar una ruta que sale de la carpeta y mantener cada archivo dentro de ella"
+            ]
+          },
+          "prerequisites": [
+            "m07.receiving-files"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/paths-that-escape/README.md",
+            "pt-BR": "modules/m07/paths-that-escape/README.pt-BR.md",
+            "es": "modules/m07/paths-that-escape/README.es.md"
+          }
+        },
+        {
+          "id": "m07.archives-and-their-contents",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Archives and Their Contents",
+            "pt-BR": "Arquivos compactados",
+            "es": "Archivos comprimidos"
+          },
+          "objectives": {
+            "en": [
+              "Limit the size, the number and the paths of the files inside an archive"
+            ],
+            "pt-BR": [
+              "Limitar o tamanho, a quantidade e os caminhos dos arquivos dentro de um compactado"
+            ],
+            "es": [
+              "Limitar el tamaño, la cantidad y las rutas de los archivos dentro de un comprimido"
+            ]
+          },
+          "prerequisites": [
+            "m07.paths-that-escape"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/archives-and-their-contents/README.md",
+            "pt-BR": "modules/m07/archives-and-their-contents/README.pt-BR.md",
+            "es": "modules/m07/archives-and-their-contents/README.es.md"
+          }
+        },
+        {
+          "id": "m07.addresses-from-visitors",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Addresses from Visitors",
+            "pt-BR": "Endereços vindos de visitantes",
+            "es": "Direcciones que vienen de visitantes"
+          },
+          "objectives": {
+            "en": [
+              "Prove an SSRF and see why refusing a list of bad addresses is not enough"
+            ],
+            "pt-BR": [
+              "Provar um SSRF e ver por que recusar uma lista de endereços ruins não basta"
+            ],
+            "es": [
+              "Demostrar un SSRF y ver por qué no basta con rechazar una lista de direcciones malas"
+            ]
+          },
+          "prerequisites": [
+            "m07.archives-and-their-contents"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/addresses-from-visitors/README.md",
+            "pt-BR": "modules/m07/addresses-from-visitors/README.pt-BR.md",
+            "es": "modules/m07/addresses-from-visitors/README.es.md"
+          }
+        },
+        {
+          "id": "m07.a-safe-outgoing-client",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "A Safe Outgoing Client",
+            "pt-BR": "Um cliente externo seguro",
+            "es": "Un cliente externo seguro"
+          },
+          "objectives": {
+            "en": [
+              "Allow only known partners, check the address in use and limit time, size and redirects"
+            ],
+            "pt-BR": [
+              "Permitir só parceiros conhecidos, conferir o endereço usado e limitar tempo, tamanho e redirecionamentos"
+            ],
+            "es": [
+              "Permitir solo socios conocidos, comprobar la dirección usada y limitar tiempo, tamaño y redirecciones"
+            ]
+          },
+          "prerequisites": [
+            "m07.addresses-from-visitors"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/a-safe-outgoing-client/README.md",
+            "pt-BR": "modules/m07/a-safe-outgoing-client/README.pt-BR.md",
+            "es": "modules/m07/a-safe-outgoing-client/README.es.md"
+          }
+        },
+        {
+          "id": "m07.signed-webhooks",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Signed Webhooks",
+            "pt-BR": "Webhooks assinados",
+            "es": "Webhooks firmados"
+          },
+          "objectives": {
+            "en": [
+              "Accept a notice only when it is signed, recent and new"
+            ],
+            "pt-BR": [
+              "Aceitar um aviso só quando ele é assinado, recente e novo"
+            ],
+            "es": [
+              "Aceptar un aviso solo cuando está firmado, es reciente y es nuevo"
+            ]
+          },
+          "prerequisites": [
+            "m07.a-safe-outgoing-client"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/signed-webhooks/README.md",
+            "pt-BR": "modules/m07/signed-webhooks/README.pt-BR.md",
+            "es": "modules/m07/signed-webhooks/README.es.md"
+          }
+        },
+        {
+          "id": "m07.limits-on-expensive-work",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Limits on Expensive Work",
+            "pt-BR": "Limites para o trabalho caro",
+            "es": "Límites para el trabajo costoso"
+          },
+          "objectives": {
+            "en": [
+              "Find the request that costs the most and limit it before it stops the service"
+            ],
+            "pt-BR": [
+              "Encontrar a requisição que mais custa e limitá-la antes que ela pare o serviço"
+            ],
+            "es": [
+              "Encontrar la petición que más cuesta y limitarla antes de que detenga el servicio"
+            ]
+          },
+          "prerequisites": [
+            "m07.signed-webhooks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/limits-on-expensive-work/README.md",
+            "pt-BR": "modules/m07/limits-on-expensive-work/README.pt-BR.md",
+            "es": "modules/m07/limits-on-expensive-work/README.es.md"
+          }
+        },
+        {
+          "id": "m07.failing-safely",
+          "moduleId": "M07",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Failing Safely",
+            "pt-BR": "Falhar com segurança",
+            "es": "Fallar de forma segura"
+          },
+          "objectives": {
+            "en": [
+              "Make the service refuse, and not allow, when a check cannot be made"
+            ],
+            "pt-BR": [
+              "Fazer o serviço recusar, e não permitir, quando uma conferência não pode ser feita"
+            ],
+            "es": [
+              "Hacer que el servicio rechace, y no permita, cuando no se puede hacer una comprobación"
+            ]
+          },
+          "prerequisites": [
+            "m07.limits-on-expensive-work"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/failing-safely/README.md",
+            "pt-BR": "modules/m07/failing-safely/README.pt-BR.md",
+            "es": "modules/m07/failing-safely/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Verification & Response",
+        "pt-BR": "Verificação e resposta",
+        "es": "Verificación y respuesta"
+      },
+      "prerequisites": [
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m08.tools-that-read-code",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Tools That Read Code",
+            "pt-BR": "Ferramentas que leem código",
+            "es": "Herramientas que leen código"
+          },
+          "objectives": {
+            "en": [
+              "Run a code scanner and tell its real findings from its silence"
+            ],
+            "pt-BR": [
+              "Executar um analisador de código e separar o que ele acha do que ele não vê"
+            ],
+            "es": [
+              "Ejecutar un analizador de código y separar lo que encuentra de lo que no ve"
+            ]
+          },
+          "prerequisites": [
+            "m07.failing-safely"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/tools-that-read-code/README.md",
+            "pt-BR": "modules/m08/tools-that-read-code/README.pt-BR.md",
+            "es": "modules/m08/tools-that-read-code/README.es.md"
+          }
+        },
+        {
+          "id": "m08.packages-you-depend-on",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Packages You Depend On",
+            "pt-BR": "Pacotes de que você depende",
+            "es": "Paquetes de los que dependes"
+          },
+          "objectives": {
+            "en": [
+              "Check the packages for known flaws and decide what to update first"
+            ],
+            "pt-BR": [
+              "Conferir se os pacotes têm falhas conhecidas e decidir o que atualizar primeiro"
+            ],
+            "es": [
+              "Comprobar si los paquetes tienen fallos conocidos y decidir qué actualizar primero"
+            ]
+          },
+          "prerequisites": [
+            "m08.tools-that-read-code"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/packages-you-depend-on/README.md",
+            "pt-BR": "modules/m08/packages-you-depend-on/README.pt-BR.md",
+            "es": "modules/m08/packages-you-depend-on/README.es.md"
+          }
+        },
+        {
+          "id": "m08.a-list-of-components",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "A List of Components",
+            "pt-BR": "Uma lista de componentes",
+            "es": "Una lista de componentes"
+          },
+          "objectives": {
+            "en": [
+              "Produce an SBOM and use it to answer whether a new flaw affects you"
+            ],
+            "pt-BR": [
+              "Gerar um SBOM e usá-lo para responder se uma falha nova afeta você"
+            ],
+            "es": [
+              "Generar un SBOM y usarlo para responder si un fallo nuevo te afecta"
+            ]
+          },
+          "prerequisites": [
+            "m08.packages-you-depend-on"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/a-list-of-components/README.md",
+            "pt-BR": "modules/m08/a-list-of-components/README.pt-BR.md",
+            "es": "modules/m08/a-list-of-components/README.es.md"
+          }
+        },
+        {
+          "id": "m08.security-checks-in-the-pipeline",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Security Checks in the Pipeline",
+            "pt-BR": "Verificações de segurança no pipeline",
+            "es": "Comprobaciones de seguridad en el pipeline"
+          },
+          "objectives": {
+            "en": [
+              "Choose which security checks stop a change and which only inform"
+            ],
+            "pt-BR": [
+              "Escolher que verificações de segurança barram uma mudança e quais só informam"
+            ],
+            "es": [
+              "Elegir qué comprobaciones de seguridad detienen un cambio y cuáles solo informan"
+            ]
+          },
+          "prerequisites": [
+            "m08.a-list-of-components"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/security-checks-in-the-pipeline/README.md",
+            "pt-BR": "modules/m08/security-checks-in-the-pipeline/README.pt-BR.md",
+            "es": "modules/m08/security-checks-in-the-pipeline/README.es.md"
+          }
+        },
+        {
+          "id": "m08.events-worth-an-alert",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Events Worth an Alert",
+            "pt-BR": "Eventos que merecem alerta",
+            "es": "Eventos que merecen una alerta"
+          },
+          "objectives": {
+            "en": [
+              "Record security events without secrets and raise an alert that someone will read"
+            ],
+            "pt-BR": [
+              "Registrar eventos de segurança sem segredos e criar um alerta que alguém vai ler"
+            ],
+            "es": [
+              "Registrar eventos de seguridad sin secretos y crear una alerta que alguien leerá"
+            ]
+          },
+          "prerequisites": [
+            "m08.security-checks-in-the-pipeline"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/events-worth-an-alert/README.md",
+            "pt-BR": "modules/m08/events-worth-an-alert/README.pt-BR.md",
+            "es": "modules/m08/events-worth-an-alert/README.es.md"
+          }
+        },
+        {
+          "id": "m08.receiving-a-report",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Receiving a Report",
+            "pt-BR": "Receber o aviso de uma falha",
+            "es": "Recibir el aviso de un fallo"
+          },
+          "objectives": {
+            "en": [
+              "Publish how to report a flaw and answer the person who found one"
+            ],
+            "pt-BR": [
+              "Publicar como avisar sobre uma falha e responder a quem encontrou uma"
+            ],
+            "es": [
+              "Publicar cómo avisar de un fallo y responder a quien encontró uno"
+            ]
+          },
+          "prerequisites": [
+            "m08.events-worth-an-alert"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/receiving-a-report/README.md",
+            "pt-BR": "modules/m08/receiving-a-report/README.pt-BR.md",
+            "es": "modules/m08/receiving-a-report/README.es.md"
+          }
+        },
+        {
+          "id": "m08.responding-to-an-incident",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Responding to an Incident",
+            "pt-BR": "Responder a um incidente",
+            "es": "Responder a un incidente"
+          },
+          "objectives": {
+            "en": [
+              "Contain an incident, keep the evidence and write a report without blame"
+            ],
+            "pt-BR": [
+              "Conter um incidente, guardar as evidências e escrever um relatório sem culpados"
+            ],
+            "es": [
+              "Contener un incidente, guardar las evidencias y escribir un informe sin culpables"
+            ]
+          },
+          "prerequisites": [
+            "m08.receiving-a-report"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/responding-to-an-incident/README.md",
+            "pt-BR": "modules/m08/responding-to-an-incident/README.pt-BR.md",
+            "es": "modules/m08/responding-to-an-incident/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M08"
+      ],
+      "entries": [
+        {
+          "id": "m09.search-without-injection",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Search without Injection",
+            "pt-BR": "Busca sem injeção",
+            "es": "Búsqueda sin inyección"
+          },
+          "objectives": {
+            "en": [
+              "Prove and close the SQL injection in the search of a small catalog"
+            ],
+            "pt-BR": [
+              "Provar e corrigir a injeção de SQL na busca de um catálogo pequeno"
+            ],
+            "es": [
+              "Demostrar y corregir la inyección de SQL en la búsqueda de un catálogo pequeño"
+            ]
+          },
+          "prerequisites": [
+            "m02.sql-injection-in-the-portal"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/search-without-injection/README.md",
+            "pt-BR": "projects/search-without-injection/README.pt-BR.md",
+            "es": "projects/search-without-injection/README.es.md"
+          }
+        },
+        {
+          "id": "m09.orders-only-for-their-owner",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Orders Only for Their Owner",
+            "pt-BR": "Pedidos só para o dono",
+            "es": "Pedidos solo para su dueño"
+          },
+          "objectives": {
+            "en": [
+              "Make every route of an order service check who owns the order"
+            ],
+            "pt-BR": [
+              "Fazer cada rota de um serviço de pedidos conferir quem é o dono do pedido"
+            ],
+            "es": [
+              "Hacer que cada ruta de un servicio de pedidos compruebe quién es el dueño del pedido"
+            ]
+          },
+          "prerequisites": [
+            "m04.the-order-of-someone-else"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/orders-only-for-their-owner/README.md",
+            "pt-BR": "projects/orders-only-for-their-owner/README.pt-BR.md",
+            "es": "projects/orders-only-for-their-owner/README.es.md"
+          }
+        },
+        {
+          "id": "m09.comments-without-scripts",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Comments without Scripts",
+            "pt-BR": "Comentários sem scripts",
+            "es": "Comentarios sin scripts"
+          },
+          "objectives": {
+            "en": [
+              "Show comments as text in every place of a page and add a policy as a second defense"
+            ],
+            "pt-BR": [
+              "Mostrar comentários como texto em todos os lugares de uma página e acrescentar uma política como segunda defesa"
+            ],
+            "es": [
+              "Mostrar comentarios como texto en todos los lugares de una página y añadir una política como segunda defensa"
+            ]
+          },
+          "prerequisites": [
+            "m05.content-security-policy"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/comments-without-scripts/README.md",
+            "pt-BR": "projects/comments-without-scripts/README.pt-BR.md",
+            "es": "projects/comments-without-scripts/README.es.md"
+          }
+        },
+        {
+          "id": "m09.password-reset-service",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Password Reset Service",
+            "pt-BR": "Serviço de recuperação de senha",
+            "es": "Servicio de recuperación de contraseña"
+          },
+          "objectives": {
+            "en": [
+              "Build a password reset that resists guessing, reuse and discovery of names"
+            ],
+            "pt-BR": [
+              "Construir uma recuperação de senha que resiste a adivinhação, reuso e descoberta de nomes"
+            ],
+            "es": [
+              "Construir una recuperación de contraseña que resiste la adivinación, la reutilización y el descubrimiento de nombres"
+            ]
+          },
+          "prerequisites": [
+            "m03.safe-password-reset",
+            "m06.numbers-nobody-can-guess"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/password-reset-service/README.md",
+            "pt-BR": "projects/password-reset-service/README.pt-BR.md",
+            "es": "projects/password-reset-service/README.es.md"
+          }
+        },
+        {
+          "id": "m09.document-upload",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Document Upload",
+            "pt-BR": "Envio de documentos",
+            "es": "Envío de documentos"
+          },
+          "objectives": {
+            "en": [
+              "Receive, keep and deliver documents without trusting their name, type or size"
+            ],
+            "pt-BR": [
+              "Receber, guardar e entregar documentos sem confiar no nome, no tipo ou no tamanho deles"
+            ],
+            "es": [
+              "Recibir, guardar y entregar documentos sin confiar en su nombre, tipo o tamaño"
+            ]
+          },
+          "prerequisites": [
+            "m07.receiving-files",
+            "m07.paths-that-escape"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/document-upload/README.md",
+            "pt-BR": "projects/document-upload/README.pt-BR.md",
+            "es": "projects/document-upload/README.es.md"
+          }
+        },
+        {
+          "id": "m09.signed-webhook-receiver",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Signed Webhook Receiver",
+            "pt-BR": "Receptor de webhook assinado",
+            "es": "Receptor de webhook firmado"
+          },
+          "objectives": {
+            "en": [
+              "Receive signed notices, refuse old and repeated ones and change the key without losing any"
+            ],
+            "pt-BR": [
+              "Receber avisos assinados, recusar os antigos e os repetidos e trocar a chave sem perder nenhum"
+            ],
+            "es": [
+              "Recibir avisos firmados, rechazar los antiguos y los repetidos y cambiar la clave sin perder ninguno"
+            ]
+          },
+          "prerequisites": [
+            "m07.signed-webhooks",
+            "m06.changing-a-key-in-use"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/signed-webhook-receiver/README.md",
+            "pt-BR": "projects/signed-webhook-receiver/README.pt-BR.md",
+            "es": "projects/signed-webhook-receiver/README.es.md"
+          }
+        },
+        {
+          "id": "m09.inherited-service-review",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Inherited Service Review",
+            "pt-BR": "Revisão de um serviço herdado",
+            "es": "Revisión de un servicio heredado"
+          },
+          "objectives": {
+            "en": [
+              "Review a service that you did not write, report its flaws by risk and fix the worst ones"
+            ],
+            "pt-BR": [
+              "Revisar um serviço que você não escreveu, relatar as falhas por risco e corrigir as piores"
+            ],
+            "es": [
+              "Revisar un servicio que no escribiste, informar sus fallos por riesgo y corregir los peores"
+            ]
+          },
+          "prerequisites": [
+            "m01.ordering-by-risk",
+            "m08.tools-that-read-code"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/inherited-service-review/README.md",
+            "pt-BR": "projects/inherited-service-review/README.pt-BR.md",
+            "es": "projects/inherited-service-review/README.es.md"
+          }
+        },
+        {
+          "id": "m09.incident-from-alert-to-report",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Incident, from Alert to Report",
+            "pt-BR": "Incidente, do alerta ao relatório",
+            "es": "Incidente, de la alerta al informe"
+          },
+          "objectives": {
+            "en": [
+              "Rebuild an attack from the logs, contain it, close the flaw and write the report"
+            ],
+            "pt-BR": [
+              "Reconstruir um ataque pelos logs, contê-lo, corrigir a falha e escrever o relatório"
+            ],
+            "es": [
+              "Reconstruir un ataque a partir de los logs, contenerlo, corregir el fallo y escribir el informe"
+            ]
+          },
+          "prerequisites": [
+            "m08.responding-to-an-incident"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/incident-from-alert-to-report/README.md",
+            "pt-BR": "projects/incident-from-alert-to-report/README.pt-BR.md",
+            "es": "projects/incident-from-alert-to-report/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "Security Reference",
+        "pt-BR": "Referência de segurança",
+        "es": "Referencia de seguridad"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m10.threats-and-risk",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Threats and Risk",
+            "pt-BR": "Ameaças e risco",
+            "es": "Amenazas y riesgo"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Threats and Risk category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Ameaças e risco por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Amenazas y riesgo por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/threats-and-risk/README.md",
+            "pt-BR": "reference/threats-and-risk/README.pt-BR.md",
+            "es": "reference/threats-and-risk/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.injection-defenses",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Injection Defenses",
+            "pt-BR": "Defesas contra injeção",
+            "es": "Defensas contra inyección"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Injection Defenses category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Defesas contra injeção por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Defensas contra inyección por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/injection-defenses/README.md",
+            "pt-BR": "reference/injection-defenses/README.pt-BR.md",
+            "es": "reference/injection-defenses/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.passwords-and-login",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Passwords and Login",
+            "pt-BR": "Senhas e login",
+            "es": "Contraseñas e inicio de sesión"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Passwords and Login category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Senhas e login por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Contraseñas e inicio de sesión por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/passwords-and-login/README.md",
+            "pt-BR": "reference/passwords-and-login/README.pt-BR.md",
+            "es": "reference/passwords-and-login/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.sessions-and-tokens",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Sessions and Tokens",
+            "pt-BR": "Sessões e tokens",
+            "es": "Sesiones y tokens"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Sessions and Tokens category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Sessões e tokens por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Sesiones y tokens por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/sessions-and-tokens/README.md",
+            "pt-BR": "reference/sessions-and-tokens/README.pt-BR.md",
+            "es": "reference/sessions-and-tokens/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.access-control-patterns",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Access Control Patterns",
+            "pt-BR": "Padrões de controle de acesso",
+            "es": "Patrones de control de acceso"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Access Control Patterns category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Padrões de controle de acesso por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Patrones de control de acceso por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/access-control-patterns/README.md",
+            "pt-BR": "reference/access-control-patterns/README.pt-BR.md",
+            "es": "reference/access-control-patterns/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.browser-attacks",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Browser Attacks",
+            "pt-BR": "Ataques pelo navegador",
+            "es": "Ataques por el navegador"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Browser Attacks category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Ataques pelo navegador por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Ataques por el navegador por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/browser-attacks/README.md",
+            "pt-BR": "reference/browser-attacks/README.pt-BR.md",
+            "es": "reference/browser-attacks/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.security-headers",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Security Headers",
+            "pt-BR": "Cabeçalhos de segurança",
+            "es": "Encabezados de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Security Headers category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Cabeçalhos de segurança por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Encabezados de seguridad por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/security-headers/README.md",
+            "pt-BR": "reference/security-headers/README.pt-BR.md",
+            "es": "reference/security-headers/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.cryptography-choices",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Cryptography Choices",
+            "pt-BR": "Escolhas de criptografia",
+            "es": "Elecciones de criptografía"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Cryptography Choices category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Escolhas de criptografia por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Elecciones de criptografía por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/cryptography-choices/README.md",
+            "pt-BR": "reference/cryptography-choices/README.pt-BR.md",
+            "es": "reference/cryptography-choices/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.files-and-outgoing-requests",
+          "moduleId": "M10",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Files and Outgoing Requests",
+            "pt-BR": "Arquivos e requisições externas",
+            "es": "Archivos y peticiones externas"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Files and Outgoing Requests category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Arquivos e requisições externas por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Archivos y peticiones externas por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/files-and-outgoing-requests/README.md",
+            "pt-BR": "reference/files-and-outgoing-requests/README.pt-BR.md",
+            "es": "reference/files-and-outgoing-requests/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.dependencies-and-tools",
+          "moduleId": "M10",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Dependencies and Tools",
+            "pt-BR": "Dependências e ferramentas",
+            "es": "Dependencias y herramientas"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Dependencies and Tools category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Dependências e ferramentas por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Dependencias y herramientas por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/dependencies-and-tools/README.md",
+            "pt-BR": "reference/dependencies-and-tools/README.pt-BR.md",
+            "es": "reference/dependencies-and-tools/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.logs-and-incidents",
+          "moduleId": "M10",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Logs and Incidents",
+            "pt-BR": "Logs e incidentes",
+            "es": "Logs e incidentes"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Logs and Incidents category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Logs e incidentes por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Logs e incidentes por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/logs-and-incidents/README.md",
+            "pt-BR": "reference/logs-and-incidents/README.pt-BR.md",
+            "es": "reference/logs-and-incidents/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.review-checklists",
+          "moduleId": "M10",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Review Checklists",
+            "pt-BR": "Listas de conferência para revisão",
+            "es": "Listas de comprobación para revisión"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Review Checklists category by purpose, form, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Listas de conferência para revisão por finalidade, forma, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Listas de comprobación para revisión por finalidad, forma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/review-checklists/README.md",
+            "pt-BR": "reference/review-checklists/README.pt-BR.md",
+            "es": "reference/review-checklists/README.es.md"
+          },
+          "targetEntries": 8
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m11.quiz-junior",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Quiz",
+            "pt-BR": "Quiz Junior",
+            "es": "Quiz Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level application security knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de segurança de aplicações de nível Junior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de seguridad de aplicaciones de nivel Junior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-mid",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Quiz",
+            "pt-BR": "Quiz Mid-level",
+            "es": "Quiz Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level application security knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de segurança de aplicações de nível Mid-level com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de seguridad de aplicaciones de nivel Mid-level con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-senior",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Quiz",
+            "pt-BR": "Quiz Senior",
+            "es": "Quiz Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level application security knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de segurança de aplicações de nível Senior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de seguridad de aplicaciones de nivel Senior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.challenges",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Challenges",
+            "pt-BR": "Desafios",
+            "es": "Desafíos"
+          },
+          "objectives": {
+            "en": [
+              "Solve 12 practical challenges checked by fixed checks and planted defects"
+            ],
+            "pt-BR": [
+              "Resolver 12 desafios práticos conferidos por verificações fixas e defeitos plantados"
+            ],
+            "es": [
+              "Resolver 12 desafíos prácticos comprobados con verificaciones fijas y defectos plantados"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m11.technical-questions",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical Interview Questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 24 technical interview questions with model answers and rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 24 perguntas de entrevista técnica com respostas-modelo e rubricas"
+            ],
+            "es": [
+              "Preparar respuestas para 24 preguntas de entrevista técnica con respuestas modelo y rúbricas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-junior",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Mock Interview",
+            "pt-BR": "Simulado de entrevista Junior",
+            "es": "Simulacro de entrevista Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Junior de 30 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Junior de 30 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-mid",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Mock Interview",
+            "pt-BR": "Simulado de entrevista Mid-level",
+            "es": "Simulacro de entrevista Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Mid-level de 45 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Mid-level de 45 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-senior",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Mock Interview",
+            "pt-BR": "Simulado de entrevista Senior",
+            "es": "Simulacro de entrevista Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Senior de 60 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Senior de 60 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}

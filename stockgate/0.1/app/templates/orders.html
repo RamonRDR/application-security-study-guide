@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<form><label>Item <input name="search" value="{{ search }}"></label> <button>Search</button></form>
+<table>
+  <tr><th>Order</th><th>Company</th><th>Item</th><th>Price in cents</th><th>Status</th></tr>
+  {% for order in orders %}
+  <tr><td><a href="/orders/{{ order.id }}">{{ order.id }}</a></td><td>{{ order.company }}</td><td>{{ order.item }}</td><td>{{ order.price }}</td><td>{{ order.status }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

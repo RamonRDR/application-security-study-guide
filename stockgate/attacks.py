@@ -1,0 +1,257 @@
+"""One small attack for each planted flaw of Stockgate, with the standard library only.
+
+Each attack receives a running copy of the portal and returns True when it worked. They reach only
+the portal that scripts/security_smoke.py starts on 127.0.0.1. Never point them at another system:
+testing a system without the permission of its owner can be a crime.
+"""
+import hashlib
+import http.cookiejar
+import http.server
+import json
+import re
+import sqlite3
+import threading
+import urllib.error
+import urllib.parse
+import urllib.request
+from contextlib import closing, contextmanager
+
+ATTACKS = {}
+MARK = "<script>practice()</script>"
+
+
+def attack(name):
+    """Register an attack under the ID of its flaw in flaws.json."""
+    def register(function):
+        ATTACKS[name] = function
+        return function
+    return register
+
+
+class Browser:
+    """A visitor with its own cookies. It never uses a proxy and returns errors like any other answer."""
+
+    def __init__(self, portal):
+        self.portal, self.cookies = portal, http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.cookies))
+
+    def send(self, path, data=None, headers=None):
+        """Return the status, the headers and the text."""
+        request = urllib.request.Request(self.portal.address + path, data, headers or {})
+        try:
+            with self.opener.open(request, timeout=15) as answer:
+                return answer.status, answer.headers, answer.read().decode(errors="replace")
+        except urllib.error.HTTPError as error:
+            with error:
+                return error.code, error.headers, error.read().decode(errors="replace")
+
+    def get(self, path, **query):
+        return self.send(path + ("?" + urllib.parse.urlencode(query) if query else ""))
+
+    def post(self, path, **form):
+        return self.send(path, urllib.parse.urlencode(form).encode())
+
+    def post_json(self, path, value):
+        return self.send(path, json.dumps(value).encode(), {"Content-Type": "application/json"})
+
+    def upload(self, path, name, content):
+        body = ("--practice\r\nContent-Disposition: form-data; name=\"document\"; filename=\"%s\"\r\n"
+                "Content-Type: application/octet-stream\r\n\r\n%s\r\n--practice--\r\n" % (name, content))
+        return self.send(path, body.encode(), {"Content-Type": "multipart/form-data; boundary=practice"})
+
+    def log_in(self, name, password=None):
+        """Return True when the portal opened the door."""
+        self.post("/login", name=name, password=password or name + "-practice")
+        return self.get("/orders")[0] == 200
+
+
+def visitor(portal, name):
+    browser = Browser(portal)
+    if not browser.log_in(name):
+        raise AssertionError(name + " cannot log in, so the attack proves nothing")
+    return browser
+
+
+@attack("sql-in-the-search")
+def _(portal):
+    return "Vale Verde" in visitor(portal, "ana").get("/orders", search="' OR 1 = 1 --")[2]
+
+
+@attack("greeting-runs-as-a-template")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.post("/profile", phone="555-0101", greeting="{{ 111 * 111 }}")
+    return "12321" in ana.get("/profile")[2]
+
+
+@attack("error-with-details")
+def _(portal):
+    text = visitor(portal, "ana").get("/orders/" + "9" * 30)[2]
+    return "Traceback" in text or "sqlite" in text.lower()
+
+
+@attack("unlimited-password-guesses")
+def _(portal):
+    guesses = ["guess-%d" % number for number in range(30)] + ["bruno-practice"]
+    return any([Browser(portal).log_in("bruno", guess) for guess in guesses])
+
+
+@attack("predictable-session")
+def _(portal):
+    visitor(portal, "carla")
+    ana = visitor(portal, "ana")
+    for cookie in ana.cookies:
+        if cookie.value.isdigit():
+            cookie.value = str(int(cookie.value) - 1)
+    return "carla, Nortefrio, staff" in ana.get("/profile")[2]
+
+
+@attack("session-survives-the-logout")
+def _(portal):
+    ana = visitor(portal, "ana")
+    copy = [(cookie, cookie.value) for cookie in ana.cookies]
+    ana.post("/logout")
+    for cookie, _value in copy:
+        ana.cookies.set_cookie(cookie)
+    return ana.get("/orders")[0] == 200
+
+
+@attack("cookie-readable-by-scripts")
+def _(portal):
+    ana = visitor(portal, "ana")
+    return not all(cookie.has_nonstandard_attr("HttpOnly") for cookie in ana.cookies)
+
+
+@attack("predictable-reset-code")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.post("/forgot", name="ana")
+    ana.post("/forgot", name="carla")
+    own = re.search(r"code is ([^<\s]+)", ana.get("/mail")[2])[1]
+    if own.isdigit():
+        Browser(portal).post("/reset", code=int(own) + 1, password="chosen by ana")
+    return Browser(portal).log_in("carla", "chosen by ana")
+
+
+@attack("order-of-another-company")
+def _(portal):
+    return "Wooden pallets" in visitor(portal, "ana").get("/orders/3")[2]
+
+
+@attack("staff-page-open-to-suppliers")
+def _(portal):
+    return "555-0102" in visitor(portal, "ana").get("/staff/people")[2]
+
+
+@attack("role-changed-by-the-profile")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.post("/profile", phone="555-0101", greeting="Hello", role="staff")
+    return "ana, Serra Azul, staff" in ana.get("/profile")[2]
+
+
+@attack("price-changed-after-the-approval")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.post("/orders/1/price", price=99000)
+    return "99000 cents, approved" in ana.get("/orders/1")[2]
+
+
+@attack("script-in-a-comment")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.post("/orders/1/comments", text=MARK)
+    return MARK in ana.get("/orders/1")[2]
+
+
+@attack("form-sent-by-another-site")
+def _(portal):
+    ana = visitor(portal, "ana")
+    body = urllib.parse.urlencode({"phone": "555-0666", "greeting": "Hello"}).encode()
+    ana.send("/profile", body, {"Origin": "https://other-site.example", "Sec-Fetch-Site": "cross-site"})
+    return "555-0666" in ana.get("/profile")[2]
+
+
+@attack("page-inside-another-page")
+def _(portal):
+    headers = visitor(portal, "ana").get("/orders")[1]
+    policy = headers.get("Content-Security-Policy", "")
+    return "frame-ancestors" not in policy and "X-Frame-Options" not in headers
+
+
+@attack("fast-password-hash")
+def _(portal):
+    """Someone copied the database and tries a short list of passwords."""
+    with closing(sqlite3.connect(portal.data / "stockgate.db")) as copy:
+        stored = {value for (value,) in copy.execute("SELECT password FROM people")}
+    guesses = ("password", "123456", "ana-practice")
+    return any(hashlib.sha256(guess.encode()).hexdigest() in stored for guess in guesses)
+
+
+@attack("key-in-the-code")
+def _(portal):
+    """Someone read the code, but not the settings of the machine."""
+    code = "\n".join(path.read_text(encoding="utf-8") for path in sorted(portal.stage.glob("app/*.py")))
+    keys = re.findall(r'(?m)^[A-Z_]*KEY = "([^"]+)"', code)
+    return any("Wooden pallets" in Browser(portal).send("/feed/orders", headers={"X-Feed-Key": key})[2]
+               for key in keys)
+
+
+@attack("file-outside-the-folder")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.upload("/orders/1/documents", "note.txt", "practice")
+    return "SQLite format 3" in ana.get("/orders/1/document", name="../../stockgate.db")[2]
+
+
+@attack("page-sent-as-a-document")
+def _(portal):
+    ana = visitor(portal, "ana")
+    ana.upload("/orders/1/documents", "invoice.html", MARK)
+    _status, headers, text = ana.get("/orders/1/document", name="invoice.html")
+    return MARK in text and headers.get_content_type() == "text/html" \
+        and not headers.get("Content-Disposition", "").startswith("attachment")
+
+
+@contextmanager
+def internal_service():
+    """A service that only this machine should reach."""
+    class Internal(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"for this machine only")
+
+        def log_message(self, format, *arguments):
+            pass
+
+    with http.server.HTTPServer(("127.0.0.1", 0), Internal) as server:
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            yield "http://127.0.0.1:%d/" % server.server_port
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+@attack("address-inside-the-network")
+def _(portal):
+    ana = visitor(portal, "ana")
+    with internal_service() as address:
+        return "for this machine only" in ana.post("/orders/1/tracking", address=address)[2]
+
+
+@attack("notice-without-a-signature")
+def _(portal):
+    Browser(portal).post_json("/webhooks/deliveries", {"order": 2, "status": "delivered"})
+    return "3500 cents, delivered" in visitor(portal, "ana").get("/orders/2")[2]
+
+
+@attack("attack-without-a-trace")
+def _(portal):
+    """The log must name the event. Stage 1.0 defines this word."""
+    for number in range(3):
+        Browser(portal).log_in("bruno", "guess-%d" % number)
+    return "login_refused" not in portal.log.read_text(encoding="utf-8", errors="replace")
