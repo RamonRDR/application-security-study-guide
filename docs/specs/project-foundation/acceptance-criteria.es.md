@@ -66,6 +66,17 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-06.03 · Las pruebas fijas aceptan la respuesta de cada proyecto y desafío, y rechazan el inicio y todo defecto plantado, también los que cierran el fallo rompiendo la función
 - [x] AC-06.04 · Las páginas de las evaluaciones son iguales a sus datos, y 16 quizzes se demuestran ejecutándolos
 - [x] AC-06.05 · Las pruebas fallan cuando falta una cantidad, un idioma, una respuesta o un enlace a una lección
-- [ ] AC-06.06 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-06.07 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-06.08 · Squash autorizado y verificación de main después del merge
+- [x] AC-06.06 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-06.07 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-06.08 · Squash autorizado y verificación de main después del merge
+
+## Sprint 7
+
+- [x] AC-07.01 · Las lecciones, las respuestas y la referencia se leyeron completas en portugués, los proyectos y las evaluaciones se leyeron en inglés, y las demás páginas se leyeron por muestra
+- [x] AC-07.02 · Los tres idiomas tienen el mismo código, los mismos títulos, listas y tablas en todas las páginas publicadas, y cada diferencia restante se revisó
+- [x] AC-07.03 · El contrato, el lock externo y las rutas congeladas están definidos, y la página de handoff existe en los tres idiomas
+- [x] AC-07.04 · El consumidor de referencia rechaza versiones flotantes, enlaces, submódulos, rutas inseguras, archivos cambiados, ausentes o de más, y contenido inválido
+- [x] AC-07.05 · El consumidor no ejecuta nada del snapshot, y la vuelta al snapshot anterior está probada
+- [ ] AC-07.06 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-07.07 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-07.08 · Squash autorizado y verificación de main después del merge

@@ -86,3 +86,18 @@ Verificado localmente el 28/12/2026 en Linux:
 - Las personas, las empresas, los logs y las direcciones son inventados. Todo ataque se queda en la máquina del estudiante.
 
 No verificado: los proyectos y desafíos en una máquina Windows, paso a paso como un estudiante; allí CI ejecuta solo sus pruebas. Ningún archivo CSV se abrió en una hoja de cálculo real. Ninguna otra persona hizo un proyecto de principio a fin, y ninguna persona externa revisó las respuestas modelo. Las horas de cada proyecto son estimaciones. Pasar el verificador no demuestra que un servicio es seguro: cada página dice lo que el verificador no ve.
+
+## Sprint 7
+
+El Sprint 6 se cerró el 28/12/2026: el PR 7 entró por squash como `7d9f286`. Los cuatro checks obligatorios están en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- Leídos en portugués: las lecciones y respuestas de M00 a M08 y la referencia. Los ejemplos largos de código se cortaron en esta lectura, porque los verificadores y las ejecuciones de los sprints anteriores los cubren. Leídos en inglés, durante el Sprint 6: los proyectos, quizzes, desafíos, preguntas y simulacros de entrevista. Leídos por muestra: dos lecciones con sus respuestas de M02 y M05 y una de M08, las preguntas, un proyecto y una página de la referencia en español, y dos lecciones con sus respuestas de M04 y M07 en inglés. No se encontró ningún error que necesite corrección.
+- Una comparación de las 142 páginas que existen en tres idiomas encontró el mismo código, los mismos títulos, listas y tablas. Las 2 diferencias que quedan son un nombre de ejemplo traducido, en un registro de decisiones.
+- Los 81 archivos de otras guías de estudio a los que esta guía enlaza existen en la etiqueta publicada de cada guía.
+- El consumidor de referencia acepta los archivos congelados de esta versión y rechaza cada caso inválido de las pruebas. Lee el contenido y nunca lo ejecuta.
+
+Dos límites de Stockgate 1.0 quedan a propósito, y las lecciones lo dicen: un cambio de precio o de perfil no deja un evento en el log, y una dirección todavía puede probar muchos nombres.
+
+No verificado: los enlaces externos de documentación se leyeron en los sprints anteriores y no se abrieron de nuevo. Ningún sitio usa el contenido todavía, así que nadie lo vio allí. Ninguna persona siguió la guía de principio a fin, y pueden quedar errores en las páginas en español e inglés que no se releyeron.

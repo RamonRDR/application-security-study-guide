@@ -45,7 +45,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "stockgate/requirements/dev.txt", "stockgate/0.1/app/main.py",
                   "practice/check.py", "practice/exercise.py", "practice/fixes.json",
                   "assessments/quizzes.json", "assessments/challenges.json",
-                  "assessments/questions.json", "assessments/mocks.json")
+                  "assessments/questions.json", "assessments/mocks.json",
+                  "integration/contract.json", "scripts/consumer.py")
 # ADR-0003: a workflow never runs an action by a tag or branch, which can move.
 USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)", re.MULTILINE)
 PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")
