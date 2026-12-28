@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form method="post">
+  <label>Name <input name="name" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <label>Code of your phone, if you use one <input name="code" inputmode="numeric" autocomplete="one-time-code"></label>
+  <button>Log in</button>
+</form>
+<p><a href="/forgot">I forgot my password</a></p>
+{% endblock %}
