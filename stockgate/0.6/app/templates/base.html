@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>{% block title %}{% endblock %} · Stockgate</title>
+</head>
+<body>
+  <p><strong>Practice portal with planted flaws. Never publish it.</strong></p>
+  {% if person %}
+  <nav>
+    <a href="/orders">Orders</a> <a href="/profile">Profile</a> <a href="/mail">Mail</a> <a href="/second-factor">Second factor</a>
+    {% if person.role == "staff" %}<a href="/staff/people">People</a>{% endif %}
+    <form method="post" action="/logout"><input type="hidden" name="form_token" value="{{ form_token }}"><button>Log out {{ person.name }}</button></form>
+    <form method="post" action="/logout/everywhere"><input type="hidden" name="form_token" value="{{ form_token }}"><button>Log out everywhere</button></form>
+  </nav>
+  {% endif %}
+  <h1>{{ self.title() }}</h1>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block content %}
+<p>{{ order.company }}: {{ order.item }}, {{ order.price }} cents, {{ order.status }}</p>
+{% if order.status == "open" and person.role == "supplier" %}
+<form method="post" action="/orders/{{ order.id }}/price">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label>New price in cents <input name="price" type="number" min="1" required></label> <button>Change the price</button>
+</form>
+{% elif order.status == "open" %}
+<form method="post" action="/orders/{{ order.id }}/approval">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <input type="hidden" name="price" value="{{ order.price }}"> <button>Approve {{ order.price }} cents</button>
+</form>
+{% endif %}
+<h2>Comments</h2>
+<ul>{% for comment in comments %}<li>{{ comment.author }}: {{ comment.text }}</li>{% endfor %}</ul>
+<form method="post" action="/orders/{{ order.id }}/comments">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label>Comment <input name="text" required></label> <button>Send</button>
+</form>
+<h2>Documents</h2>
+<ul>{% for name in documents %}<li><a href="/orders/{{ order.id }}/document?name={{ name|urlencode }}">{{ name }}</a></li>{% endfor %}</ul>
+<form method="post" action="/orders/{{ order.id }}/documents" enctype="multipart/form-data">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label>Document <input name="document" type="file" required></label> <button>Send</button>
+</form>
+<h2>Tracking</h2>
+<form method="post" action="/orders/{{ order.id }}/tracking">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label>Address of the carrier <input name="address" type="url" required></label> <button>Open</button>
+</form>
+{% endblock %}
