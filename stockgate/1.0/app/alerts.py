@@ -35,8 +35,9 @@ def alerts(events: list[Event]) -> list[str]:
         if len(group) >= 8 and len(names) >= 3:
             found.append(f"{address} tries the logins of {len(names)} people. Check if any login of this address was accepted")
     for name, group in close([event for event in events if event in refused or event["event"] == "login_accepted"], "who"):
-        if group[-1]["event"] == "login_accepted" and len(group) >= 5:
-            found.append(f"{name} entered after {len(group) - 1} refused logins. Ask {name} by another channel, and end the sessions")
+        tries = sum(event in refused for event in group)
+        if group[-1]["event"] == "login_accepted" and tries >= 4:
+            found.append(f"{name} entered after {tries} refused logins. Ask {name} by another channel, and end the sessions")
     for name, group in close([event for event in events if event.get("status") == 404], "who"):
         if len({event.get("order") for event in group}) >= 5:
             found.append(f"{name} asks for orders that are not theirs. Look at what this session did today")

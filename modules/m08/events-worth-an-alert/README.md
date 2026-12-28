@@ -180,8 +180,9 @@ Now the reader. `app/alerts.py` reads the file of one or more days. This is one 
 
 ```python
     for name, group in close([event for event in events if event in refused or event["event"] == "login_accepted"], "who"):
-        if group[-1]["event"] == "login_accepted" and len(group) >= 5:
-            found.append(f"{name} entered after {len(group) - 1} refused logins. Ask {name} by another channel, and end the sessions")
+        tries = sum(event in refused for event in group)
+        if group[-1]["event"] == "login_accepted" and tries >= 4:
+            found.append(f"{name} entered after {tries} refused logins. Ask {name} by another channel, and end the sessions")
 ```
 
 The other three have the same form. Copy the file and the tests of the stage, and read them:

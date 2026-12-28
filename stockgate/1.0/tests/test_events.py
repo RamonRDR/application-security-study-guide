@@ -105,6 +105,12 @@ def test_a_login_that_works_after_many_refusals() -> None:
     assert alerts.alerts([*guesses, event(900, "login_accepted")]) == []
 
 
+def test_many_good_logins_are_not_an_attack() -> None:
+    assert alerts.alerts([event(n, "login_accepted") for n in range(8)]) == []
+    assert alerts.alerts([*(event(n, "login_accepted") for n in range(5)), event(6, "login_refused"),
+                          event(7, "login_accepted")]) == []
+
+
 def test_a_person_that_walks_through_the_orders() -> None:
     [text] = alerts.alerts([event(n, "request_refused", status=404, order=str(n)) for n in range(6)])
     assert text.startswith("ana asks for orders that are not theirs")

@@ -180,8 +180,9 @@ Ahora el lector. `app/alerts.py` lee el archivo de uno o más días. Esta es una
 
 ```python
     for name, group in close([event for event in events if event in refused or event["event"] == "login_accepted"], "who"):
-        if group[-1]["event"] == "login_accepted" and len(group) >= 5:
-            found.append(f"{name} entered after {len(group) - 1} refused logins. Ask {name} by another channel, and end the sessions")
+        tries = sum(event in refused for event in group)
+        if group[-1]["event"] == "login_accepted" and tries >= 4:
+            found.append(f"{name} entered after {tries} refused logins. Ask {name} by another channel, and end the sessions")
 ```
 
 Las otras tres tienen la misma forma. Copia el archivo y las pruebas de la etapa y léelos:

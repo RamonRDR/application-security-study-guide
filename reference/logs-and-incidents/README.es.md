@@ -60,8 +60,9 @@ when N events of this kind happen in M minutes: who or where, and what to do fir
 **Ejemplo**
 
 ```python
-if group[-1]["event"] == "login_accepted" and len(group) >= 5:
-    found.append(f"{name} entered after {len(group) - 1} refused logins. Ask {name} by another channel, and end the sessions")
+tries = sum(event in refused for event in group)
+if group[-1]["event"] == "login_accepted" and tries >= 4:
+    found.append(f"{name} entered after {tries} refused logins. Ask {name} by another channel, and end the sessions")
 ```
 
 **Cuidado:** Un número bajo avisa de errores honestos todos los días, y la gente deja de leer. Prueba la regla con un ataque en tu propio equipo y con un día normal.
