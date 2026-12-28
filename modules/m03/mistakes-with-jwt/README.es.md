@@ -8,7 +8,7 @@ Encontrar las comprobaciones que faltan al validar un token y decidir cuándo co
 
 ## Prerrequisitos
 
-[Un segundo factor](../a-second-factor/README.es.md). Para repasar las partes de un token, mira [JWT](https://github.com/RamonRDR/http-api-study-guide/blob/v1.1.0/modules/m05/jwt/README.md).
+[Un segundo factor](../a-second-factor/README.es.md). Para repasar las partes de un token, mira [JWT](https://github.com/RamonRDR/http-api-study-guide/blob/v1.1.0/modules/m05/jwt/README.es.md).
 
 ## Conceptos
 

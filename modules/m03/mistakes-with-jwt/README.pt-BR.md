@@ -8,7 +8,7 @@ Encontrar as conferências que faltam na validação de um token e decidir quand
 
 ## Pré-requisitos
 
-[Um segundo fator](../a-second-factor/README.pt-BR.md). Para rever as partes de um token, veja [JWT](https://github.com/RamonRDR/http-api-study-guide/blob/v1.1.0/modules/m05/jwt/README.md).
+[Um segundo fator](../a-second-factor/README.pt-BR.md). Para rever as partes de um token, veja [JWT](https://github.com/RamonRDR/http-api-study-guide/blob/v1.1.0/modules/m05/jwt/README.pt-BR.md).
 
 ## Conceitos
 

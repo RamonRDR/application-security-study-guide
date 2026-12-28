@@ -9,6 +9,8 @@ SUFFIX = {"en": "", "pt-BR": ".pt-BR", "es": ".es"}
 FENCE = re.compile(r"^```([a-z]*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 ANSWER = re.compile(r"\(\.\./answers/(README[^)#]*)#([^)]+)\)")
 
+OTHER_GUIDE = re.compile(r"github\.com/RamonRDR/[^)\s]+/README([^)\s/]*)\.md")
+
 
 def slug(title):
     return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
@@ -44,6 +46,13 @@ class LessonTests(unittest.TestCase):
                     self.assertEqual(set(ANSWER.findall(read(entry["localizedPaths"][locale]))),
                                      {("README%s.md" % SUFFIX[locale], slug(title))})
                     self.assertIn("\n## %s\n" % title, read(self.answers(entry, locale)))
+
+    def test_links_to_other_guides_keep_the_language(self):
+        for entry in self.lessons:
+            for locale in LOCALES:
+                for path in (entry["localizedPaths"][locale], self.answers(entry, locale)):
+                    with self.subTest(path=path):
+                        self.assertLessEqual(set(OTHER_GUIDE.findall(read(path))), {SUFFIX[locale]})
 
 
 if __name__ == "__main__":
