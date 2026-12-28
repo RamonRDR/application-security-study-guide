@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}New password{% endblock %}
+{% block content %}
+<p>If the name exists, a code was sent to its mailbox.</p>
+<form method="post">
+  <label>Code <input name="code" autocomplete="one-time-code" required></label>
+  <label>New password <input name="password" type="password" autocomplete="new-password" required></label>
+  <button>Change the password</button>
+</form>
+{% endblock %}

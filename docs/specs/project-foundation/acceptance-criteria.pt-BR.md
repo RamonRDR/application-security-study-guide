@@ -44,6 +44,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-04.02 · No Stockgate 0.4 e 0.5, os ataques de cada falha corrigida falham, os de cada falha aberta ainda funcionam e os usos normais passam
 - [x] AC-04.03 · O caminho de um aluno, do fim do M03 ao fim do M06, foi executado em uma pasta só, e o verificador aceitou os três módulos
 - [x] AC-04.04 · O verificador aceita as correções certas das falhas do M04, M05 e M06 e recusa as erradas, cada uma com os problemas exatos esperados
-- [ ] AC-04.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-04.06 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-04.07 · Squash autorizado e conferência da main depois do merge
+- [x] AC-04.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-04.06 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-04.07 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Quinze aulas do M07 e M08 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-05.02 · A referência tem 12 categorias e 100 registros, cada um com todos os campos, uma aula publicada e uma página oficial
+- [x] AC-05.03 · No Stockgate 1.0 os ataques das 22 falhas falham, no 0.6 só o que não deixa rastro funciona, e os usos normais passam nos dois
+- [x] AC-05.04 · O caminho de um aluno, do fim do M06 ao fim do M08, foi executado em uma pasta só com documentos antigos, e o verificador aceitou todos os módulos
+- [x] AC-05.05 · O verificador aceita as correções certas das falhas do M07 e M08 e recusa as erradas, cada uma com os problemas exatos esperados
+- [ ] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-05.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-05.08 · Squash autorizado e conferência da main depois do merge

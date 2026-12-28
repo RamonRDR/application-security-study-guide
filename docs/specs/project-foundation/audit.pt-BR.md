@@ -56,3 +56,19 @@ Conferido localmente em 28/12/2026 no Linux:
 Limites conhecidos da etapa 0.5, que as aulas explicam: as senhas têm um hash rápido, a chave do feed está no código, e sessões e cartas antigas ficam no banco. O M06 corrige os três na cópia do aluno. A etapa 0.6 pronta chega no Sprint 5, junto com o M07.
 
 Não verificado: os comandos PowerShell, que não foram executados, e outros navegadores.
+
+## Sprint 5
+
+O Sprint 4 foi encerrado em 28/12/2026: o PR 5 entrou por squash como `e26a487`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- O código do M07 e M08 foi extraído das aulas publicadas em inglês e aplicado em uma pasta só, do fim do M06 ao fim do M08, com um banco e documentos de uma etapa anterior. Os documentos mudaram de lugar sem perda. Os testes das etapas prontas passaram ali, e o verificador atacou as 22 falhas e não encontrou problema.
+- O cliente de saída foi testado com dois servidores locais com certificados próprios: aceitou o nome certo e recusou o certificado de outro nome.
+- Os comandos do pipeline de exemplo foram executados um a um, e o zizmor leu o arquivo sem nenhum achado. Neste dia o pip-audit não conhecia falha nos pacotes fixados, e essa resposta pode mudar.
+- Todas as páginas oficiais da referência foram abertas. Os exemplos dela vêm do Stockgate ou dizem que são inventados.
+- Quatro ataques ficaram mais fortes: um caminho completo e a barra do Windows, um desenho com script, outros nomes da mesma máquina e um log que guarda a senha tentada.
+
+Limites conhecidos da etapa 1.0, que as aulas explicam: um documento não passa por antivírus, uma mudança de preço ou de perfil não deixa evento, um endereço ainda pode tentar muitos nomes, e ninguém lê os alertas se uma pessoa ou um agendamento não os executar.
+
+Não verificado: os comandos PowerShell, que não foram executados, e o pipeline de exemplo no GitHub.

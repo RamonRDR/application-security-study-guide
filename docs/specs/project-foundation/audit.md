@@ -56,3 +56,19 @@ Checked locally on 2026-12-28 on Linux:
 Known limits of stage 0.5, which the lessons explain: the passwords have a fast hash, the key of the feed is in the code, and old sessions and letters stay in the database. M06 fixes the three in the learner's copy. The finished stage 0.6 arrives in Sprint 5, together with M07.
 
 Not verified: the PowerShell commands, which were not run, and other browsers.
+
+## Sprint 5
+
+Sprint 4 closed on 2026-12-28: PR 5 squashed as `e26a487`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The code of M07 and M08 was extracted from the published English lessons and applied to one folder, from the end of M06 to the end of M08, with a database and documents of an earlier stage. The documents moved without loss. The tests of the finished stages passed there, and the checker attacked the 22 flaws and found no problem.
+- The outgoing client was tested against two local servers with their own certificates: it accepted the right name and refused the certificate of another name.
+- The commands of the example pipeline were run one by one, and the file was read by zizmor without a finding. On this day pip-audit knew no flaw in the locked packages, and this answer can change.
+- Every official page of the reference was opened. Its examples come from Stockgate or say that they are invented.
+- Four attacks became stronger: a whole path and the bar of Windows, a drawing with a script, other names of the same machine, and a log that keeps the password that was tried.
+
+Known limits of stage 1.0, which the lessons explain: a document is not scanned, a change of price or of profile leaves no event, one address can still try many names, and nobody reads the alerts unless a person or a schedule runs them.
+
+Not verified: the PowerShell commands, which were not run, and the example pipeline on GitHub.

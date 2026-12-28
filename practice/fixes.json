@@ -867,5 +867,261 @@
     "problems": [
       "key-in-the-code: the attack still works"
     ]
+  },
+  {
+    "flaw": "file-outside-the-folder",
+    "name": "right: the path is resolved and must stay inside the folder of the order",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: file-outside-the-folder\n    path = request.app.state.folder / \"documents\" / str(order_id) / name\n",
+        "new": "    folder = (request.app.state.folder / \"documents\" / str(order_id)).resolve()\n    path = (folder / name).resolve()\n    if not path.is_relative_to(folder):\n        raise HTTPException(404, \"No such document\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "file-outside-the-folder",
+    "name": "it removes the two dots, and a whole path still leaves",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: file-outside-the-folder\n    path = request.app.state.folder / \"documents\" / str(order_id) / name\n",
+        "new": "    path = request.app.state.folder / \"documents\" / str(order_id) / name.replace(\"..\", \"\")\n"
+      }
+    ],
+    "problems": [
+      "file-outside-the-folder: the attack still works"
+    ]
+  },
+  {
+    "flaw": "file-outside-the-folder",
+    "name": "it compares the beginning of the text, before the path is resolved",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: file-outside-the-folder\n    path = request.app.state.folder / \"documents\" / str(order_id) / name\n",
+        "new": "    folder = request.app.state.folder / \"documents\" / str(order_id)\n    path = folder / name\n    if not str(path).startswith(str(folder)):\n        raise HTTPException(404, \"No such document\")\n"
+      }
+    ],
+    "problems": [
+      "file-outside-the-folder: the attack still works"
+    ]
+  },
+  {
+    "flaw": "page-sent-as-a-document",
+    "name": "right for the reader: the browser saves the file and never opens it",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    return FileResponse(path)\n",
+        "new": "    return FileResponse(path, media_type=\"application/octet-stream\", filename=path.name)\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "page-sent-as-a-document",
+    "name": "right for this page: only a file that begins as a PDF and has its name",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: page-sent-as-a-document (it accepts any type, and the browser opens it)\n    (folder / only_name(document.filename or \"\")).write_bytes(document.file.read())\n",
+        "new": "    content = document.file.read()\n    if not content.startswith(b\"%PDF-\") or not (document.filename or \"\").endswith(\".pdf\"):\n        raise HTTPException(415, \"Only PDF\")\n    (folder / only_name(document.filename or \"\")).write_bytes(content)\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "page-sent-as-a-document",
+    "name": "it believes the type that the visitor wrote",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: page-sent-as-a-document (it accepts any type, and the browser opens it)\n    (folder / only_name(document.filename or \"\")).write_bytes(document.file.read())\n",
+        "new": "    content = document.file.read()\n    if document.content_type == \"text/html\":\n        raise HTTPException(415, \"Only PDF\")\n    (folder / only_name(document.filename or \"\")).write_bytes(content)\n"
+      }
+    ],
+    "problems": [
+      "page-sent-as-a-document: the attack still works"
+    ]
+  },
+  {
+    "flaw": "page-sent-as-a-document",
+    "name": "it refuses the end .html and forgets the drawings that carry a script",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    # PLANTED FLAW: page-sent-as-a-document (it accepts any type, and the browser opens it)\n    (folder / only_name(document.filename or \"\")).write_bytes(document.file.read())\n",
+        "new": "    content = document.file.read()\n    if (document.filename or \"\").endswith(\".html\"):\n        raise HTTPException(415, \"Only PDF\")\n    (folder / only_name(document.filename or \"\")).write_bytes(content)\n"
+      }
+    ],
+    "problems": [
+      "page-sent-as-a-document: the attack still works"
+    ]
+  },
+  {
+    "flaw": "notice-without-a-signature",
+    "name": "enough for the attack: a signature of the body (an old notice can be sent again)",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "import urllib.request\n",
+        "new": "import hashlib\nimport hmac\nimport os\nimport urllib.request\n"
+      },
+      {
+        "file": "app/partners.py",
+        "old": "def delivery(db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    # PLANTED FLAW: notice-without-a-signature\n",
+        "new": "async def delivery(request: Request, db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    key = os.environ.get(\"STOCKGATE_CARRIER_KEYS\", \"\")\n    expected = hmac.new(key.encode(), await request.body(), hashlib.sha256).hexdigest()\n    sent = request.headers.get(\"webhook-signature\", \"\")\n    if not key or not hmac.compare_digest(expected, sent):\n        raise HTTPException(401, \"Wrong signature\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "notice-without-a-signature",
+    "name": "it checks the signature only when there is one",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "import urllib.request\n",
+        "new": "import hashlib\nimport hmac\nimport os\nimport urllib.request\n"
+      },
+      {
+        "file": "app/partners.py",
+        "old": "def delivery(db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    # PLANTED FLAW: notice-without-a-signature\n",
+        "new": "async def delivery(request: Request, db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    key = os.environ.get(\"STOCKGATE_CARRIER_KEYS\", \"\")\n    expected = hmac.new(key.encode(), await request.body(), hashlib.sha256).hexdigest()\n    sent = request.headers.get(\"webhook-signature\", \"\")\n    if sent and not hmac.compare_digest(expected, sent):\n        raise HTTPException(401, \"Wrong signature\")\n"
+      }
+    ],
+    "problems": [
+      "notice-without-a-signature: the attack still works"
+    ]
+  },
+  {
+    "flaw": "notice-without-a-signature",
+    "name": "wrong, and this attack does not see it: it believes the name that the sender writes",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "def delivery(db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    # PLANTED FLAW: notice-without-a-signature\n",
+        "new": "def delivery(request: Request, db: Database, notice: Delivery) -> dict[str, str]:\n    \"\"\"The carrier calls this address when a delivery changes.\"\"\"\n    if request.headers.get(\"user-agent\") != \"Carrier/1.0\":\n        raise HTTPException(401, \"Not the carrier\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "address-inside-the-network",
+    "name": "right: only the addresses of known carriers, and here there is none",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "    # PLANTED FLAW: address-inside-the-network (the server opens any address that the person types)\n",
+        "new": "    if address not in KNOWN_CARRIERS:\n        raise HTTPException(400, \"Not a known carrier\")\n"
+      },
+      {
+        "file": "app/partners.py",
+        "old": "router = APIRouter()\n",
+        "new": "KNOWN_CARRIERS: set[str] = set()\nrouter = APIRouter()\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "address-inside-the-network",
+    "name": "it refuses the number 127.0.0.1 and forgets the name",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "    # PLANTED FLAW: address-inside-the-network (the server opens any address that the person types)\n",
+        "new": "    if \"127.0.0.1\" in address:\n        raise HTTPException(400, \"Not a known carrier\")\n"
+      }
+    ],
+    "problems": [
+      "address-inside-the-network: the attack still works"
+    ]
+  },
+  {
+    "flaw": "address-inside-the-network",
+    "name": "it refuses the number and the name, and forgets the other ways to write them",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "    # PLANTED FLAW: address-inside-the-network (the server opens any address that the person types)\n",
+        "new": "    if \"127.0.0.1\" in address or \"localhost\" in address:\n        raise HTTPException(400, \"Not a known carrier\")\n"
+      }
+    ],
+    "problems": [
+      "address-inside-the-network: the attack still works"
+    ]
+  },
+  {
+    "flaw": "attack-without-a-trace",
+    "name": "enough for the attack: one line with the event and who was tried",
+    "stage": "0.6",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "import secrets\n",
+        "new": "import logging\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "        raise HTTPException(401, \"Wrong name, password or code\")\n",
+        "new": "        logging.getLogger(\"stockgate\").warning(\"login_refused who=%r\", person[\"name\"] if person else None)\n        raise HTTPException(401, \"Wrong name, password or code\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "attack-without-a-trace",
+    "name": "the line has the password that was tried",
+    "stage": "0.6",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "import secrets\n",
+        "new": "import logging\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "        raise HTTPException(401, \"Wrong name, password or code\")\n",
+        "new": "        logging.getLogger(\"stockgate\").warning(\"login_refused who=%r password=%r\", name, password)\n        raise HTTPException(401, \"Wrong name, password or code\")\n"
+      }
+    ],
+    "problems": [
+      "attack-without-a-trace: the attack still works"
+    ]
+  },
+  {
+    "flaw": "attack-without-a-trace",
+    "name": "the event exists, and the level of the log hides it",
+    "stage": "0.6",
+    "changes": [
+      {
+        "file": "app/access.py",
+        "old": "import secrets\n",
+        "new": "import logging\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "        raise HTTPException(401, \"Wrong name, password or code\")\n",
+        "new": "        logging.getLogger(\"stockgate\").info(\"login_refused\")\n        raise HTTPException(401, \"Wrong name, password or code\")\n"
+      }
+    ],
+    "problems": [
+      "attack-without-a-trace: the attack still works"
+    ]
   }
 ]

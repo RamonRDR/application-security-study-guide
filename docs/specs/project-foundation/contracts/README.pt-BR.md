@@ -15,11 +15,11 @@ O [manifesto](../../../../curriculum/manifest.json) é o inventário planejado, 
 
 ## Referência
 
-Doze categorias, com 100 registros no total. Os campos de cada registro são definidos no Sprint 5.
+Doze categorias, com 100 registros no total. O número de registros de cada categoria é o `targetEntries` do manifesto. Cada categoria é uma página de [`reference`](../../../../reference/README.pt-BR.md), e cada registro tem um título único e estes campos, nesta ordem: para que serve, forma, exemplo, cuidado e links para a aula e para uma página oficial. Os títulos e o código são iguais nos três idiomas. [`tests/test_reference.py`](../../../../tests/test_reference.py) prova este contrato.
 
 ## Stockgate
 
-O [Stockgate](../../../../stockgate/0.1/app/main.py) guarda o banco e os documentos na pasta de `STOCKGATE_DATA`, ou em `data`. `GET /health` devolve 200 e a versão. A versão tem uma só fonte, `app/__init__.py`, e começa com o nome da pasta da etapa. Qualquer outra máquina ou nome de host recebe 403. A [lista de falhas](../../../../stockgate/flaws.json) tem os campos `id`, `module`, `fixedIn` e `owasp`; cada falha aberta é marcada no código com `PLANTED FLAW:` e o ID dela, e uma etapa seguinte remove a marca junto com a falha.
+O [Stockgate](../../../../stockgate/0.1/app/main.py) guarda o banco e os documentos na pasta de `STOCKGATE_DATA`, ou em `data`. `GET /health` devolve 200 e a versão. A versão tem uma só fonte, `app/__init__.py`, e começa com o nome da pasta da etapa. Qualquer outra máquina ou nome de host recebe 403. A [lista de falhas](../../../../stockgate/flaws.json) tem os campos `id`, `module`, `fixedIn` e `owasp`; cada falha aberta é marcada no código com `PLANTED FLAW:` e o ID dela, e uma etapa seguinte remove a marca junto com a falha. A partir da etapa 0.6, `STOCKGATE_FEED_KEYS`, `STOCKGATE_CARRIER_KEYS` e `STOCKGATE_CARRIERS` dão as chaves e as transportadoras conhecidas, e sem elas o portal recusa. A etapa 1.0 escreve uma linha JSON para cada evento de segurança em `events/<day>.jsonl`, na mesma pasta, e `python -m app.alerts` lê esses arquivos. O `.github/workflows/security.yml` dela é um exemplo para ler, e o GitHub não o executa dali.
 
 ## Prática
 

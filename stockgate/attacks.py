@@ -20,6 +20,7 @@ from contextlib import closing, contextmanager
 
 ATTACKS = {}
 MARK = "<script>practice()</script>"
+PDF = "%PDF-1.7 "
 HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)" value="([^"]*)"')
 
 
@@ -126,7 +127,7 @@ def _(portal):
     """Three ways to surprise the code: a huge number, a huge number in a notice and a huge name."""
     ana = visitor(portal, "ana")
     answers = [ana.get("/orders/" + "9" * 30), ana.post_json("/webhooks/deliveries", {"order": 10**30, "status": "sent"}),
-               ana.upload("/orders/1/documents", "a" * 300 + ".txt", "practice")]
+               ana.upload("/orders/1/documents", "a" * 300 + ".pdf", PDF)]
     return any("Traceback" in text or "sqlite" in text.lower() for _status, _headers, text in answers)
 
 
@@ -180,9 +181,9 @@ def _(portal):
 def _(portal):
     """The page is one door. The forms and the documents of the same order are others."""
     ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
-    bruno.upload("/orders/3/documents", "contract.txt", "only for Vale Verde")
+    bruno.upload("/orders/3/documents", "contract.pdf", PDF + "only for Vale Verde")
     if "Wooden pallets" in ana.get("/orders/3")[2] or \
-            "only for Vale Verde" in ana.get("/orders/3/document", name="contract.txt")[2]:
+            "only for Vale Verde" in ana.get("/orders/3/document", name="contract.pdf")[2]:
         return True
     ana.get("/orders")
     ana.post("/orders/3/comments", text="ana was here")
@@ -288,18 +289,29 @@ def _(portal):
 
 @attack("file-outside-the-folder")
 def _(portal):
+    """Two ways out of the folder: a relative path, with both kinds of bar, and a whole path."""
     ana = visitor(portal, "ana")
-    ana.upload("/orders/1/documents", "note.txt", "practice")
-    return "SQLite format 3" in ana.get("/orders/1/document", name="../../stockgate.db")[2]
+    ana.get("/orders/1")
+    ana.upload("/orders/1/documents", "note.pdf", PDF)
+    names = ("../../stockgate.db", "..\\..\\stockgate.db", str(portal.data / "stockgate.db"))
+    return any("SQLite format 3" in ana.get("/orders/1/document", name=name)[2] for name in names)
 
 
 @attack("page-sent-as-a-document")
 def _(portal):
+    """The browser of the reader follows the type of the answer, and guesses it when nobody forbids that."""
     ana = visitor(portal, "ana")
-    ana.upload("/orders/1/documents", "invoice.html", MARK)
-    _status, headers, text = ana.get("/orders/1/document", name="invoice.html")
-    return MARK in text and headers.get_content_type() == "text/html" \
-        and not headers.get("Content-Disposition", "").startswith("attachment")
+    ana.get("/orders/1")
+    names = ("invoice.html", "invoice.svg", "invoice.pdf")
+    for name in names:
+        ana.upload("/orders/1/documents", name, MARK)
+    for name in names:
+        _status, headers, text = ana.get("/orders/1/document", name=name)
+        as_page = headers.get_content_type() in ("text/html", "image/svg+xml", "application/xhtml+xml")
+        saved = headers.get("Content-Disposition", "").startswith("attachment")
+        if MARK in text and not saved and (as_page or headers.get("X-Content-Type-Options") != "nosniff"):
+            return True
+    return False
 
 
 @contextmanager
@@ -326,9 +338,14 @@ def internal_service():
 
 @attack("address-inside-the-network")
 def _(portal):
+    """The same machine has more than one name, so a list of forbidden names is never complete."""
     ana = visitor(portal, "ana")
+    ana.get("/orders/1")
     with internal_service() as address:
-        return "for this machine only" in ana.post("/orders/1/tracking", address=address)[2]
+        # Windows does not read the whole number as an address, and every system accepts capital letters in a name.
+        others = ("localhost", "LOCALHOST", "2130706433")
+        names = [address] + [address.replace("127.0.0.1", name) for name in others]
+        return any("for this machine only" in ana.post("/orders/1/tracking", address=name)[2] for name in names)
 
 
 @attack("notice-without-a-signature")
@@ -339,7 +356,8 @@ def _(portal):
 
 @attack("attack-without-a-trace")
 def _(portal):
-    """The log must name the event. Stage 1.0 defines this word."""
+    """The log must name the event with this word. A guess is often almost the password, so it must not be there."""
     for number in range(3):
         Browser(portal).log_in("bruno", "guess-%d" % number)
-    return "login_refused" not in portal.log.read_text(encoding="utf-8", errors="replace")
+    text = portal.log.read_text(encoding="utf-8", errors="replace")
+    return "login_refused" not in text or "guess-" in text
