@@ -5,3 +5,4 @@
 ## Unreleased
 
 - Basic documents, a small sample program with its defenses tested and CI on Ubuntu and Windows.
+- Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockgate 0.1 with 22 planted flaws and one attack for each, which replaces the sample program.

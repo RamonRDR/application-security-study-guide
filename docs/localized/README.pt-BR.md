@@ -4,10 +4,14 @@
 
 **Estude. Entenda. Pratique.**
 
-Um guia gratuito e independente de segurança defensiva de aplicações para quem desenvolve backend, em inglês, português e espanhol. Está planejado para depois do guia Backend Capstone.
+Um guia gratuito e independente de segurança defensiva de aplicações para quem desenvolve backend, em inglês, português e espanhol. Você recebe um portal com falhas plantadas. Prova cada falha com um teste, corrige a causa e mostra que o ataque parou, sempre na sua própria máquina. O projeto é o Stockgate, o portal de fornecedores de uma empresa fictícia, com Python, FastAPI e SQLite.
 
-**Estado:** reservado. O currículo ainda não foi definido, e nenhuma aula foi publicada.
+**Estado:** em desenvolvimento. A primeira etapa do Stockgate está pronta, e nenhuma aula foi publicada ainda.
+
+> **Aviso:** a pasta `stockgate` tem falhas de propósito. Execute-a só na sua máquina, nunca a publique e nunca teste um sistema sem a permissão do dono.
 
 - [Roadmap](../roadmap.pt-BR.md)
+- [Especificação](../specs/project-foundation/specification.pt-BR.md)
+- [O que os outros guias já ensinam](../specs/project-foundation/overlap-map.pt-BR.md)
 - [Como contribuir](CONTRIBUTING.pt-BR.md)
 - [Licença MIT](../../LICENSE)

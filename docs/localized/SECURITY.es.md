@@ -4,4 +4,6 @@
 
 No publiques credenciales, datos personales ni detalles explotables en issues públicas. Contacta al mantenedor en privado mediante la página de contacto del portafolio público, con la revisión afectada, una reproducción mínima y segura y el impacto. Todavía no hay una release estable.
 
+Los fallos de `stockgate` marcados en su código e incluidos en `stockgate/flaws.json` están plantados para el estudio, con contraseñas y claves inventadas. No son vulnerabilidades que haya que informar. Algo que permita que un ataque salga del equipo del estudiante, o un fallo que una etapa dice haber corregido, sí lo es: por favor, infórmalo.
+
 Los ejemplos usan datos ficticios y se ejecutan localmente. Las actions se fijan por el SHA completo del commit; informa en privado una versión fijada vulnerable. Las comprobaciones de secretos son heurísticas, no una auditoría de seguridad completa.
