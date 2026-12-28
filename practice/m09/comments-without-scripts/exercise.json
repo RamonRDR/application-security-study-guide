@@ -1,0 +1,97 @@
+{
+  "startProblems": [
+    "test_a_link_that_is_not_of_the_web_is_refused",
+    "test_an_old_comment_keeps_its_text_and_loses_its_bad_link",
+    "test_every_answer_has_a_policy_without_inline_scripts",
+    "test_the_data_for_the_script_stay_data",
+    "test_the_name_is_complete_in_the_attribute",
+    "test_the_name_of_the_author_adds_no_attribute_and_no_element",
+    "test_the_page_has_no_script_and_no_handler_of_its_own",
+    "test_the_reader_sees_what_was_typed",
+    "test_the_script_receives_the_comments_in_order",
+    "test_the_text_of_a_comment_adds_no_element"
+  ],
+  "defects": [
+    {
+      "name": "safe comes back, because a comment showed &lt;",
+      "file": "app/templates/trail.html",
+      "old": "{{ comment.text }}",
+      "new": "{{ comment.text|safe }}",
+      "fails": [
+        "test_the_reader_sees_what_was_typed",
+        "test_the_script_receives_the_comments_in_order",
+        "test_the_text_of_a_comment_adds_no_element"
+      ]
+    },
+    {
+      "name": "the attribute has no quotes",
+      "file": "app/templates/trail.html",
+      "old": "data-author=\"{{ comment.author }}\"",
+      "new": "data-author={{ comment.author }}",
+      "fails": [
+        "test_the_name_is_complete_in_the_attribute",
+        "test_the_name_of_the_author_adds_no_attribute_and_no_element"
+      ]
+    },
+    {
+      "name": "the data are escaped as HTML and not as JSON",
+      "file": "app/templates/trail.html",
+      "old": "{{ comments|tojson }}",
+      "new": "{{ comments }}",
+      "fails": [
+        "test_the_data_for_the_script_stay_data",
+        "test_the_script_receives_the_comments_in_order"
+      ]
+    },
+    {
+      "name": "the text is also escaped when it is saved",
+      "file": "app/main.py",
+      "old": "(author, text, link))",
+      "new": "(author, text.replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\"), link))",
+      "fails": [
+        "test_the_data_for_the_script_stay_data",
+        "test_the_reader_sees_what_was_typed",
+        "test_the_script_receives_the_comments_in_order"
+      ]
+    },
+    {
+      "name": "the link is refused by a list of bad beginnings",
+      "file": "app/links.py",
+      "old": "    return parts.scheme in (\"http\", \"https\") and bool(parts.hostname)",
+      "new": "    return bool(link) and not link.startswith((\"javascript:\", \"data:\"))",
+      "fails": [
+        "test_a_link_that_is_not_of_the_web_is_refused"
+      ]
+    },
+    {
+      "name": "the link is checked only when it arrives",
+      "file": "app/templates/trail.html",
+      "old": "{% if comment.link is web_address %}",
+      "new": "{% if comment.link %}",
+      "fails": [
+        "test_an_old_comment_keeps_its_text_and_loses_its_bad_link"
+      ]
+    },
+    {
+      "name": "the policy accepts scripts inside the page",
+      "file": "app/main.py",
+      "old": "script-src 'self';",
+      "new": "script-src 'self' 'unsafe-inline';",
+      "fails": [
+        "test_every_answer_has_a_policy_without_inline_scripts"
+      ]
+    },
+    {
+      "name": "every comment with a less-than sign is refused",
+      "file": "app/main.py",
+      "old": "        if link and not",
+      "new": "        if \"<\" in text:\n            raise HTTPException(422, \"No HTML\")\n        if link and not",
+      "fails": [
+        "test_the_data_for_the_script_stay_data",
+        "test_the_reader_sees_what_was_typed",
+        "test_the_script_receives_the_comments_in_order",
+        "test_the_text_of_a_comment_adds_no_element"
+      ]
+    }
+  ]
+}

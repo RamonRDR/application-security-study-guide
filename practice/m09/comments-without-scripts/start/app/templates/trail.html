@@ -1,0 +1,36 @@
+{# This page has defects on purpose. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lake trail</title>
+</head>
+<body>
+  <h1>Lake trail</h1>
+  <p><label>Show only the comments with <input id="word"></label> <button onclick="filter()">Filter</button> <span id="total"></span></p>
+  {% for comment in comments %}
+  <article class="comment" data-author={{ comment.author }}>
+    <h2>{{ comment.author }}</h2>
+    <p class="text">{{ comment.text|safe }}</p>
+    {% if comment.link %}<a class="link" href="{{ comment.link }}">Link of the visitor</a>{% endif %}
+  </article>
+  {% endfor %}
+  <form method="post" action="/comments">
+    <p><label>Name <input name="author" maxlength="40" required></label></p>
+    <p><label>Comment <textarea name="text" maxlength="500" required></textarea></label></p>
+    <p><label>Link <input name="link" maxlength="200"></label></p>
+    <button>Send</button>
+  </form>
+  <script>
+    var comments = {{ data|safe }};
+    function filter() {
+      var word = document.getElementById("word").value.toLowerCase(), shown = 0;
+      document.querySelectorAll(".comment").forEach(function (article, number) {
+        article.hidden = !comments[number].text.toLowerCase().includes(word);
+        shown += article.hidden ? 0 : 1;
+      });
+      document.getElementById("total").innerHTML = shown + " with " + word;
+    }
+  </script>
+</body>
+</html>

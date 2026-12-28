@@ -1,0 +1,86 @@
+{
+  "startProblems": [
+    "test_a_filter_never_adds_the_repairs_of_someone_else",
+    "test_a_note_on_the_repair_of_someone_else_is_not_saved",
+    "test_a_pickup_with_one_repair_of_someone_else_books_nothing",
+    "test_a_repair_of_someone_else_is_not_shown",
+    "test_the_file_has_only_the_repairs_of_the_customer",
+    "test_the_files_have_the_lines_of_each_person",
+    "test_the_name_in_the_body_does_not_cancel_for_someone_else",
+    "test_the_state_of_a_repair_of_someone_else_does_not_show"
+  ],
+  "defects": [
+    {
+      "name": "the customer of the filter takes the place of the rule",
+      "file": "app/store.py",
+      "old": "SELECT * FROM repairs WHERE {REACH} AND (:status",
+      "new": "SELECT * FROM repairs WHERE ({REACH} OR customer = :customer) AND (:status",
+      "fails": [
+        "test_a_filter_never_adds_the_repairs_of_someone_else"
+      ]
+    },
+    {
+      "name": "the rule forgets the attendant",
+      "file": "app/store.py",
+      "old": "(:shop OR customer = :person)",
+      "new": "(customer = :person)",
+      "fails": [
+        "test_a_pickup_with_one_repair_of_someone_else_books_nothing",
+        "test_the_attendant_sees_and_filters_all_the_repairs",
+        "test_the_attendant_works_with_the_repair_of_a_customer",
+        "test_the_files_have_the_lines_of_each_person"
+      ]
+    },
+    {
+      "name": "the change is made without asking for the owner",
+      "file": "app/store.py",
+      "old": "        self.find(repair_id)\n        self.db.execute(f\"UPDATE repairs SET {what} WHERE {REACH} AND id = :id\"",
+      "new": "        self.db.execute(f\"UPDATE repairs SET {what} WHERE id = :id\"",
+      "fails": [
+        "test_a_note_on_the_repair_of_someone_else_is_not_saved"
+      ]
+    },
+    {
+      "name": "the refusal says that the repair exists",
+      "file": "app/store.py",
+      "old": "        if repair is None:\n            raise HTTPException(404, \"No such repair\")",
+      "new": "        if repair is None:\n            if self.db.execute(\"SELECT 1 FROM repairs WHERE id = ?\", (repair_id,)).fetchone():\n                raise HTTPException(403, \"This repair is not yours\")\n            raise HTTPException(404, \"No such repair\")",
+      "fails": [
+        "test_a_note_on_the_repair_of_someone_else_is_not_saved",
+        "test_a_pickup_with_one_repair_of_someone_else_books_nothing",
+        "test_a_repair_of_someone_else_is_not_shown",
+        "test_the_name_in_the_body_does_not_cancel_for_someone_else",
+        "test_the_state_of_a_repair_of_someone_else_does_not_show"
+      ]
+    },
+    {
+      "name": "the pickup saves each repair before it looks at the next",
+      "file": "app/repairs.py",
+      "old": "body.day.isoformat())\n    repairs.db.commit()",
+      "new": "body.day.isoformat())\n        repairs.db.commit()",
+      "fails": [
+        "test_a_pickup_with_one_repair_of_someone_else_books_nothing",
+        "test_a_pickup_with_one_repair_that_waits_books_nothing"
+      ]
+    },
+    {
+      "name": "the file asks the database by itself",
+      "file": "app/repairs.py",
+      "old": "for row in repairs.search())",
+      "new": "for row in repairs.db.execute(\"SELECT * FROM repairs ORDER BY id\"))",
+      "fails": [
+        "test_the_file_has_only_the_repairs_of_the_customer",
+        "test_the_files_have_the_lines_of_each_person"
+      ]
+    },
+    {
+      "name": "the customer may change the status",
+      "file": "app/repairs.py",
+      "old": "    if person.role != \"shop\":\n        raise HTTPException(403, \"Only the shop changes the status\")\n",
+      "new": "",
+      "fails": [
+        "test_the_attendant_works_with_the_repair_of_a_customer"
+      ]
+    }
+  ]
+}

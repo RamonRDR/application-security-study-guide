@@ -1,0 +1,103 @@
+{
+  "documents": [
+    "review.md"
+  ],
+  "startProblems": [
+    "review.md: still has TODO",
+    "test_act_as_another_person_after_a_true_login",
+    "test_act_as_another_person_with_a_text_that_anyone_can_write",
+    "test_act_as_another_person_with_what_the_code_says",
+    "test_act_with_more_power_than_the_house_gave",
+    "test_change_what_belongs_to_another_person",
+    "test_read_what_belongs_to_another_company",
+    "test_read_what_opens_a_door_of_another_person"
+  ],
+  "defects": [
+    {
+      "name": "the header still wins over a true login",
+      "file": "app/access.py",
+      "old": "    member: sqlite3.Row | None = db",
+      "new": "    if name is not None:\n        name = request.headers.get(\"x-remote-member\", name)\n    member: sqlite3.Row | None = db",
+      "fails": [
+        "test_act_as_another_person_after_a_true_login"
+      ]
+    },
+    {
+      "name": "a machine without the setting does not start",
+      "file": "app/settings.py",
+      "old": "os.environ.get(\"ROOMS_KEY\")",
+      "new": "os.environ[\"ROOMS_KEY\"]",
+      "fails": [
+        "test_a_company_reads_the_own_invoices",
+        "test_a_member_books_moves_and_cancels",
+        "test_a_member_changes_the_own_phone",
+        "test_act_as_another_person_after_a_true_login",
+        "test_act_as_another_person_with_a_text_that_anyone_can_write",
+        "test_act_as_another_person_with_what_the_code_says",
+        "test_act_with_more_power_than_the_house_gave",
+        "test_change_what_belongs_to_another_person",
+        "test_read_what_belongs_to_another_company",
+        "test_read_what_opens_a_door_of_another_person",
+        "test_the_calendar_still_says_who_has_each_hour",
+        "test_the_login_accepts_the_right_password_only",
+        "test_the_manager_moves_and_cancels_for_a_member",
+        "test_the_manager_sees_the_members_and_every_invoice",
+        "test_the_public_site_reads_the_rooms_without_a_login"
+      ]
+    },
+    {
+      "name": "the old key stays as the last option, without a warning",
+      "file": "app/settings.py",
+      "old": "secrets.token_hex(SHORTEST).encode()",
+      "new": "b\"rooms-secret\"",
+      "fails": [
+        "test_act_as_another_person_with_what_the_code_says"
+      ]
+    },
+    {
+      "name": "the profile has a list of fields, and the company is in it",
+      "file": "app/members.py",
+      "old": "body: Profile) -> None:\n    if body.phone is not None:\n        db.execute(\"UPDATE members SET phone = ? WHERE id = ?\", (body.phone, member[\"id\"]))\n",
+      "new": "body: dict[str, str]) -> None:\n    for field in {\"phone\", \"company\"} & set(body):\n        db.execute(f\"UPDATE members SET {field} = ? WHERE id = ?\", (body[field], member[\"id\"]))\n",
+      "fails": [
+        "test_act_with_more_power_than_the_house_gave"
+      ]
+    },
+    {
+      "name": "the invoice is only for the company, and the manager loses it",
+      "file": "app/invoices.py",
+      "old": "WHERE id = ? AND (company = ? OR ? = 'manager')\",\n                     (invoice, member[\"company\"], member[\"role\"]))",
+      "new": "WHERE id = ? AND company = ?\", (invoice, member[\"company\"]))",
+      "fails": [
+        "test_the_manager_sees_the_members_and_every_invoice"
+      ]
+    },
+    {
+      "name": "any member of the house moves a booking",
+      "file": "app/bookings.py",
+      "old": "\"UPDATE bookings SET hour = ? WHERE id = ? AND (member = ? OR ? = 'manager')\",\n                          (body.hour, booking, member[\"id\"], member[\"role\"]))",
+      "new": "\"UPDATE bookings SET hour = ? WHERE id = ?\", (body.hour, booking))",
+      "fails": [
+        "test_change_what_belongs_to_another_person"
+      ]
+    },
+    {
+      "name": "the calendar still has the code of the door",
+      "file": "app/bookings.py",
+      "old": "(\"id\", \"hour\", \"by\", \"company\")",
+      "new": "(\"id\", \"hour\", \"by\", \"company\", \"door_code\")",
+      "fails": [
+        "test_read_what_opens_a_door_of_another_person"
+      ]
+    },
+    {
+      "name": "the calendar shows only the own hours",
+      "file": "app/bookings.py",
+      "old": "for row in db.execute(ALL + \" WHERE room = ? AND day = ? ORDER BY hour\", (room, day.isoformat()))]",
+      "new": "for row in db.execute(ALL + \" WHERE room = ? AND day = ? AND member = ? ORDER BY hour\", (room, day.isoformat(), member[\"id\"]))]",
+      "fails": [
+        "test_the_calendar_still_says_who_has_each_hour"
+      ]
+    }
+  ]
+}
