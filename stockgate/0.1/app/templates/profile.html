@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<p>{{ greeting }}</p>
+<p>{{ person.name }}, {{ person.company }}, {{ person.role }}</p>
+<form method="post">
+  <label>Phone <input name="phone" value="{{ person.phone }}" required></label>
+  <label>Greeting <input name="greeting" value="{{ person.greeting }}" required></label>
+  <button>Save</button>
+</form>
+{% endblock %}

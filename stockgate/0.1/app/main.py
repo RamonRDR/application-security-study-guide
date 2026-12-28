@@ -1,0 +1,54 @@
+"""Stage 0.1: the portal works, and its flaws are planted. Each one is marked in the code."""
+import traceback
+from collections.abc import Awaitable, Callable
+from ipaddress import ip_address
+
+from fastapi import FastAPI, Request
+from fastapi.responses import PlainTextResponse, Response
+
+from app import __version__, access, orders, partners, people
+from app.database import prepare
+from app.pages import go_to
+from app.settings import data_folder
+
+LOCAL_NAMES = {"127.0.0.1", "localhost"}
+
+
+def is_local(request: Request) -> bool:
+    """The practice rule: this portal answers only to the machine that runs it."""
+    client = request.client.host if request.client else ""
+    try:
+        return ip_address(client).is_loopback and request.url.hostname in LOCAL_NAMES
+    except ValueError:
+        return False
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="Stockgate", version=__version__)
+    app.state.folder = data_folder()
+    prepare(app.state.folder)
+
+    # PLANTED FLAW: page-inside-another-page (no answer tells the browser to refuse it)
+    # PLANTED FLAW: form-sent-by-another-site (no form proves that it came from the portal)
+    # PLANTED FLAW: attack-without-a-trace (nothing records a refused login)
+    @app.middleware("http")
+    async def only_this_machine(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+        if not is_local(request):
+            return PlainTextResponse("This practice portal answers only to its own machine", 403)
+        try:
+            return await call_next(request)
+        except Exception:
+            # PLANTED FLAW: error-with-details
+            return PlainTextResponse(traceback.format_exc(), 500)
+
+    @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok", "version": __version__}
+
+    @app.get("/", include_in_schema=False)
+    def home() -> Response:
+        return go_to("/orders")
+
+    for module in (access, people, orders, partners):
+        app.include_router(module.router)
+    return app
