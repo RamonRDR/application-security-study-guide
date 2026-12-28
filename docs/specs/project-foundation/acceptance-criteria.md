@@ -55,6 +55,17 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-05.03 · In Stockgate 1.0 the attacks of the 22 flaws fail, in 0.6 only the one without a trace works, and the normal uses pass in both
 - [x] AC-05.04 · The path of a learner, from the end of M06 to the end of M08, was run in one folder with old documents, and the checker accepted every module
 - [x] AC-05.05 · The checker accepts the right fixes of the flaws of M07 and M08 and rejects the wrong ones, each with the exact problems expected
-- [ ] AC-05.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-05.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-05.08 · Authorized squash and check of main after the merge
+- [x] AC-05.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-05.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-05.08 · Authorized squash and check of main after the merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Eight projects with solutions in three languages: three Junior, three Mid-level and two Senior
+- [x] AC-06.02 · 36 quizzes, 12 challenges, 24 questions and three mock interviews of 30, 45 and 60 minutes, each with its answer
+- [x] AC-06.03 · The fixed tests accept the answer of each project and challenge, and refuse the start and every planted defect, also the ones that close the flaw by breaking the function
+- [x] AC-06.04 · The pages of the assessments are equal to their data, and 16 quizzes are proven by running them
+- [x] AC-06.05 · Tests fail when a count, a language, an answer or a link to a lesson is missing
+- [ ] AC-06.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-06.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-06.08 · Authorized squash and check of main after the merge

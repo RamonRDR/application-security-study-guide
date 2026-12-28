@@ -24,3 +24,11 @@ python -m scripts.security_smoke
 ```
 
 El mismo comando demuestra el verificador de la práctica, `practice/check.py`, contra los ejemplos de `practice/fixes.json`.
+
+Los proyectos de M09 y los desafíos de M11 están en `practice/m09` y `practice/m11`, cada uno con un inicio, una respuesta, pruebas fijas y defectos plantados. Las páginas de los quizzes, desafíos y entrevistas vienen de los archivos de `assessments`: edita esos archivos y crea las páginas de nuevo. En el mismo entorno, demuestra un ejercicio y los quizzes que tienen una comprobación:
+
+```bash
+python -m scripts.practice_contract m09/search-without-injection
+python -m scripts.assessments --write
+python -m scripts.assessments --run
+```

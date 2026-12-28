@@ -27,6 +27,14 @@ O [Stockgate](../../../../stockgate/0.1/app/main.py) guarda o banco e os documen
 
 [`practice/fixes.json`](../../../../practice/fixes.json) tem exemplos de correção, certos e errados, com os problemas exatos que cada um deve causar. `scripts/security_smoke.py` prova esses exemplos no CI e também que toda etapa passa nos usos normais.
 
+## Projetos e avaliações
+
+O [`practice/exercise.py`](../../../../practice/exercise.py) inicia um projeto ou um desafio em uma pasta nova e o confere. Ele copia o trabalho, executa ali os testes fixos do exercício e nunca muda a pasta do aluno. O `test_attacks.py` tenta a falha e o `test_uses.py` usa o serviço normalmente, então uma correção que quebra a função é recusada. Quando o exercício pede testes, ele também planta defeitos e espera que os testes do aluno os percebam. Em um documento, ele só procura partes em aberto. Ele executa o código daquela pasta, então use-o só com o seu próprio trabalho.
+
+Cada `exercise.json` indica a etapa, quando há uma, os problemas do início e os defeitos plantados, com os testes que precisam falhar. O [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova tudo isso. Os arquivos errados de propósito dizem isso nas primeiras linhas. O [`scripts/projects.py`](../../../../scripts/projects.py) compara as páginas dos projetos com os arquivos.
+
+Os arquivos de [`assessments`](../../../../assessments/quizzes.json) são a fonte de `quizzes`, `challenges` e `interviews`. Ninguém edita essas páginas à mão: `python -m scripts.assessments --write` as cria, e o CI recusa uma página diferente. Cada registro tem um ID que não muda e pelo menos uma aula.
+
 ## Learning Hub
 
 O consumidor, o lock e os casos negativos chegam no Sprint 7.

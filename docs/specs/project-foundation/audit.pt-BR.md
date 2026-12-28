@@ -72,3 +72,17 @@ Conferido localmente em 28/12/2026 no Linux:
 Limites conhecidos da etapa 1.0, que as aulas explicam: um documento não passa por antivírus, uma mudança de preço ou de perfil não deixa evento, um endereço ainda pode tentar muitos nomes, e ninguém lê os alertas se uma pessoa ou um agendamento não os executar.
 
 Não verificado: os comandos PowerShell, que não foram executados, e o pipeline de exemplo no GitHub.
+
+## Sprint 6
+
+O Sprint 5 foi encerrado em 28/12/2026: o PR 6 entrou por squash como `f48f175`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- Os testes fixos aceitam as 20 respostas dos projetos e desafios, e recusam os 20 inícios e os 126 defeitos plantados, cada um com exatamente os testes esperados. O CI repete tudo no Ubuntu, e as respostas e os inícios no Windows.
+- Onde o início tem uma falha, ela também foi tentada à mão contra o serviço em execução, antes e depois da correção. As saídas mostradas nas soluções vêm dessas execuções. O projeto dos comentários foi aberto no Chromium.
+- Os testes de requisições simultâneas decidem a ordem eles mesmos. Cada um foi executado pelo menos 20 vezes, com o mesmo resultado.
+- As respostas de 16 quizzes são provadas pela execução, e o CI repete isso nos dois sistemas. As outras foram revisadas por leitura, algumas com a documentação.
+- As pessoas, as empresas, os logs e os endereços são inventados. Todo ataque fica na máquina do aluno.
+
+Não verificado: os projetos e desafios em uma máquina Windows, passo a passo como um aluno; lá o CI executa só os testes deles. Nenhum arquivo CSV foi aberto em uma planilha de verdade. Nenhuma outra pessoa fez um projeto do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo. As horas de cada projeto são estimativas. Passar no verificador não prova que um serviço é seguro: cada página diz o que o verificador não vê.

@@ -1,7 +1,7 @@
 """Prove the exercises of practice/m09 and practice/m11: the answer passes, the start and each planted defect do not.
 
 `shape_errors` needs only the standard library. `prove` needs stockgate/requirements/dev.txt.
-The fixed tests of an exercise with code are always two files: test_attacks.py tries the flaw and test_uses.py uses the
+The fixed tests of an exercise with code always have two files: test_attacks.py tries the flaw and test_uses.py uses the
 service normally, so that a fix that closes the flaw by breaking the function is refused.
 """
 import re
