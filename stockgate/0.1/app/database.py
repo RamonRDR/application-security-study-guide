@@ -59,7 +59,7 @@ def prepare(folder: Path) -> None:
 
 
 def database(request: Request) -> Iterator[sqlite3.Connection]:
-    """One connection for each request, saved only when the request succeeds."""
+    """One connection for each request, saved only when the request succeeds and before the answer leaves."""
     connection = connect(request.app.state.folder)
     try:
         yield connection

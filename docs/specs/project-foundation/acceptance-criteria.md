@@ -24,6 +24,16 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-02.02 · Every output shown observed on Linux, and each limit of the verification written in the lesson or in the audit
 - [x] AC-02.03 · The checker accepts the right fix of two flaws and rejects the wrong ones, each with the exact problems expected
 - [x] AC-02.04 · The checker finds no problem in the normal use of Stockgate 0.1
-- [ ] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-02.06 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-02.07 · Authorized squash and check of main after the merge
+- [x] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-02.06 · Codex Review and separate audit on the exact HEAD
+- [x] AC-02.07 · Authorized squash and check of main after the merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Twenty-four lessons of M01, M02 and M03 in three languages, with the same code, answers and navigation
+- [x] AC-03.02 · In Stockgate 0.2 and 0.3, the attacks of every fixed flaw fail, the attacks of every open flaw still work and the normal uses pass
+- [x] AC-03.03 · The path of a learner, from the end of M00 to the end of M03, was run in one folder and the checker accepted M02 and M03
+- [x] AC-03.04 · The checker accepts the right fix of each of the eight flaws and rejects the wrong ones, each with the exact problems expected
+- [ ] AC-03.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-03.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-03.07 · Authorized squash and check of main after the merge

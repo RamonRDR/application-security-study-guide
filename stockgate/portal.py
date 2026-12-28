@@ -48,7 +48,7 @@ def running(stage):
         port = free_port()
         portal = Portal(stage, Path(folder) / "data", Path(folder) / "log.txt", "http://127.0.0.1:%d" % port)
         command = [sys.executable, "-m", "uvicorn", "--factory", "app.main:create_app",
-                   "--host", "127.0.0.1", "--port", str(port)]
+                   "--host", "127.0.0.1", "--port", str(port), "--no-proxy-headers"]
         environment = dict(os.environ, STOCKGATE_DATA=str(portal.data), PYTHONDONTWRITEBYTECODE="1")
         with portal.log.open("wb") as log:
             process = subprocess.Popen(command, cwd=stage, env=environment, stdout=log, stderr=subprocess.STDOUT)

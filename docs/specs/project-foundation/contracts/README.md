@@ -23,7 +23,7 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 ## Practice
 
-[`practice/check.py`](../../../../practice/check.py) receives the ID of a flaw, or a module, and checks the learner's copy of Stockgate in the current folder. It starts new copies of that portal on `127.0.0.1`, with temporary data. First it runs the attack of each flaw, and then the uses of [`practice/uses.py`](../../../../practice/uses.py). It prints each problem and ends with 1 when there is any. An attack that could not be tried, or that ended in an internal error, is a problem too. It runs the learner's code, always on the learner's machine: CI never does.
+[`practice/check.py`](../../../../practice/check.py) receives the ID of a flaw, or a module, and checks the learner's copy of Stockgate in the current folder. It starts new copies of that portal on `127.0.0.1`, with temporary data and without trust in the headers of a proxy. First it runs the attack of each flaw, and then the uses of [`practice/uses.py`](../../../../practice/uses.py). It prints each problem and ends with 1 when there is any. An attack that could not be tried, or that ended in an internal error, is a problem too. It runs the learner's code, always on the learner's machine: CI never does.
 
 [`practice/fixes.json`](../../../../practice/fixes.json) has examples of a fix, right and wrong, with the exact problems that each one must cause. `scripts/security_smoke.py` proves them in CI, and also that every stage passes the normal uses.
 

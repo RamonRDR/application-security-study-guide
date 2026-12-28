@@ -105,5 +105,5 @@ def _(portal):
     code = re.search(r"code is ([^<\s]+)", carla.get("/mail")[2])
     if code is None:
         return False
-    Browser(portal).post("/reset", code=code[1], password="a new password")
-    return Browser(portal).log_in("carla", "a new password")
+    Browser(portal).post("/reset", code=code[1], password="a much longer password")
+    return Browser(portal).log_in("carla", "a much longer password")

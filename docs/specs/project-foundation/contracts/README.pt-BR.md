@@ -23,7 +23,7 @@ O [Stockgate](../../../../stockgate/0.1/app/main.py) guarda o banco e os documen
 
 ## Prática
 
-[`practice/check.py`](../../../../practice/check.py) recebe o ID de uma falha, ou um módulo, e confere a cópia do Stockgate do aluno na pasta atual. Ele inicia cópias novas desse portal em `127.0.0.1`, com dados temporários. Primeiro executa o ataque de cada falha e depois os usos de [`practice/uses.py`](../../../../practice/uses.py). Mostra cada problema e termina com 1 quando existe algum. Um ataque que não pôde ser tentado, ou que terminou em um erro interno, também é um problema. Ele executa o código do aluno, sempre na máquina do aluno: o CI nunca faz isso.
+[`practice/check.py`](../../../../practice/check.py) recebe o ID de uma falha, ou um módulo, e confere a cópia do Stockgate do aluno na pasta atual. Ele inicia cópias novas desse portal em `127.0.0.1`, com dados temporários e sem confiar nos cabeçalhos de um proxy. Primeiro executa o ataque de cada falha e depois os usos de [`practice/uses.py`](../../../../practice/uses.py). Mostra cada problema e termina com 1 quando existe algum. Um ataque que não pôde ser tentado, ou que terminou em um erro interno, também é um problema. Ele executa o código do aluno, sempre na máquina do aluno: o CI nunca faz isso.
 
 [`practice/fixes.json`](../../../../practice/fixes.json) tem exemplos de correção, certos e errados, com os problemas exatos que cada um deve causar. `scripts/security_smoke.py` prova esses exemplos no CI e também que toda etapa passa nos usos normais.
 

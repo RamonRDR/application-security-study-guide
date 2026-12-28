@@ -27,3 +27,18 @@ Checked locally on 2026-12-28 on Linux:
 - The comment with `<b>` was opened in Chromium, and the word appears in bold.
 
 Not verified: the installation of Python, which was read in the official documentation, and the PowerShell commands, which were not run.
+
+## Sprint 3
+
+Sprint 2 closed on 2026-12-28: PR 3 squashed as `5747c88`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The code of M02 and M03 was extracted from the published English lessons and applied to one folder, from the end of M00 to the end of M03. The tests that prove a flaw failed before its fix and passed after it. The checker accepted both modules.
+- The threat model of M01 was written from the behavior and the code of stage 0.1. Its two diagrams were drawn with Mermaid in Chromium, and not on GitHub.
+- The behavior of the session cookie was seen in Chromium 159, on a local address without HTTPS.
+- A defect of Stockgate was found and fixed in the three stages: the answer left before the data was saved, so the next request could still see the old data.
+
+Known limits of stage 0.3, which the lessons explain: one password tried against many names passes, the second factor has no recovery, its secret is stored as plain text, and expired sessions stay in the table.
+
+Not verified: the PowerShell commands, which were not run, and the second factor with a real phone application.
