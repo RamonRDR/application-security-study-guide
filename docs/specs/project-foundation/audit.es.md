@@ -128,6 +128,7 @@ Verificado el 28/12/2026:
 - Los números de las notas de la versión se comparan con el currículo y las evaluaciones, y una prueba demuestra que un número incorrecto se detecta.
 - La descripción, el sitio, la licencia MIT y los 20 temas del repositorio corresponden al contenido y no necesitan cambios.
 - La política de seguridad ya no dice que no hay una release estable.
-- Este sprint cambia solo la presentación, las notas, los registros y sus comprobaciones. Las rutas congeladas son iguales a las de `e4d43fd`.
+- Una ejecución en Windows se detuvo mientras una copia de Stockgate se iniciaba: el programa que espera al portal leyó su propia petición, porque el sistema le dio el puerto que el portal iba a usar. `stockgate/portal.py` ahora lo intenta de nuevo, y una prueba repite el caso.
+- Además de ese archivo y su prueba, este sprint cambia solo la presentación, las notas, los registros y sus comprobaciones. Las demás rutas congeladas son iguales a las de `e4d43fd`.
 
 Este registro forma parte de la versión, así que se escribió antes de la etiqueta. La etiqueta, la release y la imagen de vista previa se verifican después de la publicación, fuera de este archivo.

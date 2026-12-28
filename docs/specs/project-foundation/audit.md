@@ -128,6 +128,7 @@ Checked on 2026-12-28:
 - The numbers of the release notes are compared with the curriculum and the assessments, and a test proves that a wrong number is found.
 - The description, the website, the MIT license and the 20 topics of the repository match the content and need no change.
 - The security policy no longer says that there is no stable release.
-- This sprint changes only the presentation, the notes, the records and their checks. The frozen paths are equal to the ones of `e4d43fd`.
+- One run on Windows stopped while a copy of Stockgate was starting: the program that waits for the portal read its own request, because the system gave it the port that the portal was going to use. `stockgate/portal.py` now tries again, and a test repeats the case.
+- Besides that file and its test, this sprint changes only the presentation, the notes, the records and their checks. The other frozen paths are equal to the ones of `e4d43fd`.
 
 This record is part of the version, so it was written before the tag. The tag, the release and the preview image are checked after the publication, outside this file.
