@@ -15,11 +15,11 @@ The [manifest](../../../../curriculum/manifest.json) is the planned inventory, c
 
 ## Reference
 
-Twelve categories with 100 entries in total. The fields of each entry are defined in Sprint 5.
+Twelve categories with 100 entries in total. The number of entries of each category is `targetEntries` in the manifest. Each category is one page of [`reference`](../../../../reference/README.md), and each entry has a unique heading and these fields, in this order: what it is for, form, example, caution, and links to the lesson and to an official page. The headings and the code are the same in the three languages. [`tests/test_reference.py`](../../../../tests/test_reference.py) proves this contract.
 
 ## Stockgate
 
-[Stockgate](../../../../stockgate/0.1/app/main.py) keeps its database and documents in the folder of `STOCKGATE_DATA`, or in `data`. `GET /health` returns 200 and the version. The version has one source, `app/__init__.py`, and begins with the name of the stage folder. Any other machine or host name receives 403. The [list of flaws](../../../../stockgate/flaws.json) has the fields `id`, `module`, `fixedIn` and `owasp`; each open flaw is marked in the code with `PLANTED FLAW:` and its ID, and a later stage removes the mark with the flaw.
+[Stockgate](../../../../stockgate/0.1/app/main.py) keeps its database and documents in the folder of `STOCKGATE_DATA`, or in `data`. `GET /health` returns 200 and the version. The version has one source, `app/__init__.py`, and begins with the name of the stage folder. Any other machine or host name receives 403. The [list of flaws](../../../../stockgate/flaws.json) has the fields `id`, `module`, `fixedIn` and `owasp`; each open flaw is marked in the code with `PLANTED FLAW:` and its ID, and a later stage removes the mark with the flaw. From stage 0.6, `STOCKGATE_FEED_KEYS`, `STOCKGATE_CARRIER_KEYS` and `STOCKGATE_CARRIERS` give the keys and the known carriers, and without them the portal refuses. Stage 1.0 writes one JSON line for each security event in `events/<day>.jsonl`, in the same folder, and `python -m app.alerts` reads these files. Its `.github/workflows/security.yml` is an example to read, and GitHub does not run it from there.
 
 ## Practice
 

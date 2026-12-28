@@ -15,11 +15,11 @@ El [manifiesto](../../../../curriculum/manifest.json) es el inventario planifica
 
 ## Referencia
 
-Doce categorías, con 100 registros en total. Los campos de cada registro se definen en el Sprint 5.
+Doce categorías, con 100 registros en total. El número de registros de cada categoría es el `targetEntries` del manifiesto. Cada categoría es una página de [`reference`](../../../../reference/README.es.md), y cada registro tiene un título único y estos campos, en este orden: para qué sirve, forma, ejemplo, cuidado y enlaces a la lección y a una página oficial. Los títulos y el código son iguales en los tres idiomas. [`tests/test_reference.py`](../../../../tests/test_reference.py) demuestra este contrato.
 
 ## Stockgate
 
-[Stockgate](../../../../stockgate/0.1/app/main.py) guarda la base de datos y los documentos en la carpeta de `STOCKGATE_DATA`, o en `data`. `GET /health` devuelve 200 y la versión. La versión tiene una sola fuente, `app/__init__.py`, y empieza con el nombre de la carpeta de la etapa. Cualquier otro equipo o nombre de host recibe 403. La [lista de fallos](../../../../stockgate/flaws.json) tiene los campos `id`, `module`, `fixedIn` y `owasp`; cada fallo abierto está marcado en el código con `PLANTED FLAW:` y su ID, y una etapa posterior elimina la marca junto con el fallo.
+[Stockgate](../../../../stockgate/0.1/app/main.py) guarda la base de datos y los documentos en la carpeta de `STOCKGATE_DATA`, o en `data`. `GET /health` devuelve 200 y la versión. La versión tiene una sola fuente, `app/__init__.py`, y empieza con el nombre de la carpeta de la etapa. Cualquier otro equipo o nombre de host recibe 403. La [lista de fallos](../../../../stockgate/flaws.json) tiene los campos `id`, `module`, `fixedIn` y `owasp`; cada fallo abierto está marcado en el código con `PLANTED FLAW:` y su ID, y una etapa posterior elimina la marca junto con el fallo. Desde la etapa 0.6, `STOCKGATE_FEED_KEYS`, `STOCKGATE_CARRIER_KEYS` y `STOCKGATE_CARRIERS` dan las claves y los transportistas conocidos, y sin ellas el portal rechaza. La etapa 1.0 escribe una línea JSON por cada evento de seguridad en `events/<day>.jsonl`, en la misma carpeta, y `python -m app.alerts` lee esos archivos. Su `.github/workflows/security.yml` es un ejemplo para leer, y GitHub no lo ejecuta desde ahí.
 
 ## Práctica
 

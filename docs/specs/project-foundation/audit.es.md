@@ -56,3 +56,19 @@ Verificado localmente el 28/12/2026 en Linux:
 Límites conocidos de la etapa 0.5, que las lecciones explican: las contraseñas tienen un hash rápido, la clave del feed está en el código, y las sesiones y cartas antiguas se quedan en la base de datos. M06 corrige los tres en la copia del estudiante. La etapa 0.6 terminada llega en el Sprint 5, junto con M07.
 
 No verificado: los comandos PowerShell, que no se ejecutaron, y otros navegadores.
+
+## Sprint 5
+
+El Sprint 4 se cerró el 28/12/2026: el PR 5 entró por squash como `e26a487`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- El código de M07 y M08 se extrajo de las lecciones publicadas en inglés y se aplicó en una sola carpeta, del final de M06 al final de M08, con una base de datos y documentos de una etapa anterior. Los documentos cambiaron de lugar sin pérdida. Las pruebas de las etapas terminadas pasaron allí, y el verificador atacó los 22 fallos y no encontró problemas.
+- El cliente de salida se probó con dos servidores locales con certificados propios: aceptó el nombre correcto y rechazó el certificado de otro nombre.
+- Los comandos del pipeline de ejemplo se ejecutaron uno por uno, y zizmor leyó el archivo sin ningún hallazgo. Ese día pip-audit no conocía fallos en los paquetes fijados, y esa respuesta puede cambiar.
+- Se abrieron todas las páginas oficiales de la referencia. Sus ejemplos vienen de Stockgate o dicen que son inventados.
+- Cuatro ataques son ahora más fuertes: una ruta completa y la barra de Windows, un dibujo con script, otros nombres del mismo equipo y un log que guarda la contraseña probada.
+
+Límites conocidos de la etapa 1.0, que las lecciones explican: un documento no pasa por un antivirus, un cambio de precio o de perfil no deja evento, una dirección todavía puede probar muchos nombres, y nadie lee las alertas si una persona o una programación no las ejecuta.
+
+No verificado: los comandos PowerShell, que no se ejecutaron, y el pipeline de ejemplo en GitHub.
