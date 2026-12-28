@@ -237,13 +237,24 @@ def _(portal):
     return False
 
 
+def fast_hashes(password, stored):
+    """The password alone, and joined to each other piece of the stored text, which may be its salt."""
+    salts = [b""]
+    for piece in re.split(r"[$:.]", stored):
+        salts.append(piece.encode())
+        if re.fullmatch(r"([0-9a-f]{2})+", piece):
+            salts.append(bytes.fromhex(piece))
+    return {hashlib.new(name, text).hexdigest() for name in ("md5", "sha1", "sha256", "sha512")
+            for salt in salts for text in (salt + password.encode(), password.encode() + salt)}
+
+
 @attack("fast-password-hash")
 def _(portal):
-    """Someone copied the database and tries a short list of passwords."""
+    """Someone copied the database and tries a short list of passwords. Each try takes almost no time."""
     with closing(sqlite3.connect(portal.data / "stockgate.db")) as copy:
-        stored = {value for (value,) in copy.execute("SELECT password FROM people")}
-    guesses = ("password", "123456", "ana-practice")
-    return any(hashlib.sha256(guess.encode()).hexdigest() in stored for guess in guesses)
+        stored = [value for (value,) in copy.execute("SELECT password FROM people")]
+    return any(set(re.split(r"[$:.]", value)) & fast_hashes(guess, value)
+               for value in stored for guess in ("password", "123456", "ana-practice"))
 
 
 @attack("key-in-the-code")

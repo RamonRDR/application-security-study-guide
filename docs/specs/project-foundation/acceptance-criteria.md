@@ -34,6 +34,16 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-03.02 · In Stockgate 0.2 and 0.3, the attacks of every fixed flaw fail, the attacks of every open flaw still work and the normal uses pass
 - [x] AC-03.03 · The path of a learner, from the end of M00 to the end of M03, was run in one folder and the checker accepted M02 and M03
 - [x] AC-03.04 · The checker accepts the right fix of each of the eight flaws and rejects the wrong ones, each with the exact problems expected
-- [ ] AC-03.05 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-03.06 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-03.07 · Authorized squash and check of main after the merge
+- [x] AC-03.05 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-03.06 · Codex Review and separate audit on the exact HEAD
+- [x] AC-03.07 · Authorized squash and check of main after the merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Twenty-two lessons of M04, M05 and M06 in three languages, with the same code, answers and navigation
+- [x] AC-04.02 · In Stockgate 0.4 and 0.5, the attacks of every fixed flaw fail, the attacks of every open flaw still work and the normal uses pass
+- [x] AC-04.03 · The path of a learner, from the end of M03 to the end of M06, was run in one folder and the checker accepted the three modules
+- [x] AC-04.04 · The checker accepts the right fixes of the flaws of M04, M05 and M06 and rejects the wrong ones, each with the exact problems expected
+- [ ] AC-04.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-04.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-04.07 · Authorized squash and check of main after the merge

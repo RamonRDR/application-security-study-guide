@@ -42,3 +42,17 @@ Checked locally on 2026-12-28 on Linux:
 Known limits of stage 0.3, which the lessons explain: one password tried against many names passes, the second factor has no recovery, its secret is stored as plain text, and expired sessions stay in the table.
 
 Not verified: the PowerShell commands, which were not run, and the second factor with a real phone application.
+
+## Sprint 4
+
+Sprint 3 closed on 2026-12-28: PR 4 squashed as `1282ea9`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The code of M04, M05 and M06 was extracted from the published English lessons and applied to one folder, from the end of M03 to the end of M06, with a database that already had data. The tests that prove a flaw failed before its fix and passed after it. The checker accepted M02 to M06 at the end.
+- The attacks of M05 were done in Chromium 159, between two ports of the same machine: the script in a comment, the form of another site and the page inside another page. They worked before the fix and stopped after it.
+- The attack on the stored passwords now also tries the salt that is stored with each hash, because a fast hash with a salt used to pass.
+
+Known limits of stage 0.5, which the lessons explain: the passwords have a fast hash, the key of the feed is in the code, and old sessions and letters stay in the database. M06 fixes the three in the learner's copy. The finished stage 0.6 arrives in Sprint 5, together with M07.
+
+Not verified: the PowerShell commands, which were not run, and other browsers.

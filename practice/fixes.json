@@ -771,6 +771,36 @@
     "problems": []
   },
   {
+    "flaw": "fast-password-hash",
+    "name": "a salt for each person, and still a fast hash",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "    # PLANTED FLAW: fast-password-hash\n    return hashlib.sha256(password.encode()).hexdigest()\n",
+        "new": "    salt = secrets.token_hex(16)\n    return salt + \"$\" + fast(password, salt)\n\n\ndef fast(password: str, salt: str) -> str:\n    return hashlib.sha256((salt + password).encode()).hexdigest()\n"
+      },
+      {
+        "file": "app/database.py",
+        "old": "import hashlib\n",
+        "new": "import hashlib\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "from app.database import Database, hash_password\n",
+        "new": "from app.database import Database, fast, hash_password\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    person = db.execute(\"SELECT * FROM people WHERE name = ? AND password = ?\",\n                        (name, hash_password(password))).fetchone()\n",
+        "new": "    person = db.execute(\"SELECT * FROM people WHERE name = ?\", (name,)).fetchone()\n    salt, stored = person[\"password\"].split(\"$\") if person else (\"\", \"\")\n    if fast(password, salt) != stored:\n        person = None\n"
+      }
+    ],
+    "problems": [
+      "fast-password-hash: the attack still works"
+    ]
+  },
+  {
     "flaw": "key-in-the-code",
     "name": "right: the key comes from the machine, and without it nobody enters",
     "stage": "0.5",
