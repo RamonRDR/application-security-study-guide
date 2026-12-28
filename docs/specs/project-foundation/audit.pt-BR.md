@@ -86,3 +86,18 @@ Conferido localmente em 28/12/2026 no Linux:
 - As pessoas, as empresas, os logs e os endereços são inventados. Todo ataque fica na máquina do aluno.
 
 Não verificado: os projetos e desafios em uma máquina Windows, passo a passo como um aluno; lá o CI executa só os testes deles. Nenhum arquivo CSV foi aberto em uma planilha de verdade. Nenhuma outra pessoa fez um projeto do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo. As horas de cada projeto são estimativas. Passar no verificador não prova que um serviço é seguro: cada página diz o que o verificador não vê.
+
+## Sprint 7
+
+O Sprint 6 foi encerrado em 28/12/2026: o PR 7 entrou por squash como `7d9f286`. Os quatro checks obrigatórios estão verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- Lidos em português: as aulas e respostas do M00 ao M08 e a referência. Exemplos longos de código foram cortados nesta leitura, porque os verificadores e as execuções dos sprints anteriores os cobrem. Lidos em inglês, durante o Sprint 6: os projetos, quizzes, desafios, perguntas e entrevistas simuladas. Lidos por amostra: duas aulas com as respostas do M02 e do M05 e uma do M08, as perguntas, um projeto e uma página da referência em espanhol, e duas aulas com as respostas do M04 e do M07 em inglês. Nenhum erro que precise de correção foi encontrado.
+- Uma comparação das 142 páginas que existem em três idiomas encontrou o mesmo código, os mesmos títulos, listas e tabelas. As 2 diferenças que restam são um nome de exemplo traduzido, em um registro de decisão.
+- Os 81 arquivos de outros guias de estudo para os quais este guia aponta existem na tag publicada de cada guia.
+- O consumidor de referência aceita os arquivos congelados desta versão e recusa cada caso inválido dos testes. Ele lê o conteúdo e nunca o executa.
+
+Dois limites do Stockgate 1.0 ficam de propósito, e as aulas dizem isso: uma mudança de preço ou de perfil não deixa evento no log, e um endereço ainda pode tentar muitos nomes.
+
+Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas.

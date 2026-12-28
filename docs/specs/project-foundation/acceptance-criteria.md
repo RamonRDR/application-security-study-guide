@@ -66,6 +66,17 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-06.03 · The fixed tests accept the answer of each project and challenge, and refuse the start and every planted defect, also the ones that close the flaw by breaking the function
 - [x] AC-06.04 · The pages of the assessments are equal to their data, and 16 quizzes are proven by running them
 - [x] AC-06.05 · Tests fail when a count, a language, an answer or a link to a lesson is missing
-- [ ] AC-06.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-06.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-06.08 · Authorized squash and check of main after the merge
+- [x] AC-06.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-06.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-06.08 · Authorized squash and check of main after the merge
+
+## Sprint 7
+
+- [x] AC-07.01 · The Portuguese lessons, answers and reference were read in full, the English projects and assessments were read, and the other pages were read as samples
+- [x] AC-07.02 · The three languages have the same code, headings, lists and tables in every published page, and each remaining difference was reviewed
+- [x] AC-07.03 · The contract, the external lock and the frozen paths are defined, and the handoff page exists in three languages
+- [x] AC-07.04 · The reference consumer refuses floating versions, links, submodules, unsafe paths, changed, missing or extra files, and invalid content
+- [x] AC-07.05 · The consumer executes nothing from the snapshot, and the return to the previous snapshot is tested
+- [ ] AC-07.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-07.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-07.08 · Authorized squash and check of main after the merge

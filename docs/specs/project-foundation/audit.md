@@ -86,3 +86,18 @@ Checked locally on 2026-12-28 on Linux:
 - The people, companies, logs and addresses are invented. Every attack stays on the machine of the learner.
 
 Not verified: the projects and challenges on a Windows machine, step by step as a learner; CI there runs only their tests. No CSV file was opened in a real spreadsheet. Nobody else has followed a project from start to end, and no external person reviewed the model answers. The hours of each project are estimates. Passing the checker does not prove that a service is safe: each page says what the checker does not see.
+
+## Sprint 7
+
+Sprint 6 closed on 2026-12-28: PR 7 squashed as `7d9f286`. The four required checks are green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- Read in Portuguese: the lessons and answers of M00 to M08 and the reference. Long code examples were cut in this reading, because the checkers and the runs of the earlier sprints cover them. Read in English, during Sprint 6: the projects, quizzes, challenges, questions and mock interviews. Read as samples: two lessons with their answers of M02 and M05 and one of M08, the questions, a project and a reference page in Spanish, and two lessons with their answers of M04 and M07 in English. No mistake that needs a correction was found.
+- A comparison of the 142 pages that exist in three languages found the same code, headings, lists and tables. The 2 differences left are a placeholder with a translated name, in one decision record.
+- The 81 files of other study guides that this guide links to exist in the published tag of each guide.
+- The reference consumer accepts the frozen files of this version and refuses each invalid case in the tests. It reads the content and never executes it.
+
+Two limits of Stockgate 1.0 stay on purpose, and the lessons say so: a change of a price or of a profile leaves no event in the log, and one address can still try many names.
+
+Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again.
