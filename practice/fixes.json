@@ -1053,7 +1053,7 @@
   },
   {
     "flaw": "address-inside-the-network",
-    "name": "it refuses the number and the name, and forgets the other forms of the number",
+    "name": "it refuses the number and the name, and forgets the other ways to write them",
     "stage": "0.5",
     "changes": [
       {

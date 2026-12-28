@@ -71,7 +71,7 @@ def small_world(outside):
             asked[host] = asked.get(host, 0) + 1
             number = NAMES[host][min(asked[host], len(NAMES[host])) - 1]
         elif host.isdecimal():
-            # The common functions of the system read a whole number as an address too.
+            # Linux and other systems read a whole number as an address too.
             number = str(ipaddress.ip_address(int(host)))
         else:
             try:

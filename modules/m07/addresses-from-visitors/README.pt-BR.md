@@ -60,7 +60,7 @@ Na lista `ADDRESSES`, acrescente `http://localhost:INSIDE/`, `http://2130706433:
 
 ## Resultados esperados
 
-No portal, os três endereços mostram `for the staff only`. O log do seu pequeno servidor tem as três visitas, e elas vieram do portal, não do navegador. O filtro recusa só o endereço que conhece:
+No portal, os três endereços mostram `for the staff only`. O log do seu pequeno servidor tem as três visitas, e elas vieram do portal, não do navegador. No Windows, o terceiro pode não responder, porque o sistema não lê um número inteiro como endereço. Tente `http://LOCALHOST:9000/note.txt` ali: outro texto, e o mesmo lugar. O filtro recusa só o endereço que conhece:
 
 ```text
 http://carrier.example:OUTSIDE/        the page of the carrier

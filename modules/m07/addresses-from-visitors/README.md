@@ -60,7 +60,7 @@ In the list `ADDRESSES`, add `http://localhost:INSIDE/`, `http://2130706433:INSI
 
 ## Expected results
 
-In the portal, the three addresses show `for the staff only`. The log of your small server has the three visits, and they came from the portal, not from the browser. The filter refuses only the address that it knows:
+In the portal, the three addresses show `for the staff only`. The log of your small server has the three visits, and they came from the portal, not from the browser. On Windows, the third one may not answer, because the system does not read a whole number as an address. Try `http://LOCALHOST:9000/note.txt` there: another text, and the same place. The filter refuses only the address that it knows:
 
 ```text
 http://carrier.example:OUTSIDE/        the page of the carrier

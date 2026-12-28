@@ -342,7 +342,9 @@ def _(portal):
     ana = visitor(portal, "ana")
     ana.get("/orders/1")
     with internal_service() as address:
-        names = [address] + [address.replace("127.0.0.1", name) for name in ("localhost", "2130706433")]
+        # Windows does not read the whole number as an address, and every system accepts capital letters in a name.
+        others = ("localhost", "LOCALHOST", "2130706433")
+        names = [address] + [address.replace("127.0.0.1", name) for name in others]
         return any("for this machine only" in ana.post("/orders/1/tracking", address=name)[2] for name in names)
 
 
