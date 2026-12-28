@@ -469,5 +469,403 @@
     "problems": [
       "predictable-reset-code: the attack still works"
     ]
+  },
+  {
+    "flaw": "order-of-another-company",
+    "name": "right: another company gets the answer of an order that does not exist",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    if order is None:\n        raise HTTPException(404, \"No such order\")\n    # PLANTED FLAW: order-of-another-company (it never compares the order with the person)\n",
+        "new": "    if order is None or person[\"role\"] != \"staff\" and order[\"company\"] != person[\"company\"]:\n        raise HTTPException(404, \"No such order\")\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "order-of-another-company",
+    "name": "it protects the page and forgets the forms and the documents",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "def order_page(request: Request, db: Database, person: Person, order_id: OrderId) -> Response:\n    order = find_order(db, order_id, person)\n",
+        "new": "def order_page(request: Request, db: Database, person: Person, order_id: OrderId) -> Response:\n    order = find_order(db, order_id, person)\n    if person[\"role\"] != \"staff\" and order[\"company\"] != person[\"company\"]:\n        raise HTTPException(404, \"No such order\")\n"
+      }
+    ],
+    "problems": [
+      "order-of-another-company: the attack still works"
+    ]
+  },
+  {
+    "flaw": "order-of-another-company",
+    "name": "it forgets the staff",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    if order is None:\n        raise HTTPException(404, \"No such order\")\n    # PLANTED FLAW: order-of-another-company (it never compares the order with the person)\n",
+        "new": "    if order is None or order[\"company\"] != person[\"company\"]:\n        raise HTTPException(404, \"No such order\")\n"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: the staff opens the order of a supplier"
+    ]
+  },
+  {
+    "flaw": "role-changed-by-the-profile",
+    "name": "right: a list of the two fields that a person may change",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "    for column in (\"company\", \"role\", \"phone\", \"greeting\"):\n",
+        "new": "    for column in (\"phone\", \"greeting\"):\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "role-changed-by-the-profile",
+    "name": "it refuses the role and forgets the company",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "    for column in (\"company\", \"role\", \"phone\", \"greeting\"):\n",
+        "new": "    for column in (\"company\", \"phone\", \"greeting\"):\n"
+      }
+    ],
+    "problems": [
+      "role-changed-by-the-profile: the attack still works"
+    ]
+  },
+  {
+    "flaw": "role-changed-by-the-profile",
+    "name": "it refuses the profile with any other field, and the page sends none",
+    "stage": "0.3",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "    for column in (\"company\", \"role\", \"phone\", \"greeting\"):\n",
+        "new": "    if set(form) - {\"phone\", \"greeting\"}:\n        raise HTTPException(422, \"Unknown field\")\n    for column in (\"phone\", \"greeting\"):\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "script-in-a-comment",
+    "name": "right: the template escapes the comment",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/templates/order.html",
+        "old": "{{ comment.text|safe }}",
+        "new": "{{ comment.text }}"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "script-in-a-comment",
+    "name": "it removes the word script",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "(order_id, person[\"name\"], text))",
+        "new": "(order_id, person[\"name\"], text.replace(\"script\", \"\")))"
+      }
+    ],
+    "problems": [
+      "script-in-a-comment: the attack still works"
+    ]
+  },
+  {
+    "flaw": "script-in-a-comment",
+    "name": "it refuses every comment with a sign of less than, and only new ones",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/orders.py",
+        "old": "    mine.find(order_id)\n    db.execute(\"INSERT INTO comments",
+        "new": "    mine.find(order_id)\n    if \"<\" in text:\n        raise HTTPException(422, \"Unexpected character\")\n    db.execute(\"INSERT INTO comments"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "form-sent-by-another-site",
+    "name": "enough for the attack: only the Origin is compared (a client without the header still passes)",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "        if not is_local(request):\n            return PlainTextResponse(\"This practice portal answers only to its own machine\", 403)\n",
+        "new": "        if not is_local(request):\n            return PlainTextResponse(\"This practice portal answers only to its own machine\", 403)\n        if request.method == \"POST\" and request.headers.get(\"origin\", str(request.base_url)[:-1]) != str(request.base_url)[:-1]:\n            return PlainTextResponse(\"This form came from another site\", 403)\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "form-sent-by-another-site",
+    "name": "it accepts every port of the same machine",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "        if not is_local(request):\n            return PlainTextResponse(\"This practice portal answers only to its own machine\", 403)\n",
+        "new": "        if not is_local(request):\n            return PlainTextResponse(\"This practice portal answers only to its own machine\", 403)\n        if request.method == \"POST\" and not request.headers.get(\"origin\", \"http://127.0.0.1\").startswith(\"http://127.0.0.1\"):\n            return PlainTextResponse(\"This form came from another site\", 403)\n"
+      }
+    ],
+    "problems": [
+      "form-sent-by-another-site: the attack still works"
+    ]
+  },
+  {
+    "flaw": "form-sent-by-another-site",
+    "name": "it asks for a hidden field, and accepts any value in it",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "def change_profile(db: Database, person: Person, phone: Annotated[str, Form()],\n                   greeting: Annotated[str, Form(max_length=200)]) -> Response:\n    \"\"\"These are the two fields that a person may change. Any other one in the form is ignored.\"\"\"\n",
+        "new": "def change_profile(db: Database, person: Person, phone: Annotated[str, Form()],\n                   greeting: Annotated[str, Form(max_length=200)],\n                   form_token: Annotated[str, Form()]) -> Response:\n    \"\"\"These are the two fields that a person may change. Any other one in the form is ignored.\"\"\"\n"
+      },
+      {
+        "file": "app/templates/profile.html",
+        "old": "<form method=\"post\">\n  <label>Phone",
+        "new": "<form method=\"post\">\n  <input type=\"hidden\" name=\"form_token\" value=\"1f0c\">\n  <label>Phone"
+      }
+    ],
+    "problems": [
+      "form-sent-by-another-site: the attack still works"
+    ]
+  },
+  {
+    "flaw": "form-sent-by-another-site",
+    "name": "it asks for the field, and the page does not have it",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/people.py",
+        "old": "def change_profile(db: Database, person: Person, phone: Annotated[str, Form()],\n                   greeting: Annotated[str, Form(max_length=200)]) -> Response:\n    \"\"\"These are the two fields that a person may change. Any other one in the form is ignored.\"\"\"\n",
+        "new": "def change_profile(db: Database, person: Person, phone: Annotated[str, Form()],\n                   greeting: Annotated[str, Form(max_length=200)],\n                   form_token: Annotated[str, Form(pattern=\"^1f0c$\")]) -> Response:\n    \"\"\"These are the two fields that a person may change. Any other one in the form is ignored.\"\"\"\n"
+      }
+    ],
+    "problems": [
+      "normal use: this no longer works: a person changes the phone of the profile"
+    ]
+  },
+  {
+    "flaw": "page-inside-another-page",
+    "name": "right: the policy says that nobody may show the page",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "            return await call_next(request)\n",
+        "new": "            response = await call_next(request)\n            response.headers[\"Content-Security-Policy\"] = \"frame-ancestors 'none'\"\n            return response\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "page-inside-another-page",
+    "name": "right for old browsers too: X-Frame-Options",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "            return await call_next(request)\n",
+        "new": "            response = await call_next(request)\n            response.headers[\"X-Frame-Options\"] = \"DENY\"\n            return response\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "page-inside-another-page",
+    "name": "the policy exists and accepts every site",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "            return await call_next(request)\n",
+        "new": "            response = await call_next(request)\n            response.headers[\"Content-Security-Policy\"] = \"frame-ancestors *\"\n            return response\n"
+      }
+    ],
+    "problems": [
+      "page-inside-another-page: the attack still works"
+    ]
+  },
+  {
+    "flaw": "page-inside-another-page",
+    "name": "one page has the header and the others do not",
+    "stage": "0.4",
+    "changes": [
+      {
+        "file": "app/main.py",
+        "old": "            return await call_next(request)\n",
+        "new": "            response = await call_next(request)\n            if request.url.path == \"/orders\":\n                response.headers[\"X-Frame-Options\"] = \"DENY\"\n            return response\n"
+      }
+    ],
+    "problems": [
+      "page-inside-another-page: the attack still works"
+    ]
+  },
+  {
+    "flaw": "fast-password-hash",
+    "name": "enough for the attack: scrypt with one salt for everyone (equal passwords stay equal)",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "    # PLANTED FLAW: fast-password-hash\n    return hashlib.sha256(password.encode()).hexdigest()\n",
+        "new": "    return hashlib.scrypt(password.encode(), salt=b\"the same for all\", n=2**14, r=8, p=5).hex()\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "fast-password-hash",
+    "name": "only the name of the function changed",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "    # PLANTED FLAW: fast-password-hash\n    return hashlib.sha256(password.encode()).hexdigest()\n",
+        "new": "    return hashlib.new(\"sha256\", password.encode()).hexdigest()\n"
+      }
+    ],
+    "problems": [
+      "fast-password-hash: the attack still works"
+    ]
+  },
+  {
+    "flaw": "fast-password-hash",
+    "name": "right: scrypt with a salt for each person, and the login finds the person first",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "    # PLANTED FLAW: fast-password-hash\n    return hashlib.sha256(password.encode()).hexdigest()\n",
+        "new": "    salt = secrets.token_hex(16)\n    return salt + \"$\" + scrypt(password, salt)\n\n\ndef scrypt(password: str, salt: str) -> str:\n    return hashlib.scrypt(password.encode(), salt=salt.encode(), n=2**14, r=8, p=5).hex()\n"
+      },
+      {
+        "file": "app/database.py",
+        "old": "import hashlib\n",
+        "new": "import hashlib\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "from app.database import Database, hash_password\n",
+        "new": "from app.database import Database, hash_password, scrypt\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    person = db.execute(\"SELECT * FROM people WHERE name = ? AND password = ?\",\n                        (name, hash_password(password))).fetchone()\n",
+        "new": "    person = db.execute(\"SELECT * FROM people WHERE name = ?\", (name,)).fetchone()\n    salt, stored = person[\"password\"].split(\"$\") if person else (\"\", \"\")\n    if not secrets.compare_digest(scrypt(password, salt), stored):\n        person = None\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "fast-password-hash",
+    "name": "a salt for each person, and still a fast hash",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/database.py",
+        "old": "    # PLANTED FLAW: fast-password-hash\n    return hashlib.sha256(password.encode()).hexdigest()\n",
+        "new": "    salt = secrets.token_hex(16)\n    return salt + \"$\" + fast(password, salt)\n\n\ndef fast(password: str, salt: str) -> str:\n    return hashlib.sha256((salt + password).encode()).hexdigest()\n"
+      },
+      {
+        "file": "app/database.py",
+        "old": "import hashlib\n",
+        "new": "import hashlib\nimport secrets\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "from app.database import Database, hash_password\n",
+        "new": "from app.database import Database, fast, hash_password\n"
+      },
+      {
+        "file": "app/access.py",
+        "old": "    person = db.execute(\"SELECT * FROM people WHERE name = ? AND password = ?\",\n                        (name, hash_password(password))).fetchone()\n",
+        "new": "    person = db.execute(\"SELECT * FROM people WHERE name = ?\", (name,)).fetchone()\n    salt, stored = person[\"password\"].split(\"$\") if person else (\"\", \"\")\n    if fast(password, salt) != stored:\n        person = None\n"
+      }
+    ],
+    "problems": [
+      "fast-password-hash: the attack still works"
+    ]
+  },
+  {
+    "flaw": "key-in-the-code",
+    "name": "right: the key comes from the machine, and without it nobody enters",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "import urllib.request\n",
+        "new": "import hmac\nimport os\nimport urllib.request\n"
+      },
+      {
+        "file": "app/partners.py",
+        "old": "# PLANTED FLAW: key-in-the-code\nFEED_KEY = \"practice-feed-key\"\n",
+        "new": ""
+      },
+      {
+        "file": "app/partners.py",
+        "old": "    if x_feed_key != FEED_KEY:\n",
+        "new": "    key = os.environ.get(\"STOCKGATE_FEED_KEY\", \"\")\n    if not key or not hmac.compare_digest(x_feed_key.encode(), key.encode()):\n"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "flaw": "key-in-the-code",
+    "name": "the key of the code is still the one that works when the setting is missing",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "import urllib.request\n",
+        "new": "import hmac\nimport os\nimport urllib.request\n"
+      },
+      {
+        "file": "app/partners.py",
+        "old": "# PLANTED FLAW: key-in-the-code\nFEED_KEY = \"practice-feed-key\"\n",
+        "new": ""
+      },
+      {
+        "file": "app/partners.py",
+        "old": "    if x_feed_key != FEED_KEY:\n",
+        "new": "    if x_feed_key != os.environ.get(\"STOCKGATE_FEED_KEY\", \"practice-feed-key\"):\n"
+      }
+    ],
+    "problems": [
+      "key-in-the-code: the attack still works"
+    ]
+  },
+  {
+    "flaw": "key-in-the-code",
+    "name": "the key moved to another file of the code",
+    "stage": "0.5",
+    "changes": [
+      {
+        "file": "app/partners.py",
+        "old": "# PLANTED FLAW: key-in-the-code\nFEED_KEY = \"practice-feed-key\"\n",
+        "new": "from app.settings import FEED_KEY  # noqa: E402\n"
+      },
+      {
+        "file": "app/settings.py",
+        "old": "DATA = \"STOCKGATE_DATA\"\n",
+        "new": "DATA = \"STOCKGATE_DATA\"\nFEED_KEY = \"practice-feed-key\"\n"
+      }
+    ],
+    "problems": [
+      "key-in-the-code: the attack still works"
+    ]
   }
 ]

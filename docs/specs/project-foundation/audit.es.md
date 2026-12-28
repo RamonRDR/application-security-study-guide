@@ -42,3 +42,17 @@ Verificado localmente el 28/12/2026 en Linux:
 Límites conocidos de la etapa 0.3, que las lecciones explican: una contraseña probada contra muchos nombres pasa, el segundo factor no tiene recuperación, su secreto se guarda como texto plano y las sesiones vencidas siguen en la tabla.
 
 No verificado: los comandos PowerShell, que no se ejecutaron, y el segundo factor con una aplicación de teléfono real.
+
+## Sprint 4
+
+El Sprint 3 se cerró el 28/12/2026: el PR 4 entró por squash como `1282ea9`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- El código de M04, M05 y M06 se extrajo de las lecciones publicadas en inglés y se aplicó en una sola carpeta, del final de M03 al final de M06, con una base de datos que ya tenía datos. Las pruebas que demuestran un fallo fallaron antes de la corrección y pasaron después de ella. El verificador aceptó de M02 a M06 al final.
+- Los ataques de M05 se hicieron en Chromium 159, entre dos puertos del mismo equipo: el script en un comentario, el formulario de otro sitio y la página dentro de otra página. Funcionaron antes de la corrección y se detuvieron después de ella.
+- El ataque a las contraseñas guardadas ahora también prueba la sal que se guarda con cada hash, porque antes un hash rápido con sal pasaba.
+
+Límites conocidos de la etapa 0.5, que las lecciones explican: las contraseñas tienen un hash rápido, la clave del feed está en el código, y las sesiones y cartas antiguas se quedan en la base de datos. M06 corrige los tres en la copia del estudiante. La etapa 0.6 terminada llega en el Sprint 5, junto con M07.
+
+No verificado: los comandos PowerShell, que no se ejecutaron, y otros navegadores.

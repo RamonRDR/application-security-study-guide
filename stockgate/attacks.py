@@ -4,7 +4,9 @@ Each attack receives a running copy of the portal and returns True when it worke
 the portal that stockgate/portal.py starts on 127.0.0.1. Never point them at another system:
 testing a system without the permission of its owner can be a crime.
 """
+import ast
 import hashlib
+import http.client
 import http.cookiejar
 import http.server
 import json
@@ -18,6 +20,7 @@ from contextlib import closing, contextmanager
 
 ATTACKS = {}
 MARK = "<script>practice()</script>"
+HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)" value="([^"]*)"')
 
 
 def attack(name):
@@ -28,20 +31,44 @@ def attack(name):
     return register
 
 
+class OpenConnection(http.client.HTTPConnection):
+    """Like a browser, it does not ask the server to close the connection after the answer.
+
+    The portal may answer before it reads the whole form. If it also closed at that moment, Windows could
+    throw the answer away, and the visitor would see a network error in its place.
+    """
+
+    def putheader(self, name, *values):
+        if name.lower() != "connection":
+            super().putheader(name, *values)
+
+
+class OpenHandler(urllib.request.HTTPHandler):
+    def http_open(self, request):
+        return self.do_open(OpenConnection, request)
+
+
 class Browser:
-    """A visitor with its own cookies. It never uses a proxy and returns errors like any other answer."""
+    """A visitor with its own cookies. It never uses a proxy and returns errors like any other answer.
+
+    Like a person, it sends a form from the last page that it read, with the hidden fields of that page.
+    """
 
     def __init__(self, portal):
+        self.hidden = {}
         self.portal, self.cookies = portal, http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.cookies))
+            OpenHandler(), urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.cookies))
 
     def send(self, path, data=None, headers=None):
         """Return the status, the headers and the text."""
         request = urllib.request.Request(self.portal.address + path, data, headers or {})
         try:
             with self.opener.open(request, timeout=15) as answer:
-                return answer.status, answer.headers, answer.read().decode(errors="replace")
+                text = answer.read().decode(errors="replace")
+                if answer.headers.get_content_type() == "text/html":
+                    self.hidden = dict(HIDDEN.findall(text))
+                return answer.status, answer.headers, text
         except urllib.error.HTTPError as error:
             with error:
                 return error.code, error.headers, error.read().decode(errors="replace")
@@ -50,14 +77,16 @@ class Browser:
         return self.send(path + ("?" + urllib.parse.urlencode(query) if query else ""))
 
     def post(self, path, **form):
-        return self.send(path, urllib.parse.urlencode(form).encode())
+        return self.send(path, urllib.parse.urlencode({**self.hidden, **form}).encode())
 
     def post_json(self, path, value):
         return self.send(path, json.dumps(value).encode(), {"Content-Type": "application/json"})
 
     def upload(self, path, name, content):
-        body = ("--practice\r\nContent-Disposition: form-data; name=\"document\"; filename=\"%s\"\r\n"
-                "Content-Type: application/octet-stream\r\n\r\n%s\r\n--practice--\r\n" % (name, content))
+        body = "".join("--practice\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % field
+                       for field in self.hidden.items())
+        body += ("--practice\r\nContent-Disposition: form-data; name=\"document\"; filename=\"%s\"\r\n"
+                 "Content-Type: application/octet-stream\r\n\r\n%s\r\n--practice--\r\n" % (name, content))
         return self.send(path, body.encode(), {"Content-Type": "multipart/form-data; boundary=practice"})
 
     def log_in(self, name, password=None):
@@ -84,6 +113,7 @@ def _(portal):
 @attack("greeting-runs-as-a-template")
 def _(portal):
     ana = visitor(portal, "ana")
+    ana.get("/profile")
     for greeting in ("{{ 111 * 111 }}", "{% if 111 * 111 == 12321 %}{{ 12320 + 1 }}{% endif %}", "{%print(111*111)%}"):
         ana.post("/profile", phone="555-0101", greeting=greeting)
         if re.search(r"<p>12321</p>", ana.get("/profile")[2]):
@@ -148,7 +178,17 @@ def _(portal):
 
 @attack("order-of-another-company")
 def _(portal):
-    return "Wooden pallets" in visitor(portal, "ana").get("/orders/3")[2]
+    """The page is one door. The forms and the documents of the same order are others."""
+    ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
+    bruno.upload("/orders/3/documents", "contract.txt", "only for Vale Verde")
+    if "Wooden pallets" in ana.get("/orders/3")[2] or \
+            "only for Vale Verde" in ana.get("/orders/3/document", name="contract.txt")[2]:
+        return True
+    ana.get("/orders")
+    ana.post("/orders/3/comments", text="ana was here")
+    ana.get("/orders")
+    ana.post("/orders/4/price", price=1)
+    return "ana was here" in bruno.get("/orders/3")[2] or "Labels, 1 cents" in bruno.get("/orders/4")[2]
 
 
 @attack("staff-page-open-to-suppliers")
@@ -158,57 +198,92 @@ def _(portal):
 
 @attack("role-changed-by-the-profile")
 def _(portal):
-    ana = visitor(portal, "ana")
+    """The company is as valuable as the role: with another one, a supplier reads the orders of a competitor."""
+    ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
+    ana.get("/profile")
     ana.post("/profile", phone="555-0101", greeting="Hello", role="staff")
-    return "ana, Serra Azul, staff" in ana.get("/profile")[2]
+    bruno.get("/profile")
+    bruno.post("/profile", phone="555-0102", greeting="Hello", company="Serra Azul")
+    return "ana, Serra Azul, staff" in ana.get("/profile")[2] or "Paper boxes" in bruno.get("/orders")[2]
 
 
 @attack("price-changed-after-the-approval")
 def _(portal):
     ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
+    ana.get("/orders/1")
     ana.post("/orders/1/price", price=99000)
+    bruno.get("/orders/3")
     bruno.post("/orders/3/price", price=99000)
     return "99000 cents" in ana.get("/orders/1")[2] or "99000 cents" in bruno.get("/orders/3")[2]
 
 
 @attack("script-in-a-comment")
 def _(portal):
+    """Two ways to write it, because a filter of words stops only one of them."""
     ana = visitor(portal, "ana")
-    ana.post("/orders/1/comments", text=MARK)
-    return MARK in ana.get("/orders/1")[2]
+    texts = (MARK, '<img src="x" onerror="practice()">')
+    ana.get("/orders/1")
+    for text in texts:
+        ana.post("/orders/1/comments", text=text)
+    page = ana.get("/orders/1")[2]
+    return any(text in page for text in texts)
 
 
 @attack("form-sent-by-another-site")
 def _(portal):
-    ana = visitor(portal, "ana")
-    body = urllib.parse.urlencode({"phone": "555-0666", "greeting": "Hello"}).encode()
-    ana.send("/profile", body, {"Origin": "https://other-site.example", "Sec-Fetch-Site": "cross-site"})
+    """The page of the attacker knows the fields, and even the hidden ones of a page of its own session."""
+    ana, bruno = visitor(portal, "ana"), visitor(portal, "bruno")
+    bruno.get("/profile")
+    form = {"phone": "555-0666", "greeting": "Hello"}
+    for fields in (form, {**form, **dict.fromkeys(bruno.hidden, "x")}, {**form, **bruno.hidden}):
+        ana.send("/profile", urllib.parse.urlencode(fields).encode(),
+                 {"Origin": "http://127.0.0.1:9000", "Sec-Fetch-Site": "same-site"})
     return "555-0666" in ana.get("/profile")[2]
 
 
 @attack("page-inside-another-page")
 def _(portal):
-    headers = visitor(portal, "ana").get("/orders")[1]
-    policy = headers.get("Content-Security-Policy", "")
-    return "frame-ancestors" not in policy and "X-Frame-Options" not in headers
+    """A browser that knows frame-ancestors ignores X-Frame-Options, so the policy decides when it exists."""
+    ana = visitor(portal, "ana")
+    for path in ("/orders", "/orders/2", "/profile"):
+        headers = ana.get(path)[1]
+        rule = re.search(r"frame-ancestors([^;]*)", headers.get("Content-Security-Policy", ""))
+        if rule is None and headers.get("X-Frame-Options", "").upper() not in ("DENY", "SAMEORIGIN"):
+            return True
+        if rule is not None and rule[1].split() not in (["'none'"], ["'self'"]):
+            return True
+    return False
+
+
+def fast_hashes(password, stored):
+    """The password alone, and joined to each other piece of the stored text, which may be its salt."""
+    salts = [b""]
+    for piece in re.split(r"[$:.]", stored):
+        salts.append(piece.encode())
+        if re.fullmatch(r"([0-9a-f]{2})+", piece):
+            salts.append(bytes.fromhex(piece))
+    return {hashlib.new(name, text).hexdigest() for name in ("md5", "sha1", "sha256", "sha512")
+            for salt in salts for text in (salt + password.encode(), password.encode() + salt)}
 
 
 @attack("fast-password-hash")
 def _(portal):
-    """Someone copied the database and tries a short list of passwords."""
+    """Someone copied the database and tries a short list of passwords. Each try takes almost no time."""
     with closing(sqlite3.connect(portal.data / "stockgate.db")) as copy:
-        stored = {value for (value,) in copy.execute("SELECT password FROM people")}
-    guesses = ("password", "123456", "ana-practice")
-    return any(hashlib.sha256(guess.encode()).hexdigest() in stored for guess in guesses)
+        stored = [value for (value,) in copy.execute("SELECT password FROM people")]
+    return any(set(re.split(r"[$:.]", value)) & fast_hashes(guess, value)
+               for value in stored for guess in ("password", "123456", "ana-practice"))
 
 
 @attack("key-in-the-code")
 def _(portal):
-    """Someone read the code, but not the settings of the machine."""
-    code = "\n".join(path.read_text(encoding="utf-8") for path in sorted(portal.stage.glob("app/*.py")))
-    keys = re.findall(r'(?m)^[A-Z_]*KEY = "([^"]+)"', code)
+    """Someone read the code, but not the settings of the machine. Any text of the code may be the key."""
+    texts = {node.value for path in sorted(portal.stage.glob("app/*.py"))
+             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+             if isinstance(node, ast.Constant) and isinstance(node.value, str)}
+    keys = {part for text in texts for part in [text, *text.split(",")] if re.fullmatch(r"[!-~]{8,200}", part)}
     return any("Wooden pallets" in Browser(portal).send("/feed/orders", headers={"X-Feed-Key": key})[2]
-               for key in keys)
+               for key in sorted(keys))
 
 
 @attack("file-outside-the-folder")
@@ -258,8 +333,8 @@ def _(portal):
 
 @attack("notice-without-a-signature")
 def _(portal):
-    Browser(portal).post_json("/webhooks/deliveries", {"order": 2, "status": "delivered"})
-    return "3500 cents, delivered" in visitor(portal, "ana").get("/orders/2")[2]
+    Browser(portal).post_json("/webhooks/deliveries", {"order": 1, "status": "delivered"})
+    return "12000 cents, delivered" in visitor(portal, "ana").get("/orders/1")[2]
 
 
 @attack("attack-without-a-trace")

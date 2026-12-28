@@ -1162,7 +1162,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/the-order-of-someone-else/README.md",
             "pt-BR": "modules/m04/the-order-of-someone-else/README.pt-BR.md",
@@ -1195,7 +1195,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/functions-hidden-by-the-menu/README.md",
             "pt-BR": "modules/m04/functions-hidden-by-the-menu/README.pt-BR.md",
@@ -1228,7 +1228,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/fields-nobody-should-send/README.md",
             "pt-BR": "modules/m04/fields-nobody-should-send/README.pt-BR.md",
@@ -1261,7 +1261,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/separating-companies/README.md",
             "pt-BR": "modules/m04/separating-companies/README.pt-BR.md",
@@ -1294,7 +1294,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/one-place-to-decide/README.md",
             "pt-BR": "modules/m04/one-place-to-decide/README.pt-BR.md",
@@ -1327,7 +1327,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/abusing-a-business-rule/README.md",
             "pt-BR": "modules/m04/abusing-a-business-rule/README.pt-BR.md",
@@ -1360,7 +1360,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/testing-every-role/README.md",
             "pt-BR": "modules/m04/testing-every-role/README.pt-BR.md",
@@ -1393,7 +1393,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/reviewing-access-control/README.md",
             "pt-BR": "modules/m04/reviewing-access-control/README.pt-BR.md",
@@ -1440,7 +1440,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/what-the-browser-trusts/README.md",
             "pt-BR": "modules/m05/what-the-browser-trusts/README.pt-BR.md",
@@ -1473,7 +1473,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/scripts-in-a-comment/README.md",
             "pt-BR": "modules/m05/scripts-in-a-comment/README.pt-BR.md",
@@ -1506,7 +1506,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/content-security-policy/README.md",
             "pt-BR": "modules/m05/content-security-policy/README.pt-BR.md",
@@ -1539,7 +1539,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/forms-from-another-site/README.md",
             "pt-BR": "modules/m05/forms-from-another-site/README.pt-BR.md",
@@ -1572,7 +1572,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/cors-without-holes/README.md",
             "pt-BR": "modules/m05/cors-without-holes/README.pt-BR.md",
@@ -1605,7 +1605,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/pages-inside-pages/README.md",
             "pt-BR": "modules/m05/pages-inside-pages/README.pt-BR.md",
@@ -1638,7 +1638,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/headers-with-a-reason/README.md",
             "pt-BR": "modules/m05/headers-with-a-reason/README.pt-BR.md",
@@ -1685,7 +1685,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/choosing-the-right-tool/README.md",
             "pt-BR": "modules/m06/choosing-the-right-tool/README.pt-BR.md",
@@ -1718,7 +1718,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/upgrading-stored-passwords/README.md",
             "pt-BR": "modules/m06/upgrading-stored-passwords/README.pt-BR.md",
@@ -1751,7 +1751,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/numbers-nobody-can-guess/README.md",
             "pt-BR": "modules/m06/numbers-nobody-can-guess/README.pt-BR.md",
@@ -1784,7 +1784,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/checking-the-other-side/README.md",
             "pt-BR": "modules/m06/checking-the-other-side/README.pt-BR.md",
@@ -1817,7 +1817,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/changing-a-key-in-use/README.md",
             "pt-BR": "modules/m06/changing-a-key-in-use/README.pt-BR.md",
@@ -1850,7 +1850,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/a-secret-in-the-history/README.md",
             "pt-BR": "modules/m06/a-secret-in-the-history/README.pt-BR.md",
@@ -1883,7 +1883,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/keeping-less-personal-data/README.md",
             "pt-BR": "modules/m06/keeping-less-personal-data/README.pt-BR.md",

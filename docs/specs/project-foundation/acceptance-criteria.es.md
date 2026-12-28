@@ -34,6 +34,16 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-03.02 · En Stockgate 0.2 y 0.3, los ataques de cada fallo corregido fallan, los de cada fallo abierto siguen funcionando y los usos normales pasan
 - [x] AC-03.03 · El camino de un estudiante, del final de M00 al final de M03, se ejecutó en una sola carpeta, y el verificador aceptó M02 y M03
 - [x] AC-03.04 · El verificador acepta la corrección correcta de cada uno de los ocho fallos y rechaza las equivocadas, cada una con los problemas exactos esperados
-- [ ] AC-03.05 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-03.06 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-03.07 · Squash autorizado y verificación de main después del merge
+- [x] AC-03.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-03.06 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-03.07 · Squash autorizado y verificación de main después del merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Veintidós lecciones de M04, M05 y M06 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-04.02 · En Stockgate 0.4 y 0.5, los ataques de cada fallo corregido fallan, los de cada fallo abierto siguen funcionando y los usos normales pasan
+- [x] AC-04.03 · El camino de un estudiante, del final de M03 al final de M06, se ejecutó en una sola carpeta, y el verificador aceptó los tres módulos
+- [x] AC-04.04 · El verificador acepta las correcciones correctas de los fallos de M04, M05 y M06 y rechaza las equivocadas, cada una con los problemas exactos esperados
+- [ ] AC-04.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-04.06 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-04.07 · Squash autorizado y verificación de main después del merge

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Another site</title>
+</head>
+<body>
+  <h1>Another site</h1>
+  <p><button id="read">Read the orders of Stockgate</button></p>
+  <p><a href="http://127.0.0.1:8000/orders">Open Stockgate</a></p>
+  <pre id="result"></pre>
+  <script>
+    document.getElementById("read").onclick = async () => {
+      const result = document.getElementById("result");
+      try {
+        const answer = await fetch("http://127.0.0.1:8000/orders", {credentials: "include"});
+        result.textContent = "I can read the answer: " + answer.status;
+      } catch (error) {
+        result.textContent = "I cannot read the answer: " + error;
+      }
+    };
+  </script>
+</body>
+</html>
