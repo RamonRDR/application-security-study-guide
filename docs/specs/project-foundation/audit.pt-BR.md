@@ -101,3 +101,19 @@ Conferido localmente em 28/12/2026 no Linux:
 Dois limites do Stockgate 1.0 ficam de propósito, e as aulas dizem isso: uma mudança de preço ou de perfil não deixa evento no log, e um endereço ainda pode tentar muitos nomes.
 
 Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas.
+
+## Sprint 8
+
+O Sprint 7 foi encerrado em 28/12/2026: o PR 8 entrou por squash como `d5bda17`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- O mantenedor escolheu o símbolo A, um escudo com um sinal de certo, e o magenta `#C026D3` em uma prancha com quatro símbolos e três cores.
+- O magenta tem contraste de 4,03:1 com o fundo azul-marinho e de 4,30:1 com o claro, então serve para formas, não para texto pequeno. Em 24 pixels, o sinal de certo, o livro e o símbolo de código perdem detalhe.
+- O nome do guia é longo, então o título do banner é um pouco menor que nos outros guias, e os badges de estudo dizem "Security".
+- Os 27 badges compartilhados são iguais, byte a byte, aos do Learning Hub no commit registrado na proveniência.
+- O README foi visto em uma simulação do GitHub, em larguras de computador e celular, claro e escuro. Os badges técnicos eram aproximações, porque o site deles não estava acessível dali.
+- Os números dos badges técnicos vêm dos logs da execução na `main` que o README indica: 120 testes do repositório, 256 testes do Stockgate 1.0, 166 provas dos exercícios e 16 quizzes provados.
+- O README não tem link para os guias de Docker, CI/CD e Backend Capstone, porque as versões 1.0.0 deles ainda não foram publicadas.
+
+Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.

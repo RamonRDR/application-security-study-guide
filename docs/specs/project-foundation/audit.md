@@ -101,3 +101,19 @@ Checked locally on 2026-12-28 on Linux:
 Two limits of Stockgate 1.0 stay on purpose, and the lessons say so: a change of a price or of a profile leaves no event in the log, and one address can still try many names.
 
 Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again.
+
+## Sprint 8
+
+Sprint 7 closed on 2026-12-28: PR 8 squashed as `d5bda17`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The maintainer chose the symbol A, a shield with a check mark, and the magenta `#C026D3` from a sheet with four symbols and three colors.
+- The magenta has a contrast of 4.03:1 with the navy background and 4.30:1 with the light one, so it is used in shapes, not in small text. At 24 pixels, the check mark, the book and the code symbol lose detail.
+- The name of the guide is long, so the title of the banner is a little smaller than in the other guides, and the study badges say "Security".
+- The 27 shared badges are equal, byte by byte, to the ones in the Learning Hub at the commit recorded in the provenance.
+- The README was seen in a simulation of GitHub, on desktop and mobile widths, light and dark. The technical badges were approximations, because their site was not reachable from there.
+- The numbers of the technical badges come from the logs of the run on `main` that the README links: 120 repository tests, 256 tests of Stockgate 1.0, 166 proofs of the exercises and 16 proved quizzes.
+- The README does not link the Docker, CI/CD and Backend Capstone guides, because their versions 1.0.0 are not published yet.
+
+Not verified by this record: the README on GitHub itself, how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.

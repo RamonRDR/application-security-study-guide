@@ -30,7 +30,8 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ["docs/roadmap", "docs/adr/README"] + [
+    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff", "docs/curriculum",
+                 "docs/assets/learning-hub/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
@@ -46,7 +47,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "practice/check.py", "practice/exercise.py", "practice/fixes.json",
                   "assessments/quizzes.json", "assessments/challenges.json",
                   "assessments/questions.json", "assessments/mocks.json",
-                  "integration/contract.json", "scripts/consumer.py")
+                  "integration/contract.json", "scripts/consumer.py",
+                  "scripts/presentation.py", "scripts/validate_assets.py", "docs/assets/provenance.json")
 # ADR-0003: a workflow never runs an action by a tag or branch, which can move.
 USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)", re.MULTILINE)
 PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")
